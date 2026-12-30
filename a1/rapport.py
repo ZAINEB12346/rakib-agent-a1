@@ -38,7 +38,7 @@ def markdown(res):
         a = m["acceptabilite"]
         noms = {"intention_installer": "Installeraient l'application", "intention_signaler": "Signaleraient", "alerte_sans_changement": "Ne changeraient rien après une alerte",
                 "accord_stats_municipalites": "Acceptent le partage de statistiques avec les municipalités"}
-        l += [f"## Acceptabilité (enquête, n = {a['n']})", f"- Portée : {a['portee']}. {a['avertissement'].capitalize()}.", f"- Répartition : {a['repartition']}"]
+        l += [f"## Acceptabilité (enquête, n = {a['n']})", f"- Portée : {a['portee']}. {a['avertissement'][:1].upper() + a['avertissement'][1:]}.", f"- Répartition : {a['repartition']}"]
         l += [f"- {nom} : {_f(a['parametres'][k]['part'] * 100)} % (IC 95 % : {_f(a['parametres'][k]['ic95'][0] * 100)} à {_f(a['parametres'][k]['ic95'][1] * 100)} %)"
               for k, nom in noms.items() if a["parametres"].get(k, {}).get("part") is not None]
         l += ["- Intentions déclarées : elles ne modifient aucun paramètre du modèle d'impact.", ""]

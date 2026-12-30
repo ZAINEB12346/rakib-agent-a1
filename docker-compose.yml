@@ -3,7 +3,7 @@
 services:
   a1:
     build: .
-    image: rakib-a1:1.0.0
+    image: rakib-a1:1.0.1
     env_file: .env
     ports: ["127.0.0.1:8080:8080"]
     volumes: ["./config:/app/config:ro"]

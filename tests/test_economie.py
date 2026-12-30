@@ -23,7 +23,7 @@ def test_actualisation():
 
 def test_seuil_donne_van_nulle():
     couts = m.flux_couts(P, "pilote", "moyenne", 5)
-    base, cv, mc = 2500.0, 189589, P["montee_en_charge"]
+    base, cv, mc = 2500.0, 169908, P["montee_en_charge"]
     f = m.seuil_efficacite(couts, base, cv, mc, 0.04)
     ben = [f * base * mc[t] * cv for t in range(5)]
     assert m.indicateurs(couts, ben, 0.04)["van"] == pytest.approx(0, abs=1e-6)

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # RAKIB - Agent A1. À construire depuis ce dossier, dans le paquet assemblé (il contient donnees/) :
-#   docker build -t rakib-a1:1.0.0 .            image de service
+#   docker build -t rakib-a1:1.0.1 .            image de service
 #   docker build --target test -t rakib-a1:test .   puis : docker run --rm rakib-a1:test
 FROM python:3.12-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

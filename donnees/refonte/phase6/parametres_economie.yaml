@@ -92,8 +92,9 @@ cas_etude:
 # Bénéfice socio-économique : coûts évités des victimes, repris du modèle d'impact (phase 3).
 benefices:
   source: "../phase3/resultats_impact.json"
-  cout_par_victime_dt: 189589
-  statut_cout_par_victime: a_verifier
+  cout_par_victime_dt: 169908
+  statut_cout_par_victime: verifie_secondaire
+  source_cout_par_victime: "voir phase3/parametres_impact.yaml (rapport Investment case OMS/ONSR, 1,73 Md DT / 10 182 victimes)"
   recettes_amendes: {compte: false, raison: "transfert entre usagers et État, pas un bénéfice social net ni une preuve de prévention (brief §10)"}
 
 # Modèles d'incitation (§9). Notes de 1 (défavorable) à 5 (favorable), justifiées.

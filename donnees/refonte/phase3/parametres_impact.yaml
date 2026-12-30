@@ -8,10 +8,12 @@ montee_en_charge: {annee_1: 0.3, annee_2: 0.6, annee_3_et_plus: 1.0, statut: hyp
   justification: "adoption progressive ; valeur unique, testée en sensibilité via les paramètres d'adoption"}
 ratio_oms_onsr_deces: {valeur: 1.97, statut: estimation, source: "OMS GSRR 2023 : 2 004 estimés / 1 015 ONSR (2021)"}
 cout_par_victime_dt:
-  statut: a_verifier
-  calcul: "1,73 Md DT (étude nationale 08/07/2026, presse) / (1 216 tués + 7 909 blessés ONSR 2023)"
-  valeur: 189589
-  note: "moyenne brute tués + blessés ; ne distingue pas un décès d'un blessé léger ; à remplacer par les valeurs du rapport complet"
+  statut: verifie_secondaire
+  calcul: "1,73 Md DT (coût 2023) / (2 273 tués + 7 909 blessés), base de victimes du rapport lui-même"
+  valeur: 169908
+  source: "Road safety in Tunisia: Investment case (ministère de l'Intérieur, ONSR, ministère de la Santé ; OMS, UNIATF), fichier road-safety-tunisia-v05-090725.pdf, p. viii, 1, 30-31 ; https://uniatf.who.int/docs/uniatflibraries/default-document-library/road-safety-tunisia-v05-090725.pdf ; lu le 30/12/2026"
+  ancienne_valeur: {valeur: 189589, raison: "divisait le coût du rapport (calculé sur 2 273 tués) par les 1 216 tués de l'ONSR : base incohérente"}
+  note: "moyenne tous dommages confondus (décès, blessés, dégâts matériels, administration) par victime ; le rapport ne publie pas de coût par décès. Appliquée aux victimes ONSR, elle est prudente : le rapport compte 2 273 tués en 2023 contre 1 216 dans le rapport annuel ONSR."
 mecanismes:
   M1:
     nom: Signalement citoyen du stationnement sur passage ou trottoir

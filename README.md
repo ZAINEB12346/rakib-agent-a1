@@ -1,4 +1,4 @@
-# RAKIB · Agent A1 (impact, droit, économie) · version 1.0.0
+# RAKIB · Agent A1 (impact, droit, économie) · version 1.0.1
 
 A1 fournit à l'application et aux autres agents les contraintes juridiques, la vérification des messages,
 l'écran de consentement et l'étude d'impact, pour une région décrite par des fichiers.
