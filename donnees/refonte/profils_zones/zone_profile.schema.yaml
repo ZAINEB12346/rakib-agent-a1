@@ -1,0 +1,50 @@
+# RAKIB - A1 - Schéma d'un profil de zone infra-nationale (gouvernorat ou groupe de gouvernorats), v1.0.0
+# Le profil de zone HÉRITE du profil national (droit, autorités nationales, sources) et n'ajoute que
+# des données locales. Toute valeur absente est notée null avec statut DONNEE_MANQUANTE.
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+required: [meta, identite, profil_national, cadre_juridique_local, autorites_locales, demographie, accidentologie, reseau_routier, contexte_economique, connectivite, donnees_disponibles]
+additionalProperties: false
+$defs:
+  statut: {enum: [VERIFIE_OFFICIEL, VERIFIE_SECONDAIRE, CALCULE, A_VERIFIER, DONNEE_MANQUANTE]}
+  valeur:
+    type: object
+    required: [valeur, statut]
+    properties:
+      valeur: {}
+      unite: {type: string}
+      annee_reference: {}
+      statut: {$ref: "#/$defs/statut"}
+      source: {type: string}
+      note: {type: string}
+    allOf:
+      - if: {properties: {statut: {const: DONNEE_MANQUANTE}}}
+        then: {properties: {valeur: {type: "null"}}, required: [note]}
+      - if: {properties: {statut: {enum: [VERIFIE_OFFICIEL, VERIFIE_SECONDAIRE, CALCULE]}}}
+        then: {required: [source]}
+properties:
+  meta: {type: object, required: [zone_id, version, date], properties: {zone_id: {type: string}, version: {type: string}, date: {type: string}}}
+  identite:
+    type: object
+    required: [pays, code_iso_3166_1, nom, niveau_administratif, gouvernorats, langues]
+    properties:
+      pays: {type: string}
+      code_iso_3166_1: {type: string}
+      nom: {type: string}
+      niveau_administratif: {type: string}
+      gouvernorats: {type: array, minItems: 1, items: {type: string}}
+      langues: {type: array, items: {type: string}}
+  profil_national: {type: string}
+  cadre_juridique_local:
+    type: object
+    required: [textes_nationaux, dispositions_locales]
+    properties:
+      textes_nationaux: {type: string}
+      dispositions_locales: {$ref: "#/$defs/valeur"}
+  autorites_locales: {type: array, items: {type: object, required: [nom, role, statut], properties: {statut: {$ref: "#/$defs/statut"}}}}
+  demographie: {type: object, additionalProperties: {$ref: "#/$defs/valeur"}}
+  accidentologie: {type: object, additionalProperties: {$ref: "#/$defs/valeur"}}
+  reseau_routier: {type: object, additionalProperties: {$ref: "#/$defs/valeur"}}
+  contexte_economique: {type: object, additionalProperties: {$ref: "#/$defs/valeur"}}
+  connectivite: {type: object, additionalProperties: {$ref: "#/$defs/valeur"}}
+  donnees_disponibles: {type: array, items: {type: object, required: [nom, disponible]}}

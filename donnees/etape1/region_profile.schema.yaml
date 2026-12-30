@@ -1,0 +1,288 @@
+# =============================================================================
+# RAKIB (رقيب) — Agent A1 — Schéma du « profil de région »
+# Version du schéma : 1.2.0 — 2026-12-22
+#   1.1.0 : ajout rétrocompatible contexte_socio_economique.financement_public
+#   1.2.0 : ajout rétrocompatible du type de source REGLEMENT_SUPRANATIONAL (ex. règlement UE directement applicable), nécessaire dès la 2e région
+# Format : JSON Schema (draft 2020-12) écrit en YAML.
+#
+# Rôle : TOUT ce qui dépend d'une région (pays, langue, autorités, textes,
+# réseau routier, contexte socio-économique) est déclaré ici, et nulle part
+# ailleurs. Les agents A1 à A7 lisent ce fichier ; aucun paramètre régional
+# n'est codé en dur. Changer de région = changer de fichier profil.
+#
+# Règle de traçabilité : toute valeur factuelle porte une référence vers une
+# entrée de `sources` (champ `source_ids`) et un statut de vérification.
+#
+# AVERTISSEMENT : aide à l'analyse uniquement. À faire valider par un juriste
+# avant toute décision de déploiement.
+# =============================================================================
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "rakib/a1/region_profile.schema.json"
+title: "Profil de région RAKIB"
+type: object
+additionalProperties: false
+required: [meta, identite, autorites, cadre_juridique, reseau_routier,
+           contexte_socio_economique, donnees_disponibles, hypotheses, sources]
+
+$defs:
+  # --- Statut de vérification, identique pour toutes les régions -------------
+  statut_verification:
+    type: string
+    enum:
+      - VERIFIE_OFFICIEL     # lu sur le journal officiel / portail officiel du pays
+      - VERIFIE_SECONDAIRE   # lu sur une copie publiée par une institution publique ou internationale (ex. INS, Conseil de l'Europe)
+      - A_VERIFIER           # non vérifié : ne pas utiliser sans contrôle ("TO VERIFY")
+
+  # --- Valeur factuelle sourcée (nombre, texte ou booléen) --------------------
+  valeur_sourcee:
+    type: object
+    additionalProperties: false
+    required: [valeur, statut, source_ids]
+    properties:
+      valeur: {type: [string, number, boolean, "null"]}
+      unite: {type: string}
+      annee_reference: {type: integer}
+      statut: {$ref: "#/$defs/statut_verification"}
+      source_ids: {type: array, items: {type: string}}
+      note: {type: string}
+
+  # --- Texte juridique applicable --------------------------------------------
+  texte:
+    type: object
+    additionalProperties: false
+    required: [source_id, role, statut_juridique]
+    properties:
+      source_id: {type: string, description: "Renvoi vers sources[].id"}
+      role: {type: string, description: "Pourquoi ce texte compte pour RAKIB"}
+      articles_cles:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [article, objet, statut]
+          properties:
+            article: {type: string}
+            objet: {type: string}
+            statut: {$ref: "#/$defs/statut_verification"}
+      statut_juridique:
+        type: string
+        enum: [EN_VIGUEUR, PROJET, ABROGE, INCONNU]
+
+  # --- Domaine juridique (les 6 domaines sont FIXES, cf. cadre_juridique) ----
+  domaine:
+    type: object
+    additionalProperties: false
+    required: [textes, points_attention]
+    properties:
+      textes: {type: array, items: {$ref: "#/$defs/texte"}}
+      points_attention:
+        type: array
+        description: "Constats à reprendre dans la grille d'analyse (étape 2) et la matrice de conformité (étape 6)"
+        items:
+          type: object
+          additionalProperties: false
+          required: [constat, impact_rakib, agents_concernes, statut, source_ids]
+          properties:
+            constat: {type: string}
+            impact_rakib: {type: string, enum: [BLOQUANT_POTENTIEL, FORT, MOYEN, FAIBLE]}
+            agents_concernes:
+              type: array
+              items: {type: string, enum: [A1, A2, A3, A4, A5, A6, A7, RAKIB]}
+            statut: {$ref: "#/$defs/statut_verification"}
+            source_ids: {type: array, items: {type: string}}
+
+properties:
+  meta:
+    type: object
+    additionalProperties: false
+    required: [profil_id, version_profil, version_schema, date_maj, statut, auteur, avertissement]
+    properties:
+      profil_id: {type: string, pattern: "^[a-z]{2}(-[a-z0-9]+)*$", description: "ex. tn, fr, tn-grand-tunis"}
+      version_profil: {type: string}
+      version_schema: {type: string, enum: ["1.0.0", "1.1.0", "1.2.0"]}
+      date_maj: {type: string, format: date}
+      statut: {type: string, enum: [BROUILLON, EN_REVUE, VALIDE]}
+      auteur: {type: string}
+      role_region: {type: string, enum: [REFERENCE, SECONDE_REGION, AUTRE]}
+      avertissement: {type: string}
+
+  identite:
+    type: object
+    additionalProperties: false
+    required: [pays, code_iso_3166_1, zone_pilote, langues, fuseau_horaire, monnaie, sens_circulation, unites]
+    properties:
+      pays: {type: string}
+      code_iso_3166_1: {type: string, pattern: "^[A-Z]{2}$"}
+      zone_pilote:
+        type: object
+        additionalProperties: false
+        required: [nom, niveau_administratif, statut]
+        properties:
+          nom: {type: string}
+          niveau_administratif: {type: string}
+          codes: {type: array, items: {type: string}}
+          statut: {$ref: "#/$defs/statut_verification"}
+          note: {type: string}
+      langues:
+        type: object
+        additionalProperties: false
+        required: [officielles, interface_app, consentement, sens_ecriture]
+        properties:
+          officielles: {type: array, items: {type: string, description: "code BCP 47, ex. ar, fr"}}
+          interface_app: {type: array, items: {type: string}}
+          consentement: {type: array, items: {type: string}, description: "langues dans lesquelles le texte de consentement doit exister"}
+          sens_ecriture: {type: object, additionalProperties: {type: string, enum: [ltr, rtl]}}
+          source_ids: {type: array, items: {type: string}}
+      fuseau_horaire: {type: string, description: "identifiant IANA ; les messages restent en UTC (contrat d'interface)"}
+      monnaie: {type: string, pattern: "^[A-Z]{3}$"}
+      sens_circulation: {type: string, enum: [droite, gauche]}
+      unites:
+        type: object
+        additionalProperties: false
+        properties:
+          vitesse: {type: string, enum: ["km/h", "mph"]}
+          distance: {type: string, enum: [km, mi]}
+
+  autorites:
+    type: array
+    description: "Autorités compétentes, avec un rôle normalisé pour la comparaison entre régions"
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, nom, role_normalise, statut, source_ids]
+      properties:
+        id: {type: string}
+        nom: {type: string}
+        sigle: {type: string}
+        role_normalise:
+          type: string
+          enum:
+            - AUTORITE_PROTECTION_DONNEES
+            - POLICE_CIRCULATION
+            - STATISTIQUES_ACCIDENTS
+            - REGULATEUR_TRANSPORT_ROUTIER
+            - AVIATION_CIVILE_DRONES
+            - DEFENSE_ESPACE_AERIEN
+            - CYBERSECURITE_NUMERIQUE
+            - ACCES_INFORMATION
+            - STATISTIQUE_NATIONALE
+            - JUSTICE
+            - AUTRE
+        tutelle: {type: string}
+        url: {type: string}
+        statut: {$ref: "#/$defs/statut_verification"}
+        source_ids: {type: array, items: {type: string}}
+
+  cadre_juridique:
+    type: object
+    description: "Les 6 domaines minimaux du cahier des charges. Clés FIXES pour toutes les régions."
+    additionalProperties: false
+    required: [donnees_personnelles, image_espace_public, videos_citoyennes_drones,
+               code_route, responsabilite, ia_applications_mobiles]
+    properties:
+      engagements_internationaux: {type: array, items: {$ref: "#/$defs/texte"}}
+      donnees_personnelles: {$ref: "#/$defs/domaine"}
+      image_espace_public: {$ref: "#/$defs/domaine"}
+      videos_citoyennes_drones: {$ref: "#/$defs/domaine"}
+      code_route: {$ref: "#/$defs/domaine"}
+      responsabilite: {$ref: "#/$defs/domaine"}
+      ia_applications_mobiles: {$ref: "#/$defs/domaine"}
+
+  reseau_routier:
+    type: object
+    additionalProperties: false
+    required: [source_geographique, longueur_reseau_classe, classification]
+    properties:
+      source_geographique:
+        type: object
+        additionalProperties: false
+        properties:
+          nom: {type: string}
+          extrait: {type: string}
+          licence: {type: string}
+      longueur_reseau_classe: {$ref: "#/$defs/valeur_sourcee"}
+      classification: {type: array, items: {type: string}}
+      gestionnaire: {type: string}
+
+  contexte_socio_economique:
+    type: object
+    additionalProperties: false
+    required: [population, accidentologie]
+    properties:
+      population: {$ref: "#/$defs/valeur_sourcee"}
+      menages_connectes_internet: {$ref: "#/$defs/valeur_sourcee"}
+      taux_equipement_smartphone: {$ref: "#/$defs/valeur_sourcee"}
+      salaire_minimum_mensuel: {$ref: "#/$defs/valeur_sourcee"}
+      assurance_auto_obligatoire: {$ref: "#/$defs/valeur_sourcee"}
+      accidentologie:
+        type: object
+        additionalProperties: false
+        required: [accidents, tues, blesses]
+        properties:
+          accidents: {$ref: "#/$defs/valeur_sourcee"}
+          tues: {$ref: "#/$defs/valeur_sourcee"}
+          blesses: {$ref: "#/$defs/valeur_sourcee"}
+          causes_principales:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required: [cause, part_pct]
+              properties:
+                cause: {type: string}
+                part_pct: {type: number}
+          source_ids: {type: array, items: {type: string}}
+          statut: {$ref: "#/$defs/statut_verification"}
+      financement_public:
+        description: "Sources de financement public nommées (fonds, programmes, stratégies) pour le modèle économique (étape 7)."
+        type: array
+        items: {$ref: "#/$defs/valeur_sourcee"}
+      acceptabilite_notes: {type: array, items: {type: string}}
+
+  donnees_disponibles:
+    type: array
+    description: "Jeux de données régionaux utilisables par A4/A5 (lien avec le registre des sources d'A4)"
+    items:
+      type: object
+      additionalProperties: false
+      required: [nom, famille, proprietaire, statut]
+      properties:
+        nom: {type: string}
+        famille: {type: string, enum: [S1, S2, S3, S4]}
+        proprietaire: {type: string}
+        url: {type: string}
+        format: {type: string}
+        licence: {type: string}
+        statut: {$ref: "#/$defs/statut_verification"}
+
+  hypotheses:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, hypothese, a_confirmer_par]
+      properties:
+        id: {type: string}
+        hypothese: {type: string}
+        a_confirmer_par: {type: string}
+
+  sources:
+    type: array
+    description: "Format de citation unique (repris à l'étape 2). Toute affirmation renvoie à un id ici."
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, titre, type, autorite_emettrice, date_texte, version, url, date_consultation, statut]
+      properties:
+        id: {type: string}
+        titre: {type: string}
+        type: {type: string, enum: [CONSTITUTION, CONVENTION_INTERNATIONALE, REGLEMENT_SUPRANATIONAL, LOI_ORGANIQUE, LOI, DECRET_LOI, DECRET, ARRETE, PROJET_DE_TEXTE, DOCTRINE_AUTORITE, STATISTIQUE_OFFICIELLE, PRESSE, AUTRE]}
+        numero: {type: string}
+        autorite_emettrice: {type: string}
+        date_texte: {type: string, description: "AAAA-MM-JJ, ou AAAA-MM si le jour est inconnu"}
+        publication_officielle: {type: string, description: "ex. JORT n°…, date"}
+        version: {type: string, description: "version consolidée / traduction / version consultée"}
+        url: {type: string}
+        date_consultation: {type: string, format: date}
+        statut: {$ref: "#/$defs/statut_verification"}
+        note: {type: string}

@@ -1,0 +1,26 @@
+# RAKIB - A1 - Libellés de l'écran de consentement (hors texte juridique, qui vient des contraintes de la région).
+# L'arabe est un brouillon à faire relire, comme la traduction du texte de consentement.
+fr:
+  sens: ltr
+  titre: "Informations et consentement"
+  bandeau_demo: "Démonstration : données fictives uniquement. Texte provisoire, non validé par un avocat."
+  bandeau_bloque: "Signalement indisponible : les autorisations nécessaires ne sont pas encore obtenues."
+  signalables: "Ce que vous pouvez signaler"
+  case: "J'ai lu ces informations et j'accepte que mes signalements soient traités ainsi."
+  accepter: "J'accepte"
+  refuser: "Je refuse"
+  retirer: "Retirer mon consentement"
+  accepte: "Consentement enregistré. Vous pouvez le retirer à tout moment."
+  refuse: "Vous pouvez consulter la carte et les alertes, mais pas envoyer de signalement."
+ar:
+  sens: rtl
+  titre: "إعلام وموافقة"
+  bandeau_demo: "نسخة تجريبية: معطيات وهمية فقط. نص مؤقت لم يصادق عليه محامٍ."
+  bandeau_bloque: "الإشعار غير متاح: لم يتم الحصول بعد على التراخيص اللازمة."
+  signalables: "ما يمكنك الإشعار به"
+  case: "اطّلعت على هذه المعلومات وأوافق على معالجة إشعاراتي على هذا النحو."
+  accepter: "أوافق"
+  refuser: "أرفض"
+  retirer: "سحب موافقتي"
+  accepte: "تم تسجيل موافقتك. يمكنك سحبها في أي وقت."
+  refuse: "يمكنك الاطلاع على الخريطة والتنبيهات، لكن لا يمكنك إرسال إشعار."

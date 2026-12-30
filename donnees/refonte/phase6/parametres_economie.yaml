@@ -1,0 +1,156 @@
+# RAKIB - A1 - Phase 6 - Paramètres du modèle économique et financier (v0.1.0, 25/12/2026)
+# Générique : aucun chiffre de région dans le moteur. Montants en DT 2026, hors taxes, prix constants.
+# statut : verifie_secondaire (source publique non officielle), hypothese (à remplacer par un devis
+# ou une mesure), a_verifier. AUCUN devis fournisseur n'a encore été demandé.
+meta: {version: 0.1.0, date: "2026-12-25", monnaie: TND, horizon_ans: 5, prix: "constants 2026, HT"}
+
+taux_actualisation:
+  central: 0.04
+  bas: 0.014
+  haut: 0.08
+  statut: hypothese
+  justification: "Aucun taux d'actualisation public tunisien publié trouvé. Taux directeur BCT 7 % (25/11/2026) moins inflation 5,6 % (oct. 2026) = 1,4 % réel (borne basse). 4 % réel en central, 8 % en borne haute (prudence pour un projet risqué)."
+  sources: ["https://businessnews.com.tn/2026/11/26/la-bct-maintient-son-taux-directeur-a-7-3/1430873/"]
+
+couts_unitaires:
+  charges_patronales: {valeur: 0.19, bas: 0.1697, haut: 0.2057, statut: verifie_secondaire,
+    source: "https://www.cleiss.fr/docs/cotisations/tunisie.html", note: "CNSS régime général 16,97 % à 20,57 % selon le taux accident du travail (au 01/01/2025)"}
+  salaire_brut_mensuel:
+    developpeur_confirme: {valeur: 3500, bas: 2500, haut: 4500, statut: verifie_secondaire, source: "https://www.tanitjobs.com/blog/629/developpeur-informatique-tunisie-salaires-2026/", note: "fourchette 2 500-4 500 DT brut, 2 à 5 ans d'expérience, maj 25/11/2026"}
+    ingenieur_ia: {valeur: 4000, bas: 3000, haut: 6000, statut: hypothese, note: "confirmé, entre la fourchette développeur confirmé et senior de la même source"}
+    validateur: {valeur: 1200, bas: 900, haut: 1600, statut: hypothese, note: "opérateur formé ; au-dessus du SMIG 2026 de 554,736 DT (48 h)"}
+    chef_de_projet: {valeur: 4500, bas: 3500, haut: 6000, statut: hypothese}
+  mois_payes_par_an: {valeur: 12, statut: hypothese, note: "primes et 13e mois non comptés : sous-estimation possible"}
+  serveur_cloud_tunisie_mois: {valeur: 152, statut: verifie_secondaire, source: "https://www.whtop.com/plans/ati.tn/157851",
+    note: "offre « Cloud pro » ati.tn 16 Go RAM, 200 Go, 152 DT HT/mois, relevée le 22/09/2026, marquée discontinuée : à remplacer par 3 devis"}
+  minutes_validation_par_signalement: {valeur: 1.5, bas: 1.0, haut: 3.0, statut: hypothese, note: "à mesurer par A7 pendant le prototype"}
+  heures_productives_validateur_mois: {valeur: 140, statut: hypothese, note: "173 h légales moins pauses, formation, absences"}
+  utilisateurs_par_etp_support: {valeur: 20000, statut: hypothese}
+
+# Trois niveaux de coût demandés par le brief (§10).
+niveaux:
+  prototype:
+    libelle: "Prototype étudiant (12 semaines)"
+    duree_ans: 0.25
+    investissement:
+      telephones_de_test: {montant: 2400, statut: hypothese, note: "3 téléphones Android milieu de gamme"}
+      comptes_magasins_applications: {montant: 400, statut: hypothese, note: "Google Play (frais unique) et Apple (annuel), conversion approximative"}
+    recurrent_annuel:
+      serveurs: {nb_serveurs: 1}
+    temps_etudiant:
+      heures: 4200
+      cout_horaire_ombre: 10.3
+      statut: hypothese
+      note: "7 équipes x 5 étudiants x 12 semaines x 10 h, valorisé au salaire junior 1 500 DT brut / 173 h x 1,19 ; coût d'opportunité, non décaissé"
+  pilote:
+    libelle: "Pilote régional d'un an, Grand Tunis"
+    duree_ans: 1
+    investissement:
+      avis_juridique_et_formalites_inpdp: {montant: 12000, bas: 6000, haut: 25000, statut: hypothese, note: "8 questions du rapport juridique ; devis d'avocat à demander"}
+      audit_securite_initial: {montant: 25000, bas: 15000, haut: 45000, statut: hypothese, note: "test d'intrusion et revue de code ; devis à demander"}
+      durcissement_et_integration: {mois_dev: 3, statut: hypothese, note: "passage du prototype à un service fiable"}
+      campagne_lancement: {montant: 20000, bas: 10000, haut: 50000, statut: hypothese}
+      enquete_acceptabilite: {montant: 8000, statut: hypothese, note: "terrain avant et après, phase 7"}
+      telephones_de_test: {montant: 2400, statut: hypothese}
+    recurrent_annuel:
+      equipe_etp: {developpeur_confirme: 1, ingenieur_ia: 0.5, chef_de_projet: 0.5}
+      serveurs: {nb_serveurs: 2, note: "production + secours"}
+      maintenance_juridique: {montant: 4000, statut: hypothese, note: "suivi INPDP, mise à jour des CGU et du consentement"}
+      communication: {montant: 10000, statut: hypothese}
+      mise_a_jour_modeles: {montant: 3000, statut: hypothese, note: "annotation et calcul"}
+  extension:
+    libelle: "Extension opérationnelle Grand Tunis + Sfax"
+    duree_ans: 5
+    investissement:
+      avis_juridique_et_formalites_inpdp: {montant: 20000, statut: hypothese}
+      audit_securite_initial: {montant: 40000, statut: hypothese}
+      durcissement_et_integration: {mois_dev: 6, statut: hypothese}
+      campagne_lancement: {montant: 50000, statut: hypothese}
+      enquete_acceptabilite: {montant: 15000, statut: hypothese}
+      telephones_de_test: {montant: 4000, statut: hypothese}
+    recurrent_annuel:
+      equipe_etp: {developpeur_confirme: 2, ingenieur_ia: 1, chef_de_projet: 1}
+      serveurs: {nb_serveurs: 4}
+      maintenance_juridique: {montant: 10000, statut: hypothese}
+      audit_securite_annuel: {montant: 20000, statut: hypothese, note: "DL 2023-17 art. 6 si assujetti (A_VERIFIER), appliqué par prudence"}
+      communication: {montant: 30000, statut: hypothese}
+      mise_a_jour_modeles: {montant: 10000, statut: hypothese}
+
+# Adoption : utilisateurs actifs mensuels (UAM) en régime. HYPOTHESES, aucune donnée tunisienne.
+adoption:
+  faible: {uam: 2000, signalements_par_uam_mois: 0.5, note: "cible du pilote de l'étape 7"}
+  moyenne: {uam: 10000, signalements_par_uam_mois: 1.0}
+  forte: {uam: 40000, signalements_par_uam_mois: 1.5, note: "environ 1,4 % de la population du Grand Tunis"}
+taux_validation_signalements: {valeur: 0.4, statut: hypothese, note: "étape 7, à mesurer"}
+montee_en_charge: [0.3, 0.6, 1.0, 1.0, 1.0]
+
+# Cas d'étude (zones du modèle d'impact) : seul endroit où les zones sont nommées.
+cas_etude:
+  grand_tunis_5ans: {niveau: pilote, zones: [Grand Tunis]}
+  extension_5ans: {niveau: extension, zones: [Grand Tunis, Sfax]}
+
+# Bénéfice socio-économique : coûts évités des victimes, repris du modèle d'impact (phase 3).
+benefices:
+  source: "../phase3/resultats_impact.json"
+  cout_par_victime_dt: 189589
+  statut_cout_par_victime: a_verifier
+  recettes_amendes: {compte: false, raison: "transfert entre usagers et État, pas un bénéfice social net ni une preuve de prévention (brief §10)"}
+
+# Modèles d'incitation (§9). Notes de 1 (défavorable) à 5 (favorable), justifiées.
+incitations:
+  criteres: [faisabilite_juridique, viabilite_economique, potentiel_adoption, impact_securite, acceptabilite_sociale, risque_fraude, cout_operationnel, durabilite, protection_donnees]
+  recompense_par_signalement_utile_dt: 2
+  plafond_recompense_mois_dt: 10
+  modeles:
+    M1_recompenses:
+      libelle: "Récompenses pour signalements validés"
+      notes: {faisabilite_juridique: 1, viabilite_economique: 2, potentiel_adoption: 4, impact_securite: 2, acceptabilite_sociale: 2, risque_fraude: 1, cout_operationnel: 2, durabilite: 1, protection_donnees: 2}
+      justification:
+        faisabilite_juridique: "lier un gain à un signalement d'infraction aggrave le problème de l'art. 13 (NON_CONFORME DP-01) et suppose un versement nominatif"
+        viabilite_economique: "aucun financeur identifié ; coût proportionnel au volume"
+        potentiel_adoption: "un gain financier attire, mais surtout des contributeurs intensifs"
+        impact_securite: "récompenser le volume ne cible pas les accidents (moins de 14 % des décès liés aux causes ciblées)"
+        acceptabilite_sociale: "image de délation rémunérée"
+        risque_fraude: "mises en scène, doublons, comptes multiples"
+        cout_operationnel: "validation humaine accrue, paiement, contrôle"
+        durabilite: "s'arrête quand l'argent s'arrête"
+        protection_donnees: "paiement = identité réelle, fin de l'anonymat d'A2"
+    M2_assurance:
+      libelle: "Partenariat avec des assureurs"
+      notes: {faisabilite_juridique: 2, viabilite_economique: 3, potentiel_adoption: 3, impact_securite: 3, acceptabilite_sociale: 3, risque_fraude: 3, cout_operationnel: 3, durabilite: 3, protection_donnees: 2}
+      justification:
+        faisabilite_juridique: "transfert de données d'usage à un assureur : consentement distinct, déclaration INPDP ; aucun accord, aucune étude de marché"
+        viabilite_economique: "possible si l'assureur paie un service de prévention ; non démontré"
+        potentiel_adoption: "limité aux conducteurs assurés, exclut piétons et deux-roues non assurés"
+        impact_securite: "programmes de prévention d'assureurs : effets mesurés surtout avec télématique de conduite, pas avec signalements"
+        acceptabilite_sociale: "crainte d'une hausse de prime ou d'une discrimination"
+        risque_fraude: "moyen"
+        cout_operationnel: "intégration et attestations"
+        durabilite: "dépend d'un contrat commercial"
+        protection_donnees: "risque de réutilisation par l'assureur ; attestation d'usage seulement"
+    M3_non_monetaire:
+      libelle: "Avantages non monétaires"
+      notes: {faisabilite_juridique: 4, viabilite_economique: 4, potentiel_adoption: 3, impact_securite: 3, acceptabilite_sociale: 4, risque_fraude: 3, cout_operationnel: 4, durabilite: 3, protection_donnees: 4}
+      justification:
+        faisabilite_juridique: "pas de paiement, pas d'identité ; points liés à l'identifiant haché"
+        viabilite_economique: "coût faible, codes offerts par des partenaires"
+        potentiel_adoption: "motive une minorité ; effet de nouveauté"
+        impact_securite: "on peut récompenser l'utilité (risque validé), pas la dénonciation"
+        acceptabilite_sociale: "perçu comme civique"
+        risque_fraude: "plafond mensuel et validation humaine"
+        cout_operationnel: "faible"
+        durabilite: "dépend de partenaires locaux"
+        protection_donnees: "codes anonymes"
+    M4_institutionnel:
+      libelle: "Financement institutionnel"
+      notes: {faisabilite_juridique: 4, viabilite_economique: 4, potentiel_adoption: 2, impact_securite: 4, acceptabilite_sociale: 4, risque_fraude: 4, cout_operationnel: 3, durabilite: 4, protection_donnees: 4}
+      justification:
+        faisabilite_juridique: "un portage public (art. 53-54) est la piste la plus solide pour l'art. 13"
+        viabilite_economique: "Fonds de prévention (dossier avec 3 devis) ; montants non vérifiés"
+        potentiel_adoption: "ne motive pas directement les usagers"
+        impact_securite: "c'est le partenaire public qui transforme la carte en aménagements (M4 = environ 97 % de l'effet central)"
+        acceptabilite_sociale: "bonne si aucune sanction automatique"
+        risque_fraude: "faible"
+        cout_operationnel: "dossiers et rapports au financeur"
+        durabilite: "conventions pluriannuelles possibles, risque budgétaire"
+        protection_donnees: "cadre public, contrôle INPDP"

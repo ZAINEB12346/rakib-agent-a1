@@ -1,0 +1,371 @@
+# RAKIB - Agent A1 - Étape 9 - Contraintes légales, région FR (données d'entrée du générateur)
+# Même structure que contraintes_TN.yaml ; seuls les fondements et valeurs régionales changent.
+# v0.1.0 (22/12/2026) : première version, profil region_profile_FR.yaml v0.1.0.
+# Règle de statut : une règle ne peut pas être plus vérifiée que sa meilleure source ;
+# une interprétation ou une application par analogie reste A_VERIFIER.
+profil: ../etape1/region_profile_FR.yaml
+version_contraintes: 0.2.0
+statut_document: PROVISOIRE
+location: null
+
+conservation:
+  - categorie: clip_ou_photo_sur_telephone_apres_envoi
+    agents: [A2]
+    donnees_personnelles: true
+    duree_max: {valeur: 0, unite: heures, declencheur: "accusé de réception du serveur A7"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_rgpd, articles: "Art. 5 (limitation de la conservation, minimisation) — article non relu"}]
+    note: "Même règle qu'en Tunisie ; fondement français = principe général de limitation de la conservation."
+  - categorie: clip_brut_non_floute_sur_serveur
+    agents: [A7]
+    donnees_personnelles: true
+    duree_max: {valeur: 0, unite: heures, declencheur: "fin du floutage de contrôle à la réception"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_rgpd, articles: "Art. 5"}]
+  - categorie: clip_floute_et_metadonnees_signalement
+    agents: [A7, A6]
+    donnees_personnelles: true
+    duree_max: {valeur: 30, unite: jours, declencheur: "réception par le serveur A7"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements:
+      - {source_id: src_csi_videoprotection, articles: "L. 252-5, R. 253-4 : un mois au maximum pour la vidéoprotection"}
+      - {source_id: src_sp_videoprotection, articles: "1 mois en principe"}
+    note: "30 jours reste un PLAFOND par analogie avec la vidéoprotection (1 mois maximum, CSI L. 252-5), régime qui ne vise pas les applications citoyennes. Même valeur qu'en Tunisie, mais fondement différent."
+  - categorie: signalement_rejete_en_validation
+    agents: [A7]
+    donnees_personnelles: true
+    duree_max: {valeur: 0, unite: heures, declencheur: "décision de rejet"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_rgpd, articles: "Art. 5"}]
+  - categorie: evenement_agrege_sans_image
+    agents: [A6, A7]
+    donnees_personnelles: false
+    duree_max: {valeur: null, unite: duree_projet, declencheur: "fin du projet"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+  - categorie: journaux_acces_et_audit
+    agents: [A7]
+    donnees_personnelles: true
+    duree_max: {valeur: 3, unite: mois, declencheur: "création de l'entrée"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_cnil_videoprotection, articles: "R. 253-5 : journaux d'accès de la vidéoprotection gardés 3 ans au maximum"}]
+    note: "Plafond légal de référence trouvé (3 ans, vidéoprotection) ; durée de 3 mois proposée par A1 à fixer avec A7."
+  - categorie: images_drone_jeux_ouverts
+    agents: [A3]
+    donnees_personnelles: true
+    duree_max: {valeur: null, unite: duree_projet, declencheur: "fin du projet"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+  - categorie: fichiers_bruts_accidents
+    agents: [A4]
+    donnees_personnelles: false
+    duree_max: {valeur: 0, unite: jours, declencheur: "validation du nettoyage"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+    note: "En France, les BAAC de l'ONISR sont des fichiers ligne à ligne par accident (licence et anonymisation à vérifier), contrairement aux totaux annuels de l'ONSR."
+  - categorie: cache_meteo
+    agents: [A5]
+    donnees_personnelles: false
+    duree_max: {valeur: null, unite: duree_projet, declencheur: "fin du projet"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+
+floutage:
+  obligatoire: true
+  cibles: [visages, plaques]
+  etapes:
+    - {agent: A2, moment: "sur le téléphone, avant tout envoi", role: PRINCIPAL}
+    - {agent: A7, moment: "au serveur, à la réception, avant tout stockage ou affichage", role: CONTROLE}
+    - {agent: A3, moment: "dans le pipeline, avant tout envoi à A7 ou affichage", role: PRINCIPAL}
+  brut_non_floute: {conservation_autorisee: false}
+  taux_erreur_max: null
+  statut: VERIFIE_SECONDAIRE
+  nature: OBLIGATION_LEGALE
+  fondements:
+    - {source_id: src_sp_droit_image, articles: "Code civil art. 9 : accord écrit pour diffuser l'image d'une personne reconnaissable et isolée"}
+    - {source_id: src_sp_drones, articles: "pas d'images permettant de reconnaître visages et plaques sans accord"}
+  note: "En France, l'interdiction de diffuser une image reconnaissable sans accord (droit à l'image) donne un fondement plus net au floutage qu'en Tunisie."
+
+infractions_signalables:
+  statut_juridique_signalement:
+    valeur: INFORMATION_DE_RISQUE
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_cnil_videoverbalisation, articles: "Code de la route L. 130-4 : agents habilités"}]
+    note: "Seuls les agents habilités constatent ; un signalement RAKIB reste une information de risque sur un lieu."
+  liste:
+    - code: stationnement_trottoir_passage_pieton
+      libelle: {fr: "Stationnement très gênant sur trottoir, passage piéton ou piste cyclable"}
+      qualification: CONTRAVENTION
+      sanction: "4e classe : 135 € (90 € minorée, 375 € majorée)"
+      signalable_mvp: true
+      agents: [A2, A3]
+      conditions: ["plaques floutées avant envoi", "aucune identification du conducteur", "signalement validé par un humain avant toute alerte"]
+      statut: VERIFIE_SECONDAIRE
+      nature: OBLIGATION_LEGALE
+      fondements:
+        - {source_id: src_code_route_fr, articles: "R. 417-9 à R. 417-13"}
+        - {source_id: src_sp_stationnement, articles: "très gênant : 135 €"}
+        - {source_id: src_sp_amende_forfaitaire, articles: "4e classe"}
+    - code: franchissement_feu_rouge
+      libelle: {fr: "Franchissement de feu rouge"}
+      qualification: CONTRAVENTION
+      sanction: "4e classe : 135 €, 4 points (délit en Tunisie)"
+      signalable_mvp: true
+      agents: [A3]
+      conditions: ["images drone de jeux ouverts uniquement pour le MVP", "aucune identification du conducteur"]
+      statut: VERIFIE_SECONDAIRE
+      nature: OBLIGATION_LEGALE
+      fondements:
+        - {source_id: src_code_route_fr, articles: "R. 412-30"}
+        - {source_id: src_sp_points, articles: "4 points"}
+    - code: non_respect_priorite_pieton
+      libelle: {fr: "Refus de céder le passage au piéton"}
+      qualification: CONTRAVENTION
+      sanction: "4e classe : 135 €, 6 points"
+      signalable_mvp: false
+      agents: [A2]
+      conditions: ["hors MVP : détection difficile à fiabiliser"]
+      statut: VERIFIE_SECONDAIRE
+      nature: OBLIGATION_LEGALE
+      fondements:
+        - {source_id: src_code_route_fr, articles: "R. 415-11 (dans R. 415-1 à 15)"}
+        - {source_id: src_sp_points, articles: "6 points"}
+    - code: non_port_casque_deux_roues
+      libelle: {fr: "Non-port du casque à deux-roues motorisé"}
+      qualification: CONTRAVENTION
+      sanction: "4e classe : 135 €, 3 points"
+      signalable_mvp: false
+      agents: [A2]
+      conditions: ["hors MVP : vise directement une personne identifiable"]
+      statut: VERIFIE_SECONDAIRE
+      nature: OBLIGATION_LEGALE
+      fondements:
+        - {source_id: src_code_route_fr, articles: "R. 431-1"}
+        - {source_id: src_antai_bareme, articles: "4e classe, 3 points"}
+
+consentement:
+  requis: true
+  forme: "acte positif clair : case à cocher non pré-cochée + bouton « J'accepte », horodaté et versionné"
+  moment: "au premier lancement, avant toute capture ; à nouveau à chaque nouvelle version du texte"
+  langues: [fr]
+  version_texte: "1.1-FR-provisoire"
+  champs_a_completer: ["[RESPONSABLE]", "[ADRESSE_RESPONSABLE]", "[CONTACT]", "[CONTACT_DPO]"]
+  informations_obligatoires:
+    - {element: "identité et coordonnées du responsable", couvert_par: "pied de texte"}
+    - {element: "coordonnées du délégué à la protection des données, s'il y en a un", couvert_par: "pied de texte"}
+    - {element: "finalités et base légale", couvert_par: "point 3"}
+    - {element: "destinataires", couvert_par: "point 4"}
+    - {element: "transferts hors UE", couvert_par: "point 4 (aucun)"}
+    - {element: "durée de conservation", couvert_par: "point 4"}
+    - {element: "droits (accès, rectification, effacement, limitation, opposition)", couvert_par: "point 6"}
+    - {element: "droit de retirer le consentement", couvert_par: "point 6"}
+    - {element: "droit de réclamation auprès de la CNIL", couvert_par: "point 6"}
+    - {element: "caractère facultatif", couvert_par: "point 7"}
+    - {element: "existence d'une décision automatisée", couvert_par: "point 3 (validation humaine)"}
+  texte:
+    fr: |
+      RAKIB – Information et consentement (version 1.1-FR, provisoire)
+      RAKIB est une application de sécurité routière développée dans le cadre d'un projet étudiant. Lisez ce qui suit avant de l'utiliser.
+      1. Ce que nous collectons. Quand vous faites un signalement : un clip vidéo de 20 secondes au plus ou une photo, la position GPS, l'heure et le type de situation détectée. Aucun son, aucun nom, aucun numéro de téléphone. Votre appareil est représenté par un identifiant aléatoire.
+      2. Floutage. Les visages et les plaques d'immatriculation sont floutés sur votre téléphone avant l'envoi, puis contrôlés sur notre serveur. Aucune image non floutée n'est conservée. Les échanges sont chiffrés.
+      3. À quoi cela sert. À repérer les situations dangereuses et à prévenir les usagers, sur la base de votre consentement. Une intelligence artificielle détecte les situations ; une personne valide chaque signalement avant toute alerte. Votre signalement n'est pas un procès-verbal : seuls les agents habilités peuvent constater une infraction.
+      4. Où vont vos données. Uniquement sur le serveur du projet, hébergé dans l'Union européenne, et à l'équipe RAKIB. Aucun transfert hors de l'Union européenne, aucun autre destinataire. Les clips sont supprimés dès qu'ils ne sont plus utiles, au plus tard 30 jours après leur réception, et immédiatement s'ils sont rejetés.
+      5. Votre sécurité et votre responsabilité. Ne filmez jamais en conduisant : l'application bloque la capture si vous êtes au volant. Un signalement faux ou malveillant peut engager votre responsabilité.
+      6. Vos droits. Vous pouvez retirer votre accord à tout moment dans Réglages. Vous avez un droit d'accès, de rectification, d'effacement, de limitation et d'opposition : écrivez à [CONTACT]. Vous pouvez adresser une réclamation à la CNIL (www.cnil.fr).
+      7. Participation facultative. Si vous refusez, vous pouvez consulter la carte et les alertes, mais vous ne pouvez pas envoyer de signalement.
+      Responsable du traitement : [RESPONSABLE], [ADRESSE_RESPONSABLE]. Délégué à la protection des données : [CONTACT_DPO].
+      ☐ J'ai lu ces informations et j'accepte que mes signalements soient traités ainsi.
+  retrait:
+    possible: true
+    effets: ["capture bloquée", "clips en attente supprimés sans être envoyés", "données locales effacées sur demande (« Oublier cet appareil »)"]
+  statut: VERIFIE_SECONDAIRE
+  nature: OBLIGATION_LEGALE
+  fondements:
+    - {source_id: src_rgpd, articles: "Art. 6(1)(a), 13, 15 à 18, 21, 22"}
+  note: "Différences avec la Tunisie : pas d'exigence d'« écrit » ; droit de réclamation CNIL, effacement et limitation à mentionner ; plus de numéro de déclaration. Le consentement ne couvre que l'utilisateur, pas les tiers filmés (voir PB1)."
+
+diffusion_alertes:
+  niveaux: [vigilance, eleve, critique]
+  destinataires_autorises: ["utilisateurs de l'application RAKIB situés dans la zone ou sur l'itinéraire concerné"]
+  destinataires_interdits: ["publication publique hors application (réseaux sociaux, site ouvert)", "autorités : seulement via un canal municipal existant (ex. DansMaRue à Paris), après avis d'un avocat"]
+  contenu_autorise: ["type de risque", "tronçon ou maille", "niveau", "heure arrondie", "causes principales", "niveau de confiance"]
+  contenu_interdit: ["image ou vidéo, même floutée", "plaque d'immatriculation", "identifiant de l'appareil auteur du signalement", "position GPS exacte de l'auteur"]
+  precision_localisation: "tronçon ou maille, jamais la position exacte de l'auteur"
+  explication_obligatoire: true
+  validation_humaine: {requise_pour: "toute alerte issue d'un signalement citoyen ou drone", delai_max: null}
+  statut: VERIFIE_SECONDAIRE
+  nature: OBLIGATION_LEGALE
+  fondements:
+    - {source_id: src_rgpd, articles: "Art. 22 : intervention humaine"}
+    - {source_id: src_ria, articles: "Art. 50 : transparence sur l'usage de l'IA"}
+    - {source_id: src_paris_dansmarue, articles: "canal municipal de signalement du stationnement gênant"}
+  note: "La validation humaine devient une obligation (RGPD art. 22) et non plus seulement un choix de conception."
+
+hebergement_transferts:
+  pays_hebergement: FR
+  transfert_etranger: GARANTIES_REQUISES
+  services_tiers:
+    - {agent: A2, service: "Services Google Play (localisation)", pays: "A_VERIFIER", donnees: "position de l'appareil", statut: A_VERIFIER, action: "vérifier si le GPS seul suffit"}
+    - {agent: A2, service: "Tuiles OpenStreetMap", pays: "A_VERIFIER", donnees: "adresse IP et zone consultée", statut: A_VERIFIER, action: "envisager un serveur de tuiles hébergé par A7"}
+    - {agent: A5, service: "Open-Meteo", pays: "CH (décision d'adéquation de l'UE à vérifier)", donnees: "coordonnées des chefs-lieux, aucune donnée d'usager", statut: A_VERIFIER, action: "mention « Weather data by Open-Meteo.com »"}
+  statut: VERIFIE_SECONDAIRE
+  nature: OBLIGATION_LEGALE
+  fondements: [{source_id: src_rgpd, articles: "Art. 44 à 46"}]
+  note: "Hébergement supposé en France (H5-FR : UE). Libre circulation dans l'UE ; hors UE, décision d'adéquation ou garanties appropriées, sans autorisation préalable (différence avec la Tunisie)."
+
+donnees_interdites:
+  - donnee: "enregistrement sonore"
+    agents: [A2, A3]
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_cnil_videoprotection, articles: "R. 253-1 : son exclu de la vidéoprotection"}]
+    note: "Pas d'interdiction pénale spécifique trouvée (en Tunisie : art. 71 et 87) ; maintenu par minimisation et analogie."
+  - donnee: "identité civile de l'auteur (nom, téléphone, e-mail)"
+    agents: [A2, A7]
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+  - donnee: "identification du conducteur ou du propriétaire d'un véhicule filmé, y compris la lecture automatique (OCR) du numéro de plaque"
+    agents: [A2, A3, A6, A7]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements:
+      - {source_id: src_rgpd, articles: "Art. 10"}
+      - {source_id: src_loi_78_17, articles: "Art. 46"}
+    note: "La lecture automatique des plaques est réservée à des cadres légaux (police, stationnement payant). Le modèle de détection pour le floutage reste permis."
+  - donnee: "données personnelles RÉELLES relatives à des infractions commises par des tiers, tant qu'un avocat n'a pas validé le cadre"
+    agents: [A2, A3, A6, A7]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements:
+      - {source_id: src_loi_78_17, articles: "Art. 46"}
+      - {source_id: src_cnil_cepd_art10_2026, articles: "champ de l'art. 10 en discussion"}
+  - donnee: "contacts, micro, localisation en arrière-plan"
+    agents: [A2]
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+
+droits_personnes:
+  - exigence: "Le retrait du consentement bloque immédiatement l'envoi des clips en attente (défaut A2 à corriger)"
+    agents: [A2]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_rgpd, articles: "Art. 6(1)(a) ; droit de retrait (art. 7, non relu)"}]
+  - exigence: "Un signalement envoyé peut être consulté, rectifié, effacé ou limité ; une personne filmée peut s'y opposer"
+    agents: [A2, A7]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_rgpd, articles: "Art. 15 à 18, 21"}]
+  - exigence: "Toute alerte issue d'une décision automatique peut être contestée et revue par un humain"
+    agents: [A6, A7]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_rgpd, articles: "Art. 22(3)"}]
+
+anonymisation_statistiques:
+  regles: ["suppression des identifiants directs à l'ingestion", "âge en tranches", "position recalée sur tronçon ou maille", "heure arrondie à l'heure", "masquage des cellules de moins de 5 accidents dans les sorties publiques"]
+  seuil_cellule_min: 5
+  agents: [A4, A6]
+  statut: A_VERIFIER
+  nature: CHOIX_A1
+  fondements: []
+
+formalites:
+  - formalite: "Analyse d'impact relative à la protection des données (AIPD)"
+    avant: "toute collecte réelle auprès du public"
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_rgpd, articles: "Art. 35(3)(c)"}, {source_id: src_cnil_videoprotection, articles: "AIPD obligatoire en cas de surveillance d'une zone publique"}]
+    note: "Remplace la déclaration préalable tunisienne. Consultation préalable de la CNIL (art. 36) si le risque résiduel reste élevé : A_VERIFIER."
+  - formalite: "Registre des traitements et désignation éventuelle d'un délégué à la protection des données"
+    avant: "pilote"
+    statut: A_VERIFIER
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_rgpd, articles: "Art. 30, 37 (non relus)"}]
+  - formalite: "Avis écrit d'un avocat sur l'art. 46 de la loi 78-17 et l'art. 10 du RGPD"
+    avant: "tout pilote réel avec des usagers"
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_loi_78_17, articles: "Art. 46"}, {source_id: src_cnil_cepd_art10_2026, articles: "avis CEPD de décembre 2026"}]
+  - formalite: "Engagement de conformité préalable envoyé à la CNIL si une autorité publique porte le pilote et filme la voie publique"
+    avant: "pilote porté par une autorité"
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_cnil_videoprotection, articles: "CSI R. 253-7 ; loi 78-17 art. 31 IV"}]
+  - formalite: "Conformité au règlement IA : transparence (art. 50) ; obligations haut risque à partir du 02/12/2027 si RAKIB sert les forces de l'ordre"
+    avant: "déploiement"
+    statut: A_VERIFIER
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_ria, articles: "Art. 50, annexe III"}]
+
+points_bloquants:
+  - id: PB1
+    description: "Traitement de données relatives aux infractions commises par des tiers par un acteur privé : l'art. 46 de la loi 78-17 n'ouvre aucune catégorie adaptée ; l'art. 10 du RGPD exige le contrôle d'une autorité publique ou un texte."
+    impact: BLOQUANT_POTENTIEL
+    fondements: [{source_id: src_loi_78_17, articles: "Art. 46"}, {source_id: src_rgpd, articles: "Art. 10"}]
+    action: "Même stratégie qu'en Tunisie : données fictives ou anonymes, floutage, information de risque sur un lieu. Piste propre à la France : portage par une commune qui dispose déjà d'un canal de signalement (ex. DansMaRue à Paris). Suivre l'avis du CEPD de décembre 2026."
+  - id: PB2
+    description: "Transmission aux autorités : pas de canal pour des vidéos, mais un canal municipal de signalement texte existe à Paris"
+    impact: MOYEN
+    fondements: [{source_id: src_paris_dansmarue, articles: "DansMaRue, 3975"}]
+    action: "Étudier une passerelle vers le canal municipal, sans image, après avis d'un avocat."
+  - id: PB3
+    description: "Drones : cadre UE existant, mais survol de l'espace public en agglomération interdit en catégorie ouverte"
+    impact: MOYEN
+    fondements: [{source_id: src_sp_drones, articles: "catégorie ouverte"}]
+    action: "Aucun vol réel pendant le MVP."
+
+# ---------- Extension PROVISOIRE A1 (v0.1, 25/12/2026) : non prévue par le contrat d'interface commun ----------
+extension_provisoire_a1:
+  version_extension: "0.1"
+  statut_contrat: PROVISOIRE_NON_ADOPTE
+  comportement_par_defaut: INTERDIT
+  conditions_captation:
+    contextes_autorises: [PIETON, PASSAGER_CONFIRME]
+    contextes_interdits: [CONDUCTEUR, CONDUCTEUR_DEUX_ROUES, CONTEXTE_INCERTAIN]
+    vitesse_max_pieton_kmh: 8
+    confirmation_passager: "déclaration explicite à chaque capture (règle de conception)"
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_code_route_fr, articles: "Art. R412-6-1 (téléphone tenu en main)"}]
+  trajets_habituels:
+    calcul: SUR_TELEPHONE_UNIQUEMENT
+    envoi_serveur: false
+    conservation_telephone: "effaçable par l'utilisateur à tout moment"
+    statut: VERIFIE_SECONDAIRE
+    nature: CHOIX_A1
+    fondements: [{source_id: src_rgpd, articles: "Art. 5.1.c (minimisation), 25 (protection dès la conception)"}]
+  validation_humaine:
+    requise_pour: [SIGNALEMENT_CITOYEN, ALERTE_ISSUE_DE_SIGNALEMENT, DETECTION_DRONE]
+    non_requise_pour: [ALERTE_METEO_A5, CARTE_AGREGEE_A4]
+    sanction_automatique: INTERDITE
+    statut: VERIFIE_SECONDAIRE
+    nature: CHOIX_A1
+    fondements: [{source_id: src_rgpd, articles: "Art. 22 (décision fondée exclusivement sur un traitement automatisé)"}]
+  donnees_drone:
+    vol_reel: INTERDIT
+    rejeu_videos_enregistrees: AUTORISE_SI_LICENCE_VERIFIEE
+    jeux_ouverts_licence_non_verifiee: INTERDIT
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_sp_drones, articles: "règles de vol en catégorie ouverte"}]

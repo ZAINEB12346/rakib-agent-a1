@@ -1,0 +1,177 @@
+# Généré par generer_profils_zones.py. Ne pas modifier à la main.
+meta:
+  zone_id: grand_tunis
+  version: 1.0.0
+  date: '2026-12-25'
+identite:
+  pays: Tunisie
+  code_iso_3166_1: TN
+  nom: Grand Tunis
+  niveau_administratif: gouvernorat
+  gouvernorats:
+  - Tunis
+  - Ariana
+  - Ben Arous
+  - Manouba
+  langues:
+  - ar
+  - fr
+profil_national: ../../etape1/region_profile_TN.yaml
+cadre_juridique_local:
+  textes_nationaux: 'hérités du profil national : même législation pour toutes les zones tunisiennes'
+  dispositions_locales:
+    valeur: null
+    statut: A_VERIFIER
+    note: arrêtés municipaux (stationnement, circulation) non recherchés ; aucune différence réglementaire n'est supposée entre zones
+autorites_locales:
+- nom: 'Gouvernorat(s) : Tunis, Ariana, Ben Arous, Manouba'
+  role: autorité régionale
+  statut: VERIFIE_SECONDAIRE
+- nom: Municipalités de la zone
+  role: voirie communale, aménagements (partenaire du mécanisme M4)
+  statut: A_VERIFIER
+  note: liste et contacts à obtenir ; aucun partenariat à ce jour
+demographie:
+  population:
+    valeur: 2885040
+    unite: habitants
+    annee_reference: 2024
+    statut: VERIFIE_OFFICIEL
+    source: INS, RGPH 2024 (src_ins_rgph_2024 du profil national)
+  population_tunis:
+    valeur: 1075306
+    unite: habitants
+    annee_reference: 2024
+    statut: VERIFIE_OFFICIEL
+    source: INS, RGPH 2024 (src_ins_rgph_2024 du profil national)
+  population_ariana:
+    valeur: 668552
+    unite: habitants
+    annee_reference: 2024
+    statut: VERIFIE_OFFICIEL
+    source: INS, RGPH 2024 (src_ins_rgph_2024 du profil national)
+  population_ben_arous:
+    valeur: 722828
+    unite: habitants
+    annee_reference: 2024
+    statut: VERIFIE_OFFICIEL
+    source: INS, RGPH 2024 (src_ins_rgph_2024 du profil national)
+  population_manouba:
+    valeur: 418354
+    unite: habitants
+    annee_reference: 2024
+    statut: VERIFIE_OFFICIEL
+    source: INS, RGPH 2024 (src_ins_rgph_2024 du profil national)
+accidentologie:
+  accidents_par_an:
+    valeur: 1770.3
+    unite: accidents/an
+    annee_reference: moyenne 2022-2024
+    statut: CALCULE
+    source: https://www.onsr.nat.tn/onsr/index.php?page=4ar (XML gouvernorat, 2022-2024)
+  tues_par_an:
+    valeur: 207.0
+    unite: tués/an
+    annee_reference: moyenne 2022-2024
+    statut: CALCULE
+    source: https://www.onsr.nat.tn/onsr/index.php?page=4ar (XML gouvernorat, 2022-2024)
+  blesses_par_an:
+    valeur: 2296.7
+    unite: blessés/an
+    annee_reference: moyenne 2022-2024
+    statut: CALCULE
+    source: https://www.onsr.nat.tn/onsr/index.php?page=4ar (XML gouvernorat, 2022-2024)
+  tues_pour_100k:
+    valeur: 7.2
+    unite: tués/100 000 hab.
+    statut: CALCULE
+    source: ONSR et RGPH 2024
+  accidents_pour_100k:
+    valeur: 61.4
+    unite: accidents/100 000 hab.
+    statut: CALCULE
+    source: ONSR et RGPH 2024
+  letalite:
+    valeur: 11.7
+    unite: tués pour 100 accidents
+    statut: CALCULE
+    source: https://www.onsr.nat.tn/onsr/index.php?page=4ar (XML gouvernorat, 2022-2024)
+  accidents_par_an_tunis:
+    valeur: 983.0
+    unite: accidents/an
+    annee_reference: moyenne 2022-2024
+    statut: CALCULE
+    source: https://www.onsr.nat.tn/onsr/index.php?page=4ar (XML gouvernorat, 2022-2024)
+  accidents_par_an_ariana:
+    valeur: 240.3
+    unite: accidents/an
+    annee_reference: moyenne 2022-2024
+    statut: CALCULE
+    source: https://www.onsr.nat.tn/onsr/index.php?page=4ar (XML gouvernorat, 2022-2024)
+  accidents_par_an_ben_arous:
+    valeur: 408.0
+    unite: accidents/an
+    annee_reference: moyenne 2022-2024
+    statut: CALCULE
+    source: https://www.onsr.nat.tn/onsr/index.php?page=4ar (XML gouvernorat, 2022-2024)
+  accidents_par_an_manouba:
+    valeur: 139.0
+    unite: accidents/an
+    annee_reference: moyenne 2022-2024
+    statut: CALCULE
+    source: https://www.onsr.nat.tn/onsr/index.php?page=4ar (XML gouvernorat, 2022-2024)
+  causes_par_gouvernorat:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: 'l''ONSR publie les causes au niveau national seulement : le moteur applique les parts nationales'
+  accidents_geolocalises:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: non publiés ; demande à adresser à l'ONSR
+  exposition_trafic:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: véhicules-km non publiés par gouvernorat
+    unite: véhicules-km
+reseau_routier:
+  longueur_reseau:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: à calculer depuis OpenStreetMap (A4) ou à demander au ministère de l'Équipement
+    unite: km
+  carrefours_a_feux:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: à extraire d'OpenStreetMap (A4)
+    unite: carrefours
+contexte_economique:
+  taux_chomage:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: disponible à l'INS par gouvernorat, non encore extrait
+    unite: '%'
+  parc_automobile:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: ATTT, non publié par gouvernorat dans les sources consultées
+    unite: véhicules
+connectivite:
+  taux_equipement_smartphone:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: seule la valeur nationale (73 %, 2024) est connue ; elle n'est pas transposée à la zone
+    unite: '%'
+  menages_connectes_internet:
+    valeur: null
+    statut: DONNEE_MANQUANTE
+    note: valeur nationale 40,4 % (RGPH 2024) ; valeur par gouvernorat à extraire de l'INS
+    unite: '%'
+donnees_disponibles:
+- nom: ONSR, accidents par gouvernorat (XML, agrégés)
+  disponible: true
+- nom: INS, population RGPH 2024
+  disponible: true
+- nom: Accidents géolocalisés
+  disponible: false
+- nom: OpenStreetMap (ODbL)
+  disponible: true

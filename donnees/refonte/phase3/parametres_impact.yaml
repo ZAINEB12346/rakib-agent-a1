@@ -1,0 +1,50 @@
+# RAKIB - A1 - Phase 3 - Paramètres du modèle d'impact (v0.1.0, 25/12/2026)
+# Générique : aucune donnée région. Les volumes viennent de la table ONSR (diagnostic).
+# Pour chaque paramètre : prudent / central / optimiste (Monte-Carlo : loi triangulaire
+# min = prudent, mode = central, max = optimiste) + statut + justification.
+# TOUTES les valeurs ci-dessous sont des HYPOTHESES tant que le pilote n'a rien mesuré.
+meta: {version: 0.1.0, date: "2026-12-25", annees_reference: [2022, 2023, 2024], graine_monte_carlo: 20261225, tirages: 10000}
+montee_en_charge: {annee_1: 0.3, annee_2: 0.6, annee_3_et_plus: 1.0, statut: hypothese,
+  justification: "adoption progressive ; valeur unique, testée en sensibilité via les paramètres d'adoption"}
+ratio_oms_onsr_deces: {valeur: 1.97, statut: estimation, source: "OMS GSRR 2023 : 2 004 estimés / 1 015 ONSR (2021)"}
+cout_par_victime_dt:
+  statut: a_verifier
+  calcul: "1,73 Md DT (étude nationale 08/07/2026, presse) / (1 216 tués + 7 909 blessés ONSR 2023)"
+  valeur: 189589
+  note: "moyenne brute tués + blessés ; ne distingue pas un décès d'un blessé léger ; à remplacer par les valeurs du rapport complet"
+mecanismes:
+  M1:
+    nom: Signalement citoyen du stationnement sur passage ou trottoir
+    causes_cibles: ["Traversée de la chaussée (piéton)"]
+    formule: "r = couverture * p_signalement * p_validation * p_action * efficacite"
+    parametres:
+      couverture: {prudent: 0.05, central: 0.10, optimiste: 0.25, justification: "part des accidents de la cause cible situés dans les rues où l'application est utilisée"}
+      p_signalement: {prudent: 0.20, central: 0.40, optimiste: 0.60, justification: "probabilité qu'un point d'obstruction récurrent soit signalé au moins une fois par mois"}
+      p_validation: {prudent: 0.60, central: 0.70, optimiste: 0.80, justification: "part des signalements validés par un humain (à mesurer par A7)"}
+      p_action: {prudent: 0.00, central: 0.10, optimiste: 0.50, justification: "part des points signalés réellement aménagés par la commune ; 0 sans partenaire"}
+      efficacite: {prudent: 0.05, central: 0.10, optimiste: 0.30, justification: "baisse des accidents cibles au point aménagé ; NYC DOT 2025 : panneau seul sans effet, aménagement physique plus efficace (non chiffré)"}
+  M2:
+    nom: Drone sur carrefour (feu rouge, priorité, stop, sens interdit)
+    causes_cibles: ["Franchissement du feu rouge", "Non-respect de la priorité", "Non-respect du stop", "Circulation en sens interdit"]
+    formule: "r = couverture * rappel_detection * p_action * efficacite"
+    parametres:
+      couverture: {prudent: 0.00, central: 0.02, optimiste: 0.05, justification: "part des accidents cibles aux carrefours survolés ; 0 tant qu'aucun vol réel n'est autorisé"}
+      rappel_detection: {prudent: 0.70, central: 0.80, optimiste: 0.90, justification: "à mesurer par A3 sur jeu annoté (critère du cahier des charges)"}
+      p_action: {prudent: 0.00, central: 0.30, optimiste: 0.60, justification: "probabilité que l'autorité agisse (réglage des feux, agents aux heures critiques)"}
+      efficacite: {prudent: 0.05, central: 0.10, optimiste: 0.13, justification: "max = effet prudent des caméras AVEC amende (Cochrane RR 0,87) ; sans sanction automatique, valeur inférieure"}
+  M3:
+    nom: Alertes de risque aux usagers
+    causes_cibles: TOUTES
+    formule: "r = part_usagers_actifs * taux_lecture * effet_comportement"
+    parametres:
+      part_usagers_actifs: {prudent: 0.005, central: 0.02, optimiste: 0.05, justification: "part des usagers de la route de la zone qui utilisent l'application chaque mois (smartphone 73 % ; aucune donnée d'adoption)"}
+      taux_lecture: {prudent: 0.20, central: 0.40, optimiste: 0.60, justification: "part des alertes ouvertes (à mesurer par A7)"}
+      effet_comportement: {prudent: -0.02, central: 0.00, optimiste: 0.03, justification: "aucune étude publiée ; négatif = distraction ; voir phase 2"}
+  M4:
+    nom: Carte de risque pour les décideurs
+    causes_cibles: TOUTES
+    formule: "r = p_partenaire * part_accidents_zones_ciblees * gain_vs_carte_historique"
+    parametres:
+      p_partenaire: {prudent: 0.00, central: 0.50, optimiste: 1.00, justification: "probabilité qu'un partenaire public utilise la carte ; aucun accord à ce jour"}
+      part_accidents_zones_ciblees: {prudent: 0.10, central: 0.20, optimiste: 0.30, justification: "part des accidents de la zone dans les k zones les plus à risque (à mesurer par A4/A6)"}
+      gain_vs_carte_historique: {prudent: 0.00, central: 0.02, optimiste: 0.05, justification: "baisse supplémentaire due à la prédiction par rapport à une simple carte des points noirs ; DDACTS 'prometteur' non chiffré"}

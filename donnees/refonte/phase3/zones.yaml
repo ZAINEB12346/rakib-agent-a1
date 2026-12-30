@@ -1,0 +1,4 @@
+# Zones d'étude (choix de l'équipe A1, 25/12/2026). Les noms de gouvernorats suivent la table ONSR traduite.
+zones:
+  Grand Tunis: [Tunis, Ariana, Ben Arous, Manouba]
+  Sfax: [Sfax]

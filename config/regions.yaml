@@ -1,0 +1,50 @@
+# RAKIB - A1 - Configuration des exécutions par région (chemins relatifs à ce fichier).
+# Seul endroit, avec les profils et les fichiers de contraintes, où une région est nommée.
+# Une entrée absente ou null signifie « donnée non disponible » : le module correspondant est sauté
+# et le rapport le dit, sans rien inventer.
+schemas:
+  profil: ../donnees/etape1/region_profile.schema.yaml
+  profil_zone: ../donnees/refonte/profils_zones/zone_profile.schema.yaml
+  legal_constraints: ../donnees/etape5/legal_constraints.schema.json
+  extension_provisoire: ../donnees/etape5/extension_provisoire_a1.schema.json
+integration:
+  contrat: contrat.yaml
+  deploiement: deploiement.yaml
+  ecran_libelles: ecran_libelles.yaml
+communs:
+  parametres_impact: ../donnees/refonte/phase3/parametres_impact.yaml
+  parametres_economie: ../donnees/refonte/phase6/parametres_economie.yaml
+regions:
+  grand_tunis:
+    libelle: "Grand Tunis (Tunis, Ariana, Ben Arous, Manouba)"
+    profil: ../donnees/etape1/region_profile_TN.yaml
+    profil_zone: ../donnees/refonte/profils_zones/profil_zone_grand_tunis.yaml
+    contraintes: ../donnees/etape5/contraintes_TN.yaml
+    base_juridique: ../donnees/refonte/phase5/base_juridique_TN.yaml
+    evaluation_risques: ../donnees/etape6/evaluation_TN_sectionA.yaml
+    accidents: ../donnees/refonte/donnees/onsr_2014_2025.csv
+    zone_impact: {Grand Tunis: [Tunis, Ariana, Ben Arous, Manouba]}
+    niveau_economique: pilote
+    enquete: {resultats: ../donnees/refonte/enquete/resultats/resultats_enquete.json, portee: "Tunisie entière, tous gouvernorats confondus ; trop peu de réponses pour conclure sur une seule zone"}
+  sfax:
+    libelle: "Sfax (gouvernorat)"
+    profil: ../donnees/etape1/region_profile_TN.yaml
+    profil_zone: ../donnees/refonte/profils_zones/profil_zone_sfax.yaml
+    contraintes: ../donnees/etape5/contraintes_TN.yaml
+    base_juridique: ../donnees/refonte/phase5/base_juridique_TN.yaml
+    evaluation_risques: ../donnees/etape6/evaluation_TN_sectionA.yaml
+    accidents: ../donnees/refonte/donnees/onsr_2014_2025.csv
+    zone_impact: {Sfax: [Sfax]}
+    niveau_economique: pilote
+    enquete: {resultats: ../donnees/refonte/enquete/resultats/resultats_enquete.json, portee: "Tunisie entière, tous gouvernorats confondus ; trop peu de réponses pour conclure sur une seule zone"}
+  france:
+    libelle: "France (comparaison et leçons, pilote de référence Paris)"
+    profil: ../donnees/etape1/region_profile_FR.yaml
+    profil_zone: null
+    contraintes: ../donnees/etape5/contraintes_FR.yaml
+    base_juridique: null
+    evaluation_risques: ../donnees/etape6/evaluation_FR_sectionA.yaml
+    accidents: null
+    zone_impact: null
+    niveau_economique: null
+    enquete: null

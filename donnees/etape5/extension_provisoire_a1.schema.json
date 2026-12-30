@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rakib/A1/extension_provisoire_a1/0.1",
+  "title": "Extension PROVISOIRE du payload legal_constraints proposée par A1 (non adoptée par le contrat commun)",
+  "type": "object",
+  "required": ["version_extension", "statut_contrat", "comportement_par_defaut", "conditions_captation", "trajets_habituels", "validation_humaine", "donnees_drone"],
+  "additionalProperties": false,
+  "$defs": {
+    "regle": {"type": "object", "required": ["statut", "nature", "fondements"],
+      "properties": {"statut": {"enum": ["A_VERIFIER", "VERIFIE_SECONDAIRE", "VERIFIE_OFFICIEL"]},
+                     "nature": {"enum": ["OBLIGATION_LEGALE", "CHOIX_A1"]},
+                     "fondements": {"type": "array", "minItems": 1}}},
+    "contexte": {"enum": ["PIETON", "PASSAGER_CONFIRME", "CONDUCTEUR", "CONDUCTEUR_DEUX_ROUES", "CONTEXTE_INCERTAIN"]}
+  },
+  "properties": {
+    "version_extension": {"type": "string"},
+    "statut_contrat": {"const": "PROVISOIRE_NON_ADOPTE"},
+    "comportement_par_defaut": {"const": "INTERDIT"},
+    "conditions_captation": {"allOf": [{"$ref": "#/$defs/regle"}, {"type": "object", "required": ["contextes_autorises", "contextes_interdits"],
+      "properties": {"contextes_autorises": {"type": "array", "items": {"$ref": "#/$defs/contexte"}},
+                     "contextes_interdits": {"type": "array", "items": {"$ref": "#/$defs/contexte"}},
+                     "vitesse_max_pieton_kmh": {"type": "number", "minimum": 0}}}]},
+    "trajets_habituels": {"allOf": [{"$ref": "#/$defs/regle"}, {"type": "object", "required": ["calcul", "envoi_serveur"],
+      "properties": {"calcul": {"const": "SUR_TELEPHONE_UNIQUEMENT"}, "envoi_serveur": {"const": false}}}]},
+    "validation_humaine": {"allOf": [{"$ref": "#/$defs/regle"}, {"type": "object", "required": ["requise_pour", "sanction_automatique"],
+      "properties": {"sanction_automatique": {"const": "INTERDITE"}}}]},
+    "donnees_drone": {"allOf": [{"$ref": "#/$defs/regle"}, {"type": "object", "required": ["vol_reel"],
+      "properties": {"vol_reel": {"enum": ["INTERDIT", "AUTORISE_AVEC_PREUVE"]}}}]}
+  }
+}

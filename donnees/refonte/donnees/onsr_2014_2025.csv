@@ -1,0 +1,1129 @@
+annee,dimension,libelle_ar,libelle_fr,accidents,tues,blesses
+2014,gouvernorat,قبلي,Kébili,77,25,117
+2014,gouvernorat,زغوان,Zaghouan,94,44,186
+2014,gouvernorat,توزر,Tozeur,109,21,140
+2014,gouvernorat,الكاف,Le Kef,116,31,213
+2014,gouvernorat,تطاوين,Tataouine,153,24,267
+2014,gouvernorat,سليانة,Siliana,169,42,302
+2014,gouvernorat,جندوبة,Jendouba,196,42,277
+2014,gouvernorat,المنستير,Monastir,208,71,308
+2014,gouvernorat,قفصة,Gafsa,219,55,355
+2014,gouvernorat,المهدية,Mahdia,228,58,396
+2014,gouvernorat,مدنين,Médenine,243,104,405
+2014,gouvernorat,بنزرت,Bizerte,253,38,402
+2014,gouvernorat,باجة,Béja,257,70,434
+2014,gouvernorat,القيروان,Kairouan,276,79,497
+2014,gouvernorat,القصرين,Kasserine,280,64,445
+2014,gouvernorat,سيدي بوزيد,Sidi Bouzid,292,60,488
+2014,gouvernorat,قابس,Gabès,298,64,456
+2014,gouvernorat,منوبة,Manouba,327,50,492
+2014,gouvernorat,اريانة,Ariana,377,30,562
+2014,gouvernorat,سوسة,Sousse,398,112,595
+2014,gouvernorat,نابل,Nabeul,529,121,815
+2014,gouvernorat,صفاقس,Sfax,548,118,910
+2014,gouvernorat,بنعروس,Ben Arous,616,74,860
+2014,gouvernorat,تونس,Tunis,1706,168,2428
+2014,cause,طريق به انزلاق,Chaussée glissante,2,4,19
+2014,cause,اللعب بالطريق العام,Jeu sur la voie publique,3,0,6
+2014,cause,خلل فني,Défaillance technique,6,1,12
+2014,cause,فتح باب,Ouverture de portière,13,1,15
+2014,cause,السياقة في حالة تعب,Conduite en état de fatigue,16,5,30
+2014,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,45,7,41
+2014,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,52,7,86
+2014,cause,السياقة بدون رخصة,Conduite sans permis,53,24,74
+2014,cause,عبور السكة,Franchissement de voie ferrée,58,41,77
+2014,cause,السير في اتجاه محجر,Circulation en sens interdit,69,14,118
+2014,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,96,47,139
+2014,cause,انفلاق عجلة,Éclatement de pneu,102,37,217
+2014,cause,السياقة في حالة سكر,Conduite en état d'ivresse,116,27,187
+2014,cause,اهمال حدث,Négligence envers un enfant,141,18,128
+2014,cause,عدم احترام علامة قف,Non-respect du stop,162,18,284
+2014,cause,السير الى الوراء,Marche arrière,178,14,201
+2014,cause,المجاوزة الممنوعة,Dépassement interdit,234,65,577
+2014,cause,تغيير اتجاه,Changement de direction,292,38,439
+2014,cause,عدم ملازمة اليمين,Non-maintien à droite,601,219,1365
+2014,cause,المداهمة,Collision par l'arrière (talonnage),604,93,1188
+2014,cause,عدم احترام الاولوية,Non-respect de la priorité,830,75,1293
+2014,cause,السهو وعدم الانتباه,Inattention,1051,136,1490
+2014,cause,السرعة,Vitesse,1194,416,2351
+2014,cause,شق الطريق,Traversée de la chaussée (piéton),2051,258,2013
+2014,heure,02-00,00h-02h,254,84,455
+2014,heure,04-02,02h-04h,148,52,262
+2014,heure,06-04,04h-06h,184,86,313
+2014,heure,08-06,06h-08h,576,158,951
+2014,heure,10-08,08h-10h,705,99,1048
+2014,heure,12-10,10h-12h,852,116,1224
+2014,heure,14-12,12h-14h,985,147,1475
+2014,heure,16-14,14h-16h,914,147,1463
+2014,heure,18-16,16h-18h,1052,150,1659
+2014,heure,20-18,18h-20h,1088,218,1621
+2014,heure,22-20,20h-22h,754,167,1165
+2014,heure,24-22,22h-24h,457,141,714
+2014,mois,جانفي,01-janvier,745,95,1173
+2014,mois,فيفري,02-février,627,104,945
+2014,mois,مارس,03-mars,647,109,1017
+2014,mois,افريل,04-avril,821,132,1190
+2014,mois,ماي,05-mai,726,118,1075
+2014,mois,جوان,06-juin,733,160,1132
+2014,mois,جويلية,07-juillet,606,135,1049
+2014,mois,اوت,08-août,771,172,1278
+2014,mois,سبتمبر,09-septembre,607,148,965
+2014,mois,اكتوبر,10-octobre,618,139,942
+2014,mois,نوفمبر,11-novembre,583,123,859
+2014,mois,ديسمبر,12-décembre,485,130,725
+2014,route,داخل تجمع سكني,En agglomération (autre),3094,434,4085
+2014,route,شارع,Avenue,1349,121,1832
+2014,route,وطنية,Route nationale,1237,431,2559
+2014,route,محلية,Route locale,819,181,1388
+2014,route,جهوية,Route régionale,806,284,1488
+2014,route,نهج,Rue,320,17,374
+2014,route,سيارة,Autoroute,110,62,248
+2014,route,مفترق,Intersection,110,17,178
+2014,route,سريعة,Voie express,101,14,163
+2014,route,حزامية,Rocade,23,4,35
+2014,implique,السيارة الخفيفة,Voiture légère,4571,816,7579
+2014,implique,الدراجة النارية,Motocyclette,2798,448,3337
+2014,implique,المترجل,Piéton,2702,396,2747
+2014,implique,الشاحنة الخفيفة,Camionnette,2112,544,3557
+2014,implique,سيارة أجرة,Taxi,981,111,1927
+2014,implique,إنقلاب وسيلة,Renversement de véhicule,840,275,1697
+2014,implique,الشاحنة الثقيلة,Poids lourd,412,194,711
+2014,implique,إصطدام بحاجز,Choc contre obstacle,273,88,568
+2014,implique,حافلة النقل,Bus,226,54,503
+2014,implique,الدراجة العادية,Bicyclette,222,28,204
+2014,implique,الجرار,Tracteur,75,16,120
+2014,implique,القطار,Train,54,43,61
+2014,implique,سقوط راكب,Chute de passager,49,7,45
+2014,implique,المترو,Métro,25,6,153
+2014,implique,آلة الأشغال,Engin de travaux,21,6,19
+2014,implique,صدم حيوان,Collision avec un animal,1,3,2
+2015,gouvernorat,قبلي,Kébili,80,21,129
+2015,gouvernorat,زغوان,Zaghouan,80,30,175
+2015,gouvernorat,توزر,Tozeur,81,14,95
+2015,gouvernorat,الكاف,Le Kef,108,33,156
+2015,gouvernorat,تطاوين,Tataouine,153,21,254
+2015,gouvernorat,سليانة,Siliana,160,21,247
+2015,gouvernorat,جندوبة,Jendouba,193,34,248
+2015,gouvernorat,بنزرت,Bizerte,210,42,310
+2015,gouvernorat,سيدي بوزيد,Sidi Bouzid,215,76,364
+2015,gouvernorat,باجة,Béja,226,56,413
+2015,gouvernorat,قفصة,Gafsa,227,58,360
+2015,gouvernorat,مدنين,Médenine,233,94,362
+2015,gouvernorat,منوبة,Manouba,239,44,363
+2015,gouvernorat,القصرين,Kasserine,242,53,382
+2015,gouvernorat,قابس,Gabès,252,77,404
+2015,gouvernorat,المنستير,Monastir,261,59,329
+2015,gouvernorat,القيروان,Kairouan,270,118,496
+2015,gouvernorat,المهدية,Mahdia,282,46,517
+2015,gouvernorat,سوسة,Sousse,305,96,505
+2015,gouvernorat,اريانة,Ariana,368,41,463
+2015,gouvernorat,نابل,Nabeul,456,68,669
+2015,gouvernorat,صفاقس,Sfax,530,117,825
+2015,gouvernorat,بنعروس,Ben Arous,538,57,782
+2015,gouvernorat,تونس,Tunis,1517,131,2035
+2015,cause,خلل فني,Défaillance technique,2,0,6
+2015,cause,طريق به انزلاق,Chaussée glissante,4,0,17
+2015,cause,السياقة في حالة تعب,Conduite en état de fatigue,10,5,23
+2015,cause,فتح باب,Ouverture de portière,16,1,15
+2015,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,50,7,86
+2015,cause,السياقة بدون رخصة,Conduite sans permis,55,23,64
+2015,cause,عبور السكة,Franchissement de voie ferrée,61,29,63
+2015,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,73,15,62
+2015,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,92,36,131
+2015,cause,السير في اتجاه محجر,Circulation en sens interdit,94,16,130
+2015,cause,السياقة في حالة سكر,Conduite en état d'ivresse,98,13,154
+2015,cause,انفلاق عجلة,Éclatement de pneu,105,39,266
+2015,cause,عدم احترام علامة قف,Non-respect du stop,105,20,178
+2015,cause,اهمال حدث,Négligence envers un enfant,119,19,101
+2015,cause,المجاوزة الممنوعة,Dépassement interdit,168,57,396
+2015,cause,السير الى الوراء,Marche arrière,177,16,197
+2015,cause,تغيير اتجاه,Changement de direction,225,29,383
+2015,cause,عدم ملازمة اليمين,Non-maintien à droite,478,181,1039
+2015,cause,المداهمة,Collision par l'arrière (talonnage),528,69,937
+2015,cause,عدم احترام الاولوية,Non-respect de la priorité,666,58,1026
+2015,cause,السهو وعدم الانتباه,Inattention,1014,110,1468
+2015,cause,السرعة,Vitesse,1162,415,2260
+2015,cause,شق الطريق,Traversée de la chaussée (piéton),1924,249,1881
+2015,heure,02-00,00h-02h,257,84,424
+2015,heure,04-02,02h-04h,136,48,248
+2015,heure,06-04,04h-06h,187,80,343
+2015,heure,08-06,06h-08h,549,135,881
+2015,heure,10-08,08h-10h,638,89,969
+2015,heure,12-10,10h-12h,838,114,1142
+2015,heure,14-12,12h-14h,853,120,1231
+2015,heure,16-14,14h-16h,797,145,1201
+2015,heure,18-16,16h-18h,966,156,1515
+2015,heure,20-18,18h-20h,954,188,1380
+2015,heure,22-20,20h-22h,697,166,1048
+2015,heure,24-22,22h-24h,354,82,501
+2015,mois,جانفي,01-janvier,621,102,847
+2015,mois,فيفري,02-février,544,98,775
+2015,mois,مارس,03-mars,583,87,871
+2015,mois,افريل,04-avril,620,104,839
+2015,mois,ماي,05-mai,700,97,1041
+2015,mois,جوان,06-juin,600,129,959
+2015,mois,جويلية,07-juillet,694,163,1182
+2015,mois,اوت,08-août,681,138,1145
+2015,mois,سبتمبر,09-septembre,629,129,955
+2015,mois,اكتوبر,10-octobre,557,139,824
+2015,mois,نوفمبر,11-novembre,502,117,686
+2015,mois,ديسمبر,12-décembre,495,104,759
+2015,route,داخل تجمع سكني,En agglomération (autre),2606,387,3416
+2015,route,شارع,Avenue,1458,130,1852
+2015,route,وطنية,Route nationale,1032,389,2113
+2015,route,جهوية,Route régionale,744,204,1352
+2015,route,محلية,Route locale,697,199,1164
+2015,route,نهج,Rue,320,20,371
+2015,route,مفترق,Intersection,129,7,180
+2015,route,سيارة,Autoroute,102,40,249
+2015,route,سريعة,Voie express,91,19,115
+2015,route,حزامية,Rocade,47,12,71
+2015,implique,السيارة الخفيفة,Voiture légère,4277,740,6870
+2015,implique,الدراجة النارية,Motocyclette,2498,419,2907
+2015,implique,المترجل,Piéton,2485,364,2484
+2015,implique,الشاحنة الخفيفة,Camionnette,1802,479,2981
+2015,implique,سيارة أجرة,Taxi,851,89,1630
+2015,implique,إنقلاب وسيلة,Renversement de véhicule,781,284,1629
+2015,implique,الشاحنة الثقيلة,Poids lourd,329,142,502
+2015,implique,إصطدام بحاجز,Choc contre obstacle,259,83,575
+2015,implique,الدراجة العادية,Bicyclette,181,18,179
+2015,implique,حافلة النقل,Bus,159,21,386
+2015,implique,سقوط راكب,Chute de passager,76,16,64
+2015,implique,القطار,Train,59,38,83
+2015,implique,الجرار,Tracteur,54,24,67
+2015,implique,المترو,Métro,37,6,50
+2015,implique,آلة الأشغال,Engin de travaux,24,5,23
+2016,gouvernorat,قبلي,Kébili,66,15,92
+2016,gouvernorat,زغوان,Zaghouan,81,34,153
+2016,gouvernorat,توزر,Tozeur,106,12,157
+2016,gouvernorat,الكاف,Le Kef,117,38,212
+2016,gouvernorat,تطاوين,Tataouine,148,22,240
+2016,gouvernorat,جندوبة,Jendouba,155,39,194
+2016,gouvernorat,بنزرت,Bizerte,180,46,239
+2016,gouvernorat,منوبة,Manouba,197,33,298
+2016,gouvernorat,باجة,Béja,199,39,355
+2016,gouvernorat,سيدي بوزيد,Sidi Bouzid,205,72,311
+2016,gouvernorat,سليانة,Siliana,210,30,367
+2016,gouvernorat,قفصة,Gafsa,224,57,373
+2016,gouvernorat,مدنين,Médenine,234,84,383
+2016,gouvernorat,المهدية,Mahdia,243,43,422
+2016,gouvernorat,القيروان,Kairouan,256,114,447
+2016,gouvernorat,قابس,Gabès,294,78,484
+2016,gouvernorat,سوسة,Sousse,297,95,475
+2016,gouvernorat,المنستير,Monastir,314,56,439
+2016,gouvernorat,القصرين,Kasserine,315,65,528
+2016,gouvernorat,اريانة,Ariana,324,27,404
+2016,gouvernorat,صفاقس,Sfax,482,126,837
+2016,gouvernorat,نابل,Nabeul,534,130,800
+2016,gouvernorat,بنعروس,Ben Arous,619,61,942
+2016,gouvernorat,تونس,Tunis,1427,127,1883
+2016,cause,طريق به انزلاق,Chaussée glissante,1,1,1
+2016,cause,خلل فني,Défaillance technique,1,13,42
+2016,cause,فتح باب,Ouverture de portière,29,2,32
+2016,cause,عبور السكة,Franchissement de voie ferrée,50,37,101
+2016,cause,السياقة بدون رخصة,Conduite sans permis,58,14,78
+2016,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,63,6,113
+2016,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,65,7,63
+2016,cause,اهمال حدث,Négligence envers un enfant,66,8,61
+2016,cause,السير في اتجاه محجر,Circulation en sens interdit,66,6,90
+2016,cause,انفلاق عجلة,Éclatement de pneu,78,28,183
+2016,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,100,53,131
+2016,cause,السياقة في حالة سكر,Conduite en état d'ivresse,108,24,207
+2016,cause,عدم احترام علامة قف,Non-respect du stop,137,19,246
+2016,cause,السير الى الوراء,Marche arrière,182,9,217
+2016,cause,تغيير اتجاه,Changement de direction,200,33,333
+2016,cause,المجاوزة الممنوعة,Dépassement interdit,203,61,554
+2016,cause,عدم ملازمة اليمين,Non-maintien à droite,470,211,1036
+2016,cause,المداهمة,Collision par l'arrière (talonnage),538,72,969
+2016,cause,عدم احترام الاولوية,Non-respect de la priorité,690,61,1048
+2016,cause,السرعة,Vitesse,1150,400,2173
+2016,cause,السهو وعدم الانتباه,Inattention,1222,135,1707
+2016,cause,شق الطريق,Traversée de la chaussée (piéton),1750,243,1650
+2016,heure,02-00,00h-02h,253,88,422
+2016,heure,04-02,02h-04h,133,47,235
+2016,heure,06-04,04h-06h,214,80,420
+2016,heure,08-06,06h-08h,544,132,925
+2016,heure,10-08,08h-10h,620,91,973
+2016,heure,12-10,10h-12h,822,125,1150
+2016,heure,14-12,12h-14h,846,128,1285
+2016,heure,16-14,14h-16h,813,109,1219
+2016,heure,18-16,16h-18h,989,157,1506
+2016,heure,20-18,18h-20h,939,197,1387
+2016,heure,22-20,20h-22h,657,162,987
+2016,heure,24-22,22h-24h,397,127,526
+2016,mois,جانفي,01-janvier,639,110,942
+2016,mois,فيفري,02-février,641,96,914
+2016,mois,مارس,03-mars,629,102,945
+2016,mois,افريل,04-avril,651,103,921
+2016,mois,ماي,05-mai,629,121,911
+2016,mois,جوان,06-juin,613,94,956
+2016,mois,جويلية,07-juillet,664,152,1107
+2016,mois,اوت,08-août,615,174,1049
+2016,mois,سبتمبر,09-septembre,634,123,1007
+2016,mois,اكتوبر,10-octobre,543,119,766
+2016,mois,نوفمبر,11-novembre,505,123,771
+2016,mois,ديسمبر,12-décembre,464,126,746
+2016,route,داخل تجمع سكني,En agglomération (autre),4798,547,6133
+2016,route,وطنية,Route nationale,935,394,2131
+2016,route,جهوية,Route régionale,690,225,1280
+2016,route,محلية,Route locale,669,225,1135
+2016,route,سيارة,Autoroute,135,52,356
+2016,route,نهج,Rue,0,0,0
+2016,route,شارع,Avenue,0,0,0
+2016,route,مفترق,Intersection,0,0,0
+2016,route,سريعة,Voie express,0,0,0
+2016,route,حزامية,Rocade,0,0,0
+2016,implique,السيارة الخفيفة,Voiture légère,4107,729,6483
+2016,implique,الدراجة النارية,Motocyclette,2574,414,3050
+2016,implique,المترجل,Piéton,2455,358,2435
+2016,implique,الشاحنة الخفيفة,Camionnette,2128,608,3600
+2016,implique,سيارة أجرة,Taxi,882,102,1696
+2016,implique,إنقلاب وسيلة,Renversement de véhicule,652,242,1403
+2016,implique,الشاحنة الثقيلة,Poids lourd,365,182,696
+2016,implique,إصطدام بحاجز,Choc contre obstacle,317,115,692
+2016,implique,الدراجة العادية,Bicyclette,234,33,212
+2016,implique,حافلة النقل,Bus,191,66,648
+2016,implique,سقوط راكب,Chute de passager,68,7,66
+2016,implique,الجرار,Tracteur,59,18,91
+2016,implique,القطار,Train,51,46,104
+2016,implique,المترو,Métro,37,3,45
+2016,implique,آلة الأشغال,Engin de travaux,21,8,22
+2017,gouvernorat,زغوان,Zaghouan,61,21,101
+2017,gouvernorat,توزر,Tozeur,63,9,88
+2017,gouvernorat,قبلي,Kébili,69,17,119
+2017,gouvernorat,تطاوين,Tataouine,114,17,198
+2017,gouvernorat,الكاف,Le Kef,133,39,236
+2017,gouvernorat,جندوبة,Jendouba,150,50,229
+2017,gouvernorat,سليانة,Siliana,157,21,302
+2017,gouvernorat,بنزرت,Bizerte,171,54,269
+2017,gouvernorat,منوبة,Manouba,181,33,255
+2017,gouvernorat,باجة,Béja,185,46,344
+2017,gouvernorat,قفصة,Gafsa,188,59,310
+2017,gouvernorat,سيدي بوزيد,Sidi Bouzid,229,61,321
+2017,gouvernorat,مدنين,Médenine,241,75,366
+2017,gouvernorat,القيروان,Kairouan,246,85,449
+2017,gouvernorat,قابس,Gabès,252,49,372
+2017,gouvernorat,المهدية,Mahdia,268,50,416
+2017,gouvernorat,المنستير,Monastir,271,47,386
+2017,gouvernorat,سوسة,Sousse,295,94,545
+2017,gouvernorat,اريانة,Ariana,350,37,434
+2017,gouvernorat,القصرين,Kasserine,405,74,599
+2017,gouvernorat,نابل,Nabeul,471,119,738
+2017,gouvernorat,صفاقس,Sfax,473,128,713
+2017,gouvernorat,بنعروس,Ben Arous,594,47,794
+2017,gouvernorat,تونس,Tunis,1405,137,1831
+2017,cause,طريق به انزلاق,Chaussée glissante,1,1,0
+2017,cause,خلل فني,Défaillance technique,2,1,2
+2017,cause,فتح باب,Ouverture de portière,53,3,59
+2017,cause,السياقة بدون رخصة,Conduite sans permis,53,11,103
+2017,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,56,8,92
+2017,cause,انفلاق عجلة,Éclatement de pneu,57,19,156
+2017,cause,اهمال حدث,Négligence envers un enfant,60,10,54
+2017,cause,عبور السكة,Franchissement de voie ferrée,62,26,68
+2017,cause,السير في اتجاه محجر,Circulation en sens interdit,72,12,95
+2017,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,86,13,80
+2017,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,95,50,110
+2017,cause,السياقة في حالة سكر,Conduite en état d'ivresse,107,27,177
+2017,cause,عدم احترام علامة قف,Non-respect du stop,115,16,214
+2017,cause,المجاوزة الممنوعة,Dépassement interdit,168,56,399
+2017,cause,السير الى الوراء,Marche arrière,192,21,230
+2017,cause,تغيير اتجاه,Changement de direction,209,35,321
+2017,cause,عدم ملازمة اليمين,Non-maintien à droite,435,196,970
+2017,cause,المداهمة,Collision par l'arrière (talonnage),523,79,961
+2017,cause,عدم احترام الاولوية,Non-respect de la priorité,704,58,1088
+2017,cause,السرعة,Vitesse,1161,420,2141
+2017,cause,شق الطريق,Traversée de la chaussée (piéton),1367,166,1307
+2017,cause,السهو وعدم الانتباه,Inattention,1394,141,1788
+2017,heure,02-00,00h-02h,238,88,390
+2017,heure,04-02,02h-04h,157,61,279
+2017,heure,06-04,04h-06h,242,92,406
+2017,heure,08-06,06h-08h,519,116,815
+2017,heure,10-08,08h-10h,683,107,1017
+2017,heure,12-10,10h-12h,770,86,1135
+2017,heure,14-12,12h-14h,834,130,1191
+2017,heure,16-14,14h-16h,751,134,1136
+2017,heure,18-16,16h-18h,934,123,1449
+2017,heure,20-18,18h-20h,859,179,1204
+2017,heure,22-20,20h-22h,646,158,900
+2017,heure,24-22,22h-24h,339,95,493
+2017,mois,جانفي,01-janvier,647,124,907
+2017,mois,فيفري,02-février,537,89,738
+2017,mois,مارس,03-mars,663,85,1028
+2017,mois,افريل,04-avril,624,110,878
+2017,mois,ماي,05-mai,608,111,868
+2017,mois,جوان,06-juin,549,124,802
+2017,mois,جويلية,07-juillet,674,139,1164
+2017,mois,اوت,08-août,641,169,1029
+2017,mois,سبتمبر,09-septembre,518,102,799
+2017,mois,اكتوبر,10-octobre,547,102,783
+2017,mois,نوفمبر,11-novembre,530,100,799
+2017,mois,ديسمبر,12-décembre,434,114,620
+2017,route,داخل تجمع سكني,En agglomération (autre),2204,299,2953
+2017,route,شارع,Avenue,1691,128,2066
+2017,route,وطنية,Route nationale,870,370,1832
+2017,route,محلية,Route locale,714,224,1076
+2017,route,جهوية,Route régionale,679,236,1266
+2017,route,نهج,Rue,395,19,475
+2017,route,مفترق,Intersection,149,16,210
+2017,route,سيارة,Autoroute,129,54,314
+2017,route,سريعة,Voie express,96,14,142
+2017,route,حزامية,Rocade,45,9,81
+2017,implique,السيارة الخفيفة,Voiture légère,4147,723,6539
+2017,implique,الدراجة النارية,Motocyclette,2458,393,2933
+2017,implique,المترجل,Piéton,2395,346,2425
+2017,implique,الشاحنة الخفيفة,Camionnette,1774,476,2871
+2017,implique,سيارة أجرة,Taxi,831,109,1715
+2017,implique,إنقلاب وسيلة,Renversement de véhicule,554,206,1108
+2017,implique,الشاحنة الثقيلة,Poids lourd,316,146,503
+2017,implique,إصطدام بحاجز,Choc contre obstacle,313,105,665
+2017,implique,الدراجة العادية,Bicyclette,220,27,207
+2017,implique,حافلة النقل,Bus,149,34,292
+2017,implique,سقوط راكب,Chute de passager,90,13,84
+2017,implique,الجرار,Tracteur,53,28,63
+2017,implique,القطار,Train,51,30,91
+2017,implique,المترو,Métro,46,8,46
+2017,implique,آلة الأشغال,Engin de travaux,20,7,37
+2018,gouvernorat,زغوان,Zaghouan,48,28,88
+2018,gouvernorat,قبلي,Kébili,62,22,73
+2018,gouvernorat,توزر,Tozeur,86,27,111
+2018,gouvernorat,الكاف,Le Kef,98,23,170
+2018,gouvernorat,تطاوين,Tataouine,103,20,188
+2018,gouvernorat,جندوبة,Jendouba,122,25,217
+2018,gouvernorat,باجة,Béja,144,50,214
+2018,gouvernorat,سليانة,Siliana,145,19,234
+2018,gouvernorat,منوبة,Manouba,152,23,197
+2018,gouvernorat,قفصة,Gafsa,160,41,271
+2018,gouvernorat,بنزرت,Bizerte,164,48,208
+2018,gouvernorat,قابس,Gabès,179,36,308
+2018,gouvernorat,القيروان,Kairouan,181,82,283
+2018,gouvernorat,سيدي بوزيد,Sidi Bouzid,183,61,269
+2018,gouvernorat,مدنين,Médenine,191,45,327
+2018,gouvernorat,سوسة,Sousse,226,72,366
+2018,gouvernorat,اريانة,Ariana,263,30,337
+2018,gouvernorat,المنستير,Monastir,274,50,403
+2018,gouvernorat,المهدية,Mahdia,282,54,452
+2018,gouvernorat,القصرين,Kasserine,301,60,458
+2018,gouvernorat,صفاقس,Sfax,385,110,568
+2018,gouvernorat,نابل,Nabeul,387,85,670
+2018,gouvernorat,بنعروس,Ben Arous,578,68,784
+2018,gouvernorat,تونس,Tunis,1170,126,1680
+2018,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,30,0,60
+2018,cause,فتح باب,Ouverture de portière,36,3,40
+2018,cause,السياقة بدون رخصة,Conduite sans permis,48,13,78
+2018,cause,السياقة في حالة سكر,Conduite en état d'ivresse,49,11,105
+2018,cause,عبور السكة,Franchissement de voie ferrée,50,24,31
+2018,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,52,7,48
+2018,cause,انفلاق عجلة,Éclatement de pneu,55,33,162
+2018,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,84,37,110
+2018,cause,السير في اتجاه محجر,Circulation en sens interdit,87,14,120
+2018,cause,عدم احترام علامة قف,Non-respect du stop,94,20,180
+2018,cause,المجاوزة الممنوعة,Dépassement interdit,109,45,281
+2018,cause,اهمال حدث,Négligence envers un enfant,167,10,163
+2018,cause,السير الى الوراء,Marche arrière,197,19,215
+2018,cause,تغيير اتجاه,Changement de direction,240,39,351
+2018,cause,عدم ملازمة اليمين,Non-maintien à droite,364,160,835
+2018,cause,المداهمة,Collision par l'arrière (talonnage),464,84,902
+2018,cause,عدم احترام الاولوية,Non-respect de la priorité,592,49,905
+2018,cause,السرعة,Vitesse,959,344,1816
+2018,cause,شق الطريق,Traversée de la chaussée (piéton),1059,149,1004
+2018,cause,السهو وعدم الانتباه,Inattention,1148,144,1470
+2018,heure,02-00,00h-02h,207,58,348
+2018,heure,04-02,02h-04h,116,43,195
+2018,heure,06-04,04h-06h,175,60,290
+2018,heure,08-06,06h-08h,466,110,779
+2018,heure,10-08,08h-10h,560,88,825
+2018,heure,12-10,10h-12h,683,95,982
+2018,heure,14-12,12h-14h,733,124,1123
+2018,heure,16-14,14h-16h,633,101,918
+2018,heure,18-16,16h-18h,761,136,1146
+2018,heure,20-18,18h-20h,715,169,1059
+2018,heure,22-20,20h-22h,527,135,756
+2018,heure,24-22,22h-24h,308,86,455
+2018,mois,جانفي,01-janvier,605,94,845
+2018,mois,فيفري,02-février,548,88,821
+2018,mois,مارس,03-mars,540,92,801
+2018,mois,افريل,04-avril,495,108,700
+2018,mois,ماي,05-mai,452,76,767
+2018,mois,جوان,06-juin,585,127,916
+2018,mois,جويلية,07-juillet,540,135,882
+2018,mois,اوت,08-août,478,101,803
+2018,mois,سبتمبر,09-septembre,445,98,575
+2018,mois,اكتوبر,10-octobre,398,95,551
+2018,mois,نوفمبر,11-novembre,388,87,568
+2018,mois,ديسمبر,12-décembre,410,104,647
+2018,route,شارع,Avenue,1595,154,2007
+2018,route,داخل تجمع سكني,En agglomération (autre),1594,244,2207
+2018,route,وطنية,Route nationale,689,290,1362
+2018,route,محلية,Route locale,611,173,1039
+2018,route,جهوية,Route régionale,606,222,1181
+2018,route,نهج,Rue,438,21,496
+2018,route,مفترق,Intersection,129,11,194
+2018,route,سيارة,Autoroute,96,55,183
+2018,route,سريعة,Voie express,93,27,158
+2018,route,حزامية,Rocade,33,8,49
+2018,implique,السيارة الخفيفة,Voiture légère,3402,602,5342
+2018,implique,الدراجة النارية,Motocyclette,2147,383,2459
+2018,implique,المترجل,Piéton,2005,302,2000
+2018,implique,الشاحنة الخفيفة,Camionnette,1549,399,2591
+2018,implique,سيارة أجرة,Taxi,695,110,1459
+2018,implique,إنقلاب وسيلة,Renversement de véhicule,482,181,1066
+2018,implique,الشاحنة الثقيلة,Poids lourd,271,113,455
+2018,implique,إصطدام بحاجز,Choc contre obstacle,260,90,492
+2018,implique,الدراجة العادية,Bicyclette,167,28,149
+2018,implique,حافلة النقل,Bus,117,25,277
+2018,implique,سقوط راكب,Chute de passager,57,10,53
+2018,implique,الجرار,Tracteur,55,19,86
+2018,implique,القطار,Train,44,31,165
+2018,implique,المترو,Métro,37,8,39
+2018,implique,آلة الأشغال,Engin de travaux,18,9,21
+2019,gouvernorat,زغوان,Zaghouan,44,20,61
+2019,gouvernorat,توزر,Tozeur,53,15,58
+2019,gouvernorat,قبلي,Kébili,58,18,84
+2019,gouvernorat,الكاف,Le Kef,81,22,176
+2019,gouvernorat,تطاوين,Tataouine,88,12,182
+2019,gouvernorat,جندوبة,Jendouba,110,26,185
+2019,gouvernorat,سليانة,Siliana,142,12,191
+2019,gouvernorat,مدنين,Médenine,152,44,245
+2019,gouvernorat,باجة,Béja,155,56,228
+2019,gouvernorat,منوبة,Manouba,162,29,199
+2019,gouvernorat,بنزرت,Bizerte,166,48,205
+2019,gouvernorat,سيدي بوزيد,Sidi Bouzid,166,61,285
+2019,gouvernorat,المنستير,Monastir,183,34,248
+2019,gouvernorat,القيروان,Kairouan,193,76,322
+2019,gouvernorat,قفصة,Gafsa,202,45,337
+2019,gouvernorat,سوسة,Sousse,227,71,359
+2019,gouvernorat,صفاقس,Sfax,279,105,355
+2019,gouvernorat,اريانة,Ariana,283,41,328
+2019,gouvernorat,المهدية,Mahdia,311,44,450
+2019,gouvernorat,قابس,Gabès,314,64,485
+2019,gouvernorat,القصرين,Kasserine,353,52,555
+2019,gouvernorat,نابل,Nabeul,377,96,584
+2019,gouvernorat,بنعروس,Ben Arous,600,42,790
+2019,gouvernorat,تونس,Tunis,1273,117,1662
+2019,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,13,1,21
+2019,cause,السياقة بدون رخصة,Conduite sans permis,16,4,17
+2019,cause,عبور السكة,Franchissement de voie ferrée,46,20,33
+2019,cause,السياقة في حالة سكر,Conduite en état d'ivresse,52,16,77
+2019,cause,انفلاق عجلة,Éclatement de pneu,56,30,168
+2019,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,56,26,76
+2019,cause,فتح باب,Ouverture de portière,63,2,69
+2019,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,70,9,68
+2019,cause,السير في اتجاه محجر,Circulation en sens interdit,96,8,142
+2019,cause,المجاوزة الممنوعة,Dépassement interdit,104,43,235
+2019,cause,عدم احترام علامة قف,Non-respect du stop,110,11,185
+2019,cause,اهمال حدث,Négligence envers un enfant,169,21,151
+2019,cause,السير الى الوراء,Marche arrière,192,18,211
+2019,cause,تغيير اتجاه,Changement de direction,265,27,397
+2019,cause,عدم ملازمة اليمين,Non-maintien à droite,320,133,719
+2019,cause,المداهمة,Collision par l'arrière (talonnage),411,59,682
+2019,cause,عدم احترام الاولوية,Non-respect de la priorité,545,47,860
+2019,cause,السرعة,Vitesse,854,366,1603
+2019,cause,السهو وعدم الانتباه,Inattention,1166,133,1537
+2019,cause,شق الطريق,Traversée de la chaussée (piéton),1368,176,1323
+2019,heure,02-00,00h-02h,203,83,344
+2019,heure,04-02,02h-04h,120,47,212
+2019,heure,06-04,04h-06h,160,68,280
+2019,heure,08-06,06h-08h,475,109,731
+2019,heure,10-08,08h-10h,616,101,854
+2019,heure,12-10,10h-12h,768,116,1028
+2019,heure,14-12,12h-14h,720,104,974
+2019,heure,16-14,14h-16h,690,92,1031
+2019,heure,18-16,16h-18h,777,112,1123
+2019,heure,20-18,18h-20h,701,152,968
+2019,heure,22-20,20h-22h,475,103,646
+2019,heure,24-22,22h-24h,267,63,383
+2019,mois,جانفي,01-janvier,566,90,790
+2019,mois,فيفري,02-février,513,76,634
+2019,mois,مارس,03-mars,506,98,703
+2019,mois,افريل,04-avril,500,102,759
+2019,mois,ماي,05-mai,481,82,750
+2019,mois,جوان,06-juin,588,98,823
+2019,mois,جويلية,07-juillet,564,119,879
+2019,mois,اوت,08-août,478,119,724
+2019,mois,سبتمبر,09-septembre,488,94,660
+2019,mois,اكتوبر,10-octobre,449,80,632
+2019,mois,نوفمبر,11-novembre,437,72,629
+2019,mois,ديسمبر,12-décembre,402,120,591
+2019,route,شارع,Avenue,2058,160,2601
+2019,route,داخل تجمع سكني,En agglomération (autre),1226,189,1561
+2019,route,وطنية,Route nationale,602,315,1249
+2019,route,نهج,Rue,578,36,664
+2019,route,محلية,Route locale,526,156,801
+2019,route,جهوية,Route régionale,477,174,944
+2019,route,مفترق,Intersection,287,42,413
+2019,route,سريعة,Voie express,88,19,120
+2019,route,سيارة,Autoroute,83,45,154
+2019,route,حزامية,Rocade,47,14,67
+2019,implique,السيارة الخفيفة,Voiture légère,3498,526,5206
+2019,implique,المترجل,Piéton,2189,329,2162
+2019,implique,الدراجة النارية,Motocyclette,2084,345,2410
+2019,implique,الشاحنة الخفيفة,Camionnette,1508,361,2417
+2019,implique,سيارة أجرة,Taxi,749,105,1459
+2019,implique,إنقلاب وسيلة,Renversement de véhicule,406,201,903
+2019,implique,الشاحنة الثقيلة,Poids lourd,269,126,348
+2019,implique,إصطدام بحاجز,Choc contre obstacle,229,94,438
+2019,implique,الدراجة العادية,Bicyclette,170,27,149
+2019,implique,حافلة النقل,Bus,141,62,322
+2019,implique,سقوط راكب,Chute de passager,81,8,79
+2019,implique,الجرار,Tracteur,57,26,86
+2019,implique,المترو,Métro,42,6,59
+2019,implique,القطار,Train,39,24,50
+2019,implique,آلة الأشغال,Engin de travaux,16,3,21
+2020,gouvernorat,توزر,Tozeur,40,9,48
+2020,gouvernorat,تطاوين,Tataouine,56,20,95
+2020,gouvernorat,زغوان,Zaghouan,58,27,70
+2020,gouvernorat,قبلي,Kébili,66,10,77
+2020,gouvernorat,الكاف,Le Kef,93,20,165
+2020,gouvernorat,سليانة,Siliana,112,12,157
+2020,gouvernorat,مدنين,Médenine,113,23,181
+2020,gouvernorat,باجة,Béja,115,20,180
+2020,gouvernorat,جندوبة,Jendouba,125,23,214
+2020,gouvernorat,منوبة,Manouba,125,25,169
+2020,gouvernorat,القيروان,Kairouan,147,64,230
+2020,gouvernorat,المنستير,Monastir,163,42,205
+2020,gouvernorat,اريانة,Ariana,169,23,207
+2020,gouvernorat,سيدي بوزيد,Sidi Bouzid,185,48,243
+2020,gouvernorat,بنزرت,Bizerte,190,44,260
+2020,gouvernorat,سوسة,Sousse,192,42,291
+2020,gouvernorat,القصرين,Kasserine,193,44,315
+2020,gouvernorat,قفصة,Gafsa,195,44,269
+2020,gouvernorat,المهدية,Mahdia,228,42,343
+2020,gouvernorat,قابس,Gabès,235,43,288
+2020,gouvernorat,صفاقس,Sfax,258,88,390
+2020,gouvernorat,نابل,Nabeul,374,68,570
+2020,gouvernorat,بنعروس,Ben Arous,437,41,582
+2020,gouvernorat,تونس,Tunis,905,109,1213
+2020,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,16,1,19
+2020,cause,السياقة بدون رخصة,Conduite sans permis,19,7,22
+2020,cause,عبور السكة,Franchissement de voie ferrée,24,12,27
+2020,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,39,26,42
+2020,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,40,9,31
+2020,cause,فتح باب,Ouverture de portière,43,1,48
+2020,cause,انفلاق عجلة,Éclatement de pneu,49,27,144
+2020,cause,السير في اتجاه محجر,Circulation en sens interdit,49,10,76
+2020,cause,السياقة في حالة سكر,Conduite en état d'ivresse,55,9,98
+2020,cause,المجاوزة الممنوعة,Dépassement interdit,96,32,216
+2020,cause,اهمال حدث,Négligence envers un enfant,110,15,105
+2020,cause,عدم احترام علامة قف,Non-respect du stop,124,24,200
+2020,cause,السير الى الوراء,Marche arrière,162,14,193
+2020,cause,عدم ملازمة اليمين,Non-maintien à droite,244,107,512
+2020,cause,تغيير اتجاه,Changement de direction,260,24,382
+2020,cause,المداهمة,Collision par l'arrière (talonnage),345,37,601
+2020,cause,شق الطريق,Traversée de la chaussée (piéton),438,72,395
+2020,cause,عدم احترام الاولوية,Non-respect de la priorité,448,38,702
+2020,cause,السرعة,Vitesse,711,271,1133
+2020,cause,السهو وعدم الانتباه,Inattention,1502,195,1816
+2020,heure,02-00,00h-02h,143,42,244
+2020,heure,04-02,02h-04h,78,34,121
+2020,heure,06-04,04h-06h,116,46,222
+2020,heure,08-06,06h-08h,374,84,622
+2020,heure,10-08,08h-10h,491,83,693
+2020,heure,12-10,10h-12h,706,79,931
+2020,heure,14-12,12h-14h,575,76,772
+2020,heure,16-14,14h-16h,522,79,776
+2020,heure,18-16,16h-18h,609,120,838
+2020,heure,20-18,18h-20h,558,142,744
+2020,heure,22-20,20h-22h,368,82,479
+2020,heure,24-22,22h-24h,234,64,320
+2020,mois,جانفي,01-janvier,573,108,780
+2020,mois,فيفري,02-février,503,105,700
+2020,mois,مارس,03-mars,290,63,417
+2020,mois,افريل,04-avril,148,37,179
+2020,mois,ماي,05-mai,326,51,478
+2020,mois,جوان,06-juin,458,82,639
+2020,mois,جويلية,07-juillet,498,100,733
+2020,mois,اوت,08-août,441,96,703
+2020,mois,سبتمبر,09-septembre,405,66,523
+2020,mois,اكتوبر,10-octobre,414,69,563
+2020,mois,نوفمبر,11-novembre,352,74,532
+2020,mois,ديسمبر,12-décembre,366,80,515
+2020,route,شارع,Avenue,1558,135,1935
+2020,route,داخل تجمع سكني,En agglomération (autre),841,141,1037
+2020,route,محلية,Route locale,544,178,762
+2020,route,وطنية,Route nationale,496,199,926
+2020,route,جهوية,Route régionale,475,156,864
+2020,route,نهج,Rue,417,21,539
+2020,route,مفترق,Intersection,252,49,367
+2020,route,سيارة,Autoroute,80,25,178
+2020,route,سريعة,Voie express,74,19,113
+2020,route,حزامية,Rocade,37,8,41
+2020,implique,السيارة الخفيفة,Voiture légère,2761,467,4189
+2020,implique,الدراجة النارية,Motocyclette,1868,327,2169
+2020,implique,المترجل,Piéton,1583,262,1537
+2020,implique,الشاحنة الخفيفة,Camionnette,1496,358,2273
+2020,implique,سيارة أجرة,Taxi,473,66,868
+2020,implique,إنقلاب وسيلة,Renversement de véhicule,304,118,560
+2020,implique,الشاحنة الثقيلة,Poids lourd,250,108,395
+2020,implique,إصطدام بحاجز,Choc contre obstacle,239,88,436
+2020,implique,الدراجة العادية,Bicyclette,147,22,130
+2020,implique,حافلة النقل,Bus,85,11,240
+2020,implique,الجرار,Tracteur,54,23,63
+2020,implique,سقوط راكب,Chute de passager,48,9,41
+2020,implique,القطار,Train,27,19,21
+2020,implique,آلة الأشغال,Engin de travaux,20,7,26
+2020,implique,المترو,Métro,19,2,26
+2021,gouvernorat,توزر,Tozeur,33,6,33
+2021,gouvernorat,قبلي,Kébili,49,13,71
+2021,gouvernorat,تطاوين,Tataouine,66,8,132
+2021,gouvernorat,منوبة,Manouba,79,16,107
+2021,gouvernorat,زغوان,Zaghouan,79,16,115
+2021,gouvernorat,القيروان,Kairouan,98,51,138
+2021,gouvernorat,الكاف,Le Kef,105,27,176
+2021,gouvernorat,سليانة,Siliana,108,14,134
+2021,gouvernorat,جندوبة,Jendouba,136,23,169
+2021,gouvernorat,باجة,Béja,151,39,219
+2021,gouvernorat,قفصة,Gafsa,174,35,268
+2021,gouvernorat,المنستير,Monastir,187,42,282
+2021,gouvernorat,مدنين,Médenine,190,47,279
+2021,gouvernorat,سيدي بوزيد,Sidi Bouzid,207,60,251
+2021,gouvernorat,سوسة,Sousse,214,63,303
+2021,gouvernorat,بنزرت,Bizerte,230,47,324
+2021,gouvernorat,القصرين,Kasserine,230,43,297
+2021,gouvernorat,اريانة,Ariana,232,34,279
+2021,gouvernorat,المهدية,Mahdia,241,44,341
+2021,gouvernorat,صفاقس,Sfax,248,99,303
+2021,gouvernorat,قابس,Gabès,255,54,349
+2021,gouvernorat,بنعروس,Ben Arous,360,38,474
+2021,gouvernorat,نابل,Nabeul,504,69,678
+2021,gouvernorat,تونس,Tunis,913,127,1171
+2021,cause,عبور السكة,Franchissement de voie ferrée,9,4,11
+2021,cause,السياقة بدون رخصة,Conduite sans permis,17,6,28
+2021,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,32,2,52
+2021,cause,فتح باب,Ouverture de portière,36,1,37
+2021,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,36,9,37
+2021,cause,انفلاق عجلة,Éclatement de pneu,41,15,143
+2021,cause,السير في اتجاه محجر,Circulation en sens interdit,42,5,72
+2021,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,45,17,65
+2021,cause,اهمال حدث,Négligence envers un enfant,57,5,56
+2021,cause,السياقة في حالة سكر,Conduite en état d'ivresse,68,21,105
+2021,cause,عدم احترام علامة قف,Non-respect du stop,101,5,170
+2021,cause,المجاوزة الممنوعة,Dépassement interdit,115,52,223
+2021,cause,السير الى الوراء,Marche arrière,174,26,188
+2021,cause,تغيير اتجاه,Changement de direction,194,22,292
+2021,cause,عدم ملازمة اليمين,Non-maintien à droite,223,90,423
+2021,cause,المداهمة,Collision par l'arrière (talonnage),333,65,535
+2021,cause,عدم احترام الاولوية,Non-respect de la priorité,413,38,601
+2021,cause,شق الطريق,Traversée de la chaussée (piéton),521,79,466
+2021,cause,السرعة,Vitesse,787,301,1252
+2021,cause,السهو وعدم الانتباه,Inattention,1845,252,2137
+2021,heure,02-00,00h-02h,112,53,168
+2021,heure,04-02,02h-04h,61,22,102
+2021,heure,06-04,04h-06h,122,53,211
+2021,heure,08-06,06h-08h,360,93,540
+2021,heure,10-08,08h-10h,506,77,673
+2021,heure,12-10,10h-12h,749,95,983
+2021,heure,14-12,12h-14h,657,95,893
+2021,heure,16-14,14h-16h,563,102,766
+2021,heure,18-16,16h-18h,715,133,946
+2021,heure,20-18,18h-20h,630,136,777
+2021,heure,22-20,20h-22h,408,106,519
+2021,heure,24-22,22h-24h,206,50,315
+2021,mois,جانفي,01-janvier,455,75,590
+2021,mois,فيفري,02-février,453,73,577
+2021,mois,مارس,03-mars,517,71,745
+2021,mois,افريل,04-avril,361,76,518
+2021,mois,ماي,05-mai,499,88,713
+2021,mois,جوان,06-juin,500,84,711
+2021,mois,جويلية,07-juillet,405,88,556
+2021,mois,اوت,08-août,428,109,600
+2021,mois,سبتمبر,09-septembre,389,89,474
+2021,mois,اكتوبر,10-octobre,376,82,505
+2021,mois,نوفمبر,11-novembre,355,93,444
+2021,mois,ديسمبر,12-décembre,351,87,460
+2021,route,شارع,Avenue,1657,151,1985
+2021,route,داخل تجمع سكني,En agglomération (autre),1044,196,1281
+2021,route,وطنية,Route nationale,516,221,867
+2021,route,محلية,Route locale,452,142,669
+2021,route,جهوية,Route régionale,449,153,816
+2021,route,نهج,Rue,447,33,495
+2021,route,مفترق,Intersection,278,40,348
+2021,route,سيارة,Autoroute,113,44,247
+2021,route,سريعة,Voie express,80,21,112
+2021,route,حزامية,Rocade,53,14,73
+2021,implique,السيارة الخفيفة,Voiture légère,2973,480,4256
+2021,implique,الدراجة النارية,Motocyclette,2110,352,2455
+2021,implique,المترجل,Piéton,1689,291,1625
+2021,implique,الشاحنة الخفيفة,Camionnette,1334,337,1953
+2021,implique,سيارة أجرة,Taxi,484,85,862
+2021,implique,إنقلاب وسيلة,Renversement de véhicule,350,138,677
+2021,implique,إصطدام بحاجز,Choc contre obstacle,265,101,460
+2021,implique,الشاحنة الثقيلة,Poids lourd,243,98,309
+2021,implique,الدراجة العادية,Bicyclette,150,21,140
+2021,implique,حافلة النقل,Bus,88,21,176
+2021,implique,سقوط راكب,Chute de passager,39,9,30
+2021,implique,الجرار,Tracteur,38,16,44
+2021,implique,آلة الأشغال,Engin de travaux,21,5,21
+2021,implique,القطار,Train,12,5,18
+2021,implique,المترو,Métro,5,2,5
+2022,gouvernorat,تطاوين,Tataouine,35,9,49
+2022,gouvernorat,توزر,Tozeur,38,5,54
+2022,gouvernorat,قبلي,Kébili,52,15,73
+2022,gouvernorat,الكاف,Le Kef,103,34,167
+2022,gouvernorat,زغوان,Zaghouan,103,19,138
+2022,gouvernorat,باجة,Béja,121,18,176
+2022,gouvernorat,منوبة,Manouba,139,23,251
+2022,gouvernorat,سليانة,Siliana,144,9,236
+2022,gouvernorat,القيروان,Kairouan,150,77,190
+2022,gouvernorat,جندوبة,Jendouba,157,25,216
+2022,gouvernorat,المنستير,Monastir,170,55,220
+2022,gouvernorat,مدنين,Médenine,208,64,312
+2022,gouvernorat,سيدي بوزيد,Sidi Bouzid,212,60,302
+2022,gouvernorat,اريانة,Ariana,232,24,278
+2022,gouvernorat,سوسة,Sousse,240,69,397
+2022,gouvernorat,القصرين,Kasserine,251,42,396
+2022,gouvernorat,قفصة,Gafsa,278,31,385
+2022,gouvernorat,قابس,Gabès,284,55,400
+2022,gouvernorat,صفاقس,Sfax,291,94,440
+2022,gouvernorat,بنزرت,Bizerte,292,52,391
+2022,gouvernorat,المهدية,Mahdia,325,58,435
+2022,gouvernorat,نابل,Nabeul,444,91,665
+2022,gouvernorat,بنعروس,Ben Arous,453,36,658
+2022,gouvernorat,تونس,Tunis,993,92,1355
+2022,cause,عبور السكة,Franchissement de voie ferrée,9,2,17
+2022,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,23,6,18
+2022,cause,انفلاق عجلة,Éclatement de pneu,26,5,64
+2022,cause,السياقة بدون رخصة,Conduite sans permis,33,13,50
+2022,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,38,2,87
+2022,cause,اهمال حدث,Négligence envers un enfant,38,10,30
+2022,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,50,27,63
+2022,cause,فتح باب,Ouverture de portière,57,1,67
+2022,cause,السير في اتجاه محجر,Circulation en sens interdit,58,11,84
+2022,cause,السياقة في حالة سكر,Conduite en état d'ivresse,90,25,153
+2022,cause,المجاوزة الممنوعة,Dépassement interdit,105,43,218
+2022,cause,السير الى الوراء,Marche arrière,137,8,165
+2022,cause,عدم احترام علامة قف,Non-respect du stop,138,10,232
+2022,cause,تغيير اتجاه,Changement de direction,164,22,273
+2022,cause,عدم ملازمة اليمين,Non-maintien à droite,345,138,706
+2022,cause,المداهمة,Collision par l'arrière (talonnage),351,63,653
+2022,cause,شق الطريق,Traversée de la chaussée (piéton),440,72,415
+2022,cause,عدم احترام الاولوية,Non-respect de la priorité,476,52,736
+2022,cause,السرعة,Vitesse,781,277,1355
+2022,cause,السهو وعدم الانتباه,Inattention,2356,270,2798
+2022,heure,02-00,00h-02h,163,48,282
+2022,heure,04-02,02h-04h,104,52,126
+2022,heure,06-04,04h-06h,142,60,241
+2022,heure,08-06,06h-08h,466,92,748
+2022,heure,10-08,08h-10h,551,57,772
+2022,heure,12-10,10h-12h,696,76,919
+2022,heure,14-12,12h-14h,675,97,892
+2022,heure,16-14,14h-16h,628,83,933
+2022,heure,18-16,16h-18h,719,121,1032
+2022,heure,20-18,18h-20h,750,158,1050
+2022,heure,22-20,20h-22h,504,133,726
+2022,heure,24-22,22h-24h,317,80,463
+2022,mois,جانفي,01-janvier,507,89,701
+2022,mois,فيفري,02-février,446,70,628
+2022,mois,مارس,03-mars,437,52,594
+2022,mois,افريل,04-avril,416,62,637
+2022,mois,ماي,05-mai,523,72,734
+2022,mois,جوان,06-juin,455,83,728
+2022,mois,جويلية,07-juillet,524,125,831
+2022,mois,اوت,08-août,517,98,778
+2022,mois,سبتمبر,09-septembre,479,101,654
+2022,mois,اكتوبر,10-octobre,514,89,714
+2022,mois,نوفمبر,11-novembre,484,103,637
+2022,mois,ديسمبر,12-décembre,413,113,548
+2022,route,شارع,Avenue,1856,144,2313
+2022,route,داخل تجمع سكني,En agglomération (autre),1292,162,1698
+2022,route,وطنية,Route nationale,553,253,1117
+2022,route,نهج,Rue,492,38,583
+2022,route,محلية,Route locale,464,156,702
+2022,route,جهوية,Route régionale,446,182,801
+2022,route,مفترق,Intersection,336,42,508
+2022,route,سيارة,Autoroute,118,40,258
+2022,route,سريعة,Voie express,90,21,120
+2022,route,حزامية,Rocade,68,19,84
+2022,implique,السيارة الخفيفة,Voiture légère,3454,506,5170
+2022,implique,الدراجة النارية,Motocyclette,2235,397,2603
+2022,implique,المترجل,Piéton,2088,278,2143
+2022,implique,الشاحنة الخفيفة,Camionnette,1419,362,2262
+2022,implique,سيارة أجرة,Taxi,635,97,1245
+2022,implique,إنقلاب وسيلة,Renversement de véhicule,297,133,507
+2022,implique,إصطدام بحاجز,Choc contre obstacle,295,101,527
+2022,implique,الشاحنة الثقيلة,Poids lourd,214,95,367
+2022,implique,الدراجة العادية,Bicyclette,159,20,156
+2022,implique,حافلة النقل,Bus,118,26,311
+2022,implique,سقوط راكب,Chute de passager,41,6,37
+2022,implique,الجرار,Tracteur,32,14,37
+2022,implique,آلة الأشغال,Engin de travaux,18,6,18
+2022,implique,القطار,Train,11,3,16
+2022,implique,المترو,Métro,3,0,9
+2023,gouvernorat,قبلي,Kébili,44,9,68
+2023,gouvernorat,توزر,Tozeur,45,7,68
+2023,gouvernorat,تطاوين,Tataouine,48,20,60
+2023,gouvernorat,زغوان,Zaghouan,99,21,156
+2023,gouvernorat,القيروان,Kairouan,146,70,246
+2023,gouvernorat,الكاف,Le Kef,146,44,216
+2023,gouvernorat,منوبة,Manouba,148,28,182
+2023,gouvernorat,جندوبة,Jendouba,164,42,216
+2023,gouvernorat,باجة,Béja,165,54,263
+2023,gouvernorat,سليانة,Siliana,169,24,236
+2023,gouvernorat,المنستير,Monastir,170,54,196
+2023,gouvernorat,بنزرت,Bizerte,186,36,273
+2023,gouvernorat,مدنين,Médenine,221,69,294
+2023,gouvernorat,قابس,Gabès,225,57,310
+2023,gouvernorat,اريانة,Ariana,226,29,280
+2023,gouvernorat,القصرين,Kasserine,228,47,341
+2023,gouvernorat,سوسة,Sousse,230,84,350
+2023,gouvernorat,سيدي بوزيد,Sidi Bouzid,260,81,354
+2023,gouvernorat,صفاقس,Sfax,301,137,430
+2023,gouvernorat,قفصة,Gafsa,314,22,409
+2023,gouvernorat,بنعروس,Ben Arous,406,44,521
+2023,gouvernorat,نابل,Nabeul,427,77,603
+2023,gouvernorat,المهدية,Mahdia,467,56,624
+2023,gouvernorat,تونس,Tunis,961,104,1213
+2023,cause,عبور السكة,Franchissement de voie ferrée,12,6,11
+2023,cause,اهمال حدث,Négligence envers un enfant,12,4,8
+2023,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,29,2,27
+2023,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,30,5,47
+2023,cause,انفلاق عجلة,Éclatement de pneu,33,11,65
+2023,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,40,15,44
+2023,cause,السياقة بدون رخصة,Conduite sans permis,42,11,57
+2023,cause,فتح باب,Ouverture de portière,47,3,55
+2023,cause,السير في اتجاه محجر,Circulation en sens interdit,55,10,93
+2023,cause,السياقة في حالة سكر,Conduite en état d'ivresse,84,17,142
+2023,cause,المجاوزة الممنوعة,Dépassement interdit,103,39,188
+2023,cause,السير الى الوراء,Marche arrière,106,8,129
+2023,cause,عدم احترام علامة قف,Non-respect du stop,144,12,207
+2023,cause,تغيير اتجاه,Changement de direction,237,33,372
+2023,cause,عدم ملازمة اليمين,Non-maintien à droite,319,149,611
+2023,cause,المداهمة,Collision par l'arrière (talonnage),344,64,596
+2023,cause,شق الطريق,Traversée de la chaussée (piéton),432,87,378
+2023,cause,عدم احترام الاولوية,Non-respect de la priorité,479,45,653
+2023,cause,السرعة,Vitesse,917,390,1491
+2023,cause,السهو وعدم الانتباه,Inattention,2331,305,2735
+2023,heure,02-00,00h-02h,182,61,288
+2023,heure,04-02,02h-04h,117,59,165
+2023,heure,06-04,04h-06h,186,78,281
+2023,heure,08-06,06h-08h,455,124,590
+2023,heure,10-08,08h-10h,585,82,762
+2023,heure,12-10,10h-12h,675,108,880
+2023,heure,14-12,12h-14h,683,104,950
+2023,heure,16-14,14h-16h,631,123,881
+2023,heure,18-16,16h-18h,781,137,1012
+2023,heure,20-18,18h-20h,677,146,965
+2023,heure,22-20,20h-22h,556,137,746
+2023,heure,24-22,22h-24h,268,57,389
+2023,mois,جانفي,01-janvier,599,130,743
+2023,mois,فيفري,02-février,454,69,653
+2023,mois,مارس,03-mars,511,77,724
+2023,mois,افريل,04-avril,546,102,752
+2023,mois,ماي,05-mai,477,80,663
+2023,mois,جوان,06-juin,511,117,662
+2023,mois,جويلية,07-juillet,513,116,732
+2023,mois,اوت,08-août,500,96,732
+2023,mois,سبتمبر,09-septembre,421,103,630
+2023,mois,اكتوبر,10-octobre,488,113,623
+2023,mois,نوفمبر,11-novembre,391,113,505
+2023,mois,ديسمبر,12-décembre,385,100,490
+2023,route,شارع,Avenue,1828,162,2235
+2023,route,داخل تجمع سكني,En agglomération (autre),1263,194,1630
+2023,route,وطنية,Route nationale,610,311,1083
+2023,route,نهج,Rue,531,36,598
+2023,route,محلية,Route locale,501,190,724
+2023,route,جهوية,Route régionale,466,192,748
+2023,route,مفترق,Intersection,343,39,469
+2023,route,سيارة,Autoroute,126,56,261
+2023,route,حزامية,Rocade,67,24,84
+2023,route,سريعة,Voie express,61,12,77
+2023,implique,السيارة الخفيفة,Voiture légère,3406,560,4937
+2023,implique,الدراجة النارية,Motocyclette,2435,429,2840
+2023,implique,المترجل,Piéton,2017,347,1964
+2023,implique,الشاحنة الخفيفة,Camionnette,1460,416,2116
+2023,implique,سيارة أجرة,Taxi,593,133,1124
+2023,implique,إنقلاب وسيلة,Renversement de véhicule,397,160,669
+2023,implique,إصطدام بحاجز,Choc contre obstacle,275,128,475
+2023,implique,الشاحنة الثقيلة,Poids lourd,251,130,366
+2023,implique,الدراجة العادية,Bicyclette,153,23,137
+2023,implique,حافلة النقل,Bus,109,33,247
+2023,implique,سقوط راكب,Chute de passager,43,3,40
+2023,implique,الجرار,Tracteur,38,14,63
+2023,implique,القطار,Train,20,8,23
+2023,implique,آلة الأشغال,Engin de travaux,14,2,23
+2023,implique,المترو,Métro,1,0,1
+2024,gouvernorat,توزر,Tozeur,50,12,67
+2024,gouvernorat,قبلي,Kébili,51,11,75
+2024,gouvernorat,تطاوين,Tataouine,63,9,101
+2024,gouvernorat,زغوان,Zaghouan,89,22,98
+2024,gouvernorat,الكاف,Le Kef,109,34,174
+2024,gouvernorat,منوبة,Manouba,130,23,168
+2024,gouvernorat,جندوبة,Jendouba,157,27,247
+2024,gouvernorat,القيروان,Kairouan,160,89,259
+2024,gouvernorat,سوسة,Sousse,163,47,277
+2024,gouvernorat,باجة,Béja,167,40,255
+2024,gouvernorat,سليانة,Siliana,168,16,227
+2024,gouvernorat,بنزرت,Bizerte,194,48,277
+2024,gouvernorat,المنستير,Monastir,205,58,273
+2024,gouvernorat,مدنين,Médenine,219,63,255
+2024,gouvernorat,قابس,Gabès,233,59,320
+2024,gouvernorat,سيدي بوزيد,Sidi Bouzid,233,66,323
+2024,gouvernorat,القصرين,Kasserine,253,69,426
+2024,gouvernorat,اريانة,Ariana,263,32,304
+2024,gouvernorat,قفصة,Gafsa,300,39,393
+2024,gouvernorat,صفاقس,Sfax,322,106,469
+2024,gouvernorat,بنعروس,Ben Arous,365,49,488
+2024,gouvernorat,نابل,Nabeul,402,74,553
+2024,gouvernorat,المهدية,Mahdia,483,42,655
+2024,gouvernorat,تونس,Tunis,995,137,1192
+2024,cause,اهمال حدث,Négligence envers un enfant,3,0,3
+2024,cause,عبور السكة,Franchissement de voie ferrée,4,1,5
+2024,cause,محاولة صعود او نزول,Montée ou descente d'un véhicule,5,0,5
+2024,cause,السياقة بدون رخصة,Conduite sans permis,25,7,35
+2024,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,25,11,31
+2024,cause,انفلاق عجلة,Éclatement de pneu,29,18,70
+2024,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,47,5,70
+2024,cause,فتح باب,Ouverture de portière,54,2,64
+2024,cause,المجاوزة الممنوعة,Dépassement interdit,59,22,118
+2024,cause,السياقة في حالة سكر,Conduite en état d'ivresse,63,19,95
+2024,cause,السير في اتجاه محجر,Circulation en sens interdit,79,14,109
+2024,cause,السير الى الوراء,Marche arrière,167,19,188
+2024,cause,عدم احترام علامة قف,Non-respect du stop,190,21,283
+2024,cause,عدم ملازمة اليمين,Non-maintien à droite,246,101,526
+2024,cause,المداهمة,Collision par l'arrière (talonnage),274,54,376
+2024,cause,تغيير اتجاه,Changement de direction,363,64,566
+2024,cause,عدم احترام الاولوية,Non-respect de la priorité,415,26,598
+2024,cause,شق الطريق,Traversée de la chaussée (piéton),471,96,408
+2024,cause,السرعة,Vitesse,822,345,1302
+2024,cause,السهو وعدم الانتباه,Inattention,2433,347,3024
+2024,heure,02-00,00h-02h,192,77,273
+2024,heure,04-02,02h-04h,117,58,169
+2024,heure,06-04,04h-06h,152,67,230
+2024,heure,08-06,06h-08h,413,90,620
+2024,heure,10-08,08h-10h,545,77,748
+2024,heure,12-10,10h-12h,721,108,930
+2024,heure,14-12,12h-14h,737,102,933
+2024,heure,16-14,14h-16h,612,94,880
+2024,heure,18-16,16h-18h,749,107,1018
+2024,heure,20-18,18h-20h,723,176,993
+2024,heure,22-20,20h-22h,501,144,641
+2024,heure,24-22,22h-24h,312,72,441
+2024,mois,جانفي,01-janvier,501,84,627
+2024,mois,فيفري,02-février,455,93,659
+2024,mois,مارس,03-mars,473,80,598
+2024,mois,افريل,04-avril,522,99,744
+2024,mois,ماي,05-mai,523,85,661
+2024,mois,جوان,06-juin,423,77,608
+2024,mois,جويلية,07-juillet,569,113,781
+2024,mois,اوت,08-août,512,120,727
+2024,mois,سبتمبر,09-septembre,459,100,656
+2024,mois,اكتوبر,10-octobre,455,126,594
+2024,mois,نوفمبر,11-novembre,450,88,589
+2024,mois,ديسمبر,12-décembre,432,107,632
+2024,route,شارع,Avenue,1902,177,2331
+2024,route,داخل تجمع سكني,En agglomération (autre),1107,164,1320
+2024,route,وطنية,Route nationale,733,331,1271
+2024,route,نهج,Rue,573,32,685
+2024,route,محلية,Route locale,532,174,796
+2024,route,جهوية,Route régionale,497,193,793
+2024,route,مفترق,Intersection,213,31,278
+2024,route,سيارة,Autoroute,103,51,246
+2024,route,سريعة,Voie express,67,11,97
+2024,route,حزامية,Rocade,47,8,59
+2024,implique,السيارة الخفيفة,Voiture légère,3447,581,4822
+2024,implique,الدراجة النارية,Motocyclette,2652,465,3061
+2024,implique,المترجل,Piéton,1911,311,1904
+2024,implique,الشاحنة الخفيفة,Camionnette,1342,381,2006
+2024,implique,سيارة أجرة,Taxi,601,120,1115
+2024,implique,إنقلاب وسيلة,Renversement de véhicule,435,172,781
+2024,implique,الدراجة العادية,Bicyclette,207,28,193
+2024,implique,الشاحنة الثقيلة,Poids lourd,194,106,319
+2024,implique,إصطدام بحاجز,Choc contre obstacle,156,77,270
+2024,implique,حافلة النقل,Bus,120,27,299
+2024,implique,سقوط راكب,Chute de passager,56,5,68
+2024,implique,الجرار,Tracteur,53,20,79
+2024,implique,آلة الأشغال,Engin de travaux,17,4,38
+2024,implique,القطار,Train,8,2,10
+2024,implique,المترو,Métro,2,0,3
+2025,gouvernorat,توزر,Tozeur,52,10,64
+2025,gouvernorat,زغوان,Zaghouan,77,19,126
+2025,gouvernorat,تطاوين,Tataouine,78,19,98
+2025,gouvernorat,قبلي,Kébili,85,15,120
+2025,gouvernorat,الكاف,Le Kef,102,34,159
+2025,gouvernorat,منوبة,Manouba,138,31,173
+2025,gouvernorat,اريانة,Ariana,149,36,161
+2025,gouvernorat,سليانة,Siliana,149,18,207
+2025,gouvernorat,القيروان,Kairouan,162,78,224
+2025,gouvernorat,باجة,Béja,177,23,255
+2025,gouvernorat,جندوبة,Jendouba,177,36,267
+2025,gouvernorat,المنستير,Monastir,190,60,239
+2025,gouvernorat,بنزرت,Bizerte,192,58,250
+2025,gouvernorat,سوسة,Sousse,203,72,319
+2025,gouvernorat,سيدي بوزيد,Sidi Bouzid,236,92,287
+2025,gouvernorat,مدنين,Médenine,241,85,317
+2025,gouvernorat,قابس,Gabès,258,54,348
+2025,gouvernorat,بنعروس,Ben Arous,268,50,325
+2025,gouvernorat,قفصة,Gafsa,280,46,377
+2025,gouvernorat,القصرين,Kasserine,288,53,393
+2025,gouvernorat,صفاقس,Sfax,307,118,413
+2025,gouvernorat,نابل,Nabeul,358,83,466
+2025,gouvernorat,المهدية,Mahdia,455,39,618
+2025,gouvernorat,تونس,Tunis,802,124,931
+2025,cause,السياقة في حالة تعب,Conduite en état de fatigue,1,5,4
+2025,cause,عبور السكة,Franchissement de voie ferrée,3,3,3
+2025,cause,اهمال حدث,Négligence envers un enfant,11,0,11
+2025,cause,انفلاق عجلة,Éclatement de pneu,30,9,69
+2025,cause,السير ليلا بدون انارة,Circulation de nuit sans éclairage,35,19,46
+2025,cause,اختراق الضوء الاحمر,Franchissement du feu rouge,36,2,56
+2025,cause,السياقة بدون رخصة,Conduite sans permis,37,13,45
+2025,cause,فتح باب,Ouverture de portière,62,7,64
+2025,cause,السير في اتجاه محجر,Circulation en sens interdit,66,6,95
+2025,cause,السياقة في حالة سكر,Conduite en état d'ivresse,85,19,126
+2025,cause,المجاوزة الممنوعة,Dépassement interdit,99,46,201
+2025,cause,السير الى الوراء,Marche arrière,163,15,198
+2025,cause,عدم احترام علامة قف,Non-respect du stop,181,20,245
+2025,cause,عدم ملازمة اليمين,Non-maintien à droite,241,127,455
+2025,cause,المداهمة,Collision par l'arrière (talonnage),292,56,408
+2025,cause,شق الطريق,Traversée de la chaussée (piéton),300,85,251
+2025,cause,تغيير اتجاه,Changement de direction,315,62,485
+2025,cause,عدم احترام الاولوية,Non-respect de la priorité,461,40,631
+2025,cause,السرعة,Vitesse,825,336,1257
+2025,cause,السهو وعدم الانتباه,Inattention,2181,383,2487
+2025,heure,02-00,00h-02h,196,62,274
+2025,heure,04-02,02h-04h,118,59,163
+2025,heure,06-04,04h-06h,155,81,202
+2025,heure,08-06,06h-08h,433,152,560
+2025,heure,10-08,08h-10h,457,83,560
+2025,heure,12-10,10h-12h,594,93,848
+2025,heure,14-12,12h-14h,660,104,846
+2025,heure,16-14,14h-16h,607,112,802
+2025,heure,18-16,16h-18h,706,128,979
+2025,heure,20-18,18h-20h,649,150,819
+2025,heure,22-20,20h-22h,533,150,656
+2025,heure,24-22,22h-24h,316,79,428
+2025,mois,جانفي,01-janvier,499,92,622
+2025,mois,فيفري,02-février,416,80,545
+2025,mois,مارس,03-mars,469,90,603
+2025,mois,افريل,04-avril,520,105,666
+2025,mois,ماي,05-mai,455,78,600
+2025,mois,جوان,06-juin,455,127,644
+2025,mois,جويلية,07-juillet,468,114,611
+2025,mois,اوت,08-août,464,136,676
+2025,mois,سبتمبر,09-septembre,418,101,550
+2025,mois,اكتوبر,10-octobre,417,93,538
+2025,mois,نوفمبر,11-novembre,435,106,583
+2025,mois,ديسمبر,12-décembre,408,131,499
+2025,route,شارع,Avenue,1556,156,1896
+2025,route,داخل تجمع سكني,En agglomération (autre),1319,202,1614
+2025,route,وطنية,Route nationale,764,337,1221
+2025,route,جهوية,Route régionale,544,235,829
+2025,route,محلية,Route locale,488,197,606
+2025,route,نهج,Rue,371,36,433
+2025,route,مفترق,Intersection,175,15,216
+2025,route,سيارة,Autoroute,99,45,176
+2025,route,سريعة,Voie express,55,18,70
+2025,route,حزامية,Rocade,53,12,76
+2025,implique,السيارة الخفيفة,Voiture légère,3235,636,4544
+2025,implique,الدراجة النارية,Motocyclette,2680,534,3137
+2025,implique,المترجل,Piéton,1673,309,1647
+2025,implique,الشاحنة الخفيفة,Camionnette,1232,369,1702
+2025,implique,سيارة أجرة,Taxi,521,91,891
+2025,implique,إنقلاب وسيلة,Renversement de véhicule,450,190,677
+2025,implique,الشاحنة الثقيلة,Poids lourd,208,117,310
+2025,implique,إصطدام بحاجز,Choc contre obstacle,164,75,269
+2025,implique,الدراجة العادية,Bicyclette,158,29,148
+2025,implique,حافلة النقل,Bus,115,45,239
+2025,implique,الجرار,Tracteur,43,20,52
+2025,implique,سقوط راكب,Chute de passager,31,6,26
+2025,implique,آلة الأشغال,Engin de travaux,12,4,13
+2025,implique,القطار,Train,6,3,6
+2025,implique,المترو,Métro,2,0,2

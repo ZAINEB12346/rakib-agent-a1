@@ -1,0 +1,179 @@
+# RAKIB - A1 - Phase 5 - Base de règles juridiques Tunisie (v0.1.0, 25/12/2026)
+# 13 champs par règle (brief §8) + statut parmi CONFORME | CONFORME_SOUS_CONDITIONS | NON_CONFORME | NON_APPLICABLE | A_VERIFIER
+# + nature : OBLIGATION_LEGALE | RECOMMANDATION_INSTITUTIONNELLE | PROTECTION_CONCEPTION.
+# Le statut juge le MVP RAKIB au regard de la règle. Une règle dont le texte n'est pas vérifié reste A_VERIFIER.
+# Les règles A_VERIFIER des étapes 5-6 (contraintes_TN v0.4.0) sont conservées A_VERIFIER.
+# "citation" : paraphrase fidèle du passage lu (pas de recopie mot à mot sans le texte sous les yeux), marquée [paraphrase].
+# Sources : ids du profil etape1/region_profile_TN.yaml (v0.10.0). Aide à la décision, à valider par un juriste tunisien.
+meta: {version: 0.1.0, date: "2026-12-25", profil: "../../etape1/region_profile_TN.yaml", portee: "Tunisie (national) : identique pour Grand Tunis et Sfax"}
+regles:
+# ---------- 7.1 Code de la route ----------
+- {id: CR-01, texte: "Code de la route (loi n° 99-71)", article: "Art. 100", date_publication: "1999-07-26", version: "consolidée, modifiée notamment par loi 2009-66", source: src_code_route_99_71,
+   citation: "[paraphrase] Les infractions sont constatées par les agents énumérés (police, garde nationale, agents habilités).",
+   interpretation: "Un citoyen, une application ou un algorithme ne constatent pas d'infraction. Un signalement RAKIB est une information de risque, pas un procès-verbal.",
+   fonctionnalites: [A2, A3, A7], certitude: ELEVEE, autorite: "Ministère de l'Intérieur", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Ne jamais qualifier un signalement d'infraction ; libellé « situation à risque » ; aucune transmission aux autorités sans convention (PB2).", verifie_le: "2026-12-21"}
+- {id: CR-02, texte: "Décret n° 2000-151 (règles de circulation) et décret n° 2010-262 (liste des contraventions)", article: "Décret 2000-151 art. 21 ; décret 2010-262 ligne 52 a", date_publication: "2000-01-24 / 2010-02-15", version: "2010-262 modifié par 2017-811 (ceinture seulement)", source: src_decret_2010_262,
+   citation: "[paraphrase] Arrêt ou stationnement interdit sur les trottoirs et passages pour piétons ; contravention de la ligne 52 a.",
+   interpretation: "Éléments : véhicule à l'arrêt ou en stationnement, sur trottoir ou passage, hors exception signalée. La vidéo montre la position ; elle ne prouve ni la durée (clip ≤ 20 s), ni l'absence d'autorisation, ni l'auteur (plaque floutée).",
+   fonctionnalites: [A2, A3], certitude: ELEVEE, autorite: "Agents de l'art. 100 ; communes (stationnement)", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Présenter la détection comme suspicion technique ; validation humaine ; aucune identification.", verifie_le: "2026-12-19"}
+- {id: CR-03, texte: "Code de la route, art. 85 point 1 (modifié par loi 2009-66) ; décret 2000-150 art. 5", article: "Art. 85, point 1", date_publication: "2009-08-12", version: "loi 2009-66", source: src_loi_2009_66,
+   citation: "[paraphrase] Le non-respect du feu rouge est un délit puni d'une amende de 100 à 200 DT.",
+   interpretation: "Délit, donc donnée d'infraction pénale (renforce PB1). Éléments : feu rouge applicable à la voie, franchissement de la ligne d'arrêt pendant le rouge. Le drone peut montrer la phase et la ligne si elles sont dans le champ ; pas l'auteur.",
+   fonctionnalites: [A3], certitude: ELEVEE, autorite: "Agents de l'art. 100", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "MVP limité aux jeux de données ouverts ; aucune identification ; agrégation par carrefour et par heure.", verifie_le: "2026-12-19"}
+- {id: CR-04, texte: "Code de la route art. 26 ; décret 2010-262 ligne 39 c", article: "Art. 26 dernier alinéa ; ligne 39 c", date_publication: "1999-07-26 / 2010-02-15", version: "consolidée", source: src_decret_2010_262,
+   citation: "[paraphrase] Le conducteur doit céder le passage au piéton engagé sur un passage pour piétons.",
+   interpretation: "Éléments : piéton engagé, véhicule qui ne cède pas. Difficile à démontrer sur un clip court (moment de l'engagement). Hors MVP.",
+   fonctionnalites: [A2], certitude: ELEVEE, autorite: "Agents de l'art. 100", statut: NON_APPLICABLE, nature: OBLIGATION_LEGALE,
+   action: "Reste hors MVP ; à réexaminer après mesure de fiabilité.", verifie_le: "2026-12-19"}
+- {id: CR-05, texte: "Code de la route art. 73 ; arrêté du 25/01/2000 art. 9 ; décret 2010-262 ligne 88", article: "Art. 73 ; ligne 88", date_publication: "2000-01-25", version: "consolidée", source: src_arrete_2000_cycles,
+   citation: "[paraphrase] Port obligatoire du casque pour les conducteurs et passagers de motocycles.",
+   interpretation: "La vidéo montre l'absence de casque, mais vise une personne identifiable. Hors MVP ; piste v2 uniquement en comptage agrégé sans image conservée.",
+   fonctionnalites: [A2], certitude: MOYENNE, autorite: "Agents de l'art. 100", statut: NON_APPLICABLE, nature: OBLIGATION_LEGALE,
+   action: "Hors MVP ; si v2 : comptage anonyme par zone, avis d'un juriste.", verifie_le: "2026-12-19"}
+- {id: CR-06, texte: "Loi n° 2024-48 (loi de finances 2025)", article: "Art. 49", date_publication: "2024-12-09", version: "JORT 2024", source: src_loi_2024_48,
+   citation: "[paraphrase] Les contraventions sont regroupées en 3 catégories (20, 40, 60 DT).",
+   interpretation: "Montants des contraventions modifiés ; le décret de reclassement n'a pas été trouvé.",
+   fonctionnalites: [A1], certitude: FAIBLE, autorite: "Ministère des Finances / Intérieur", statut: A_VERIFIER, nature: OBLIGATION_LEGALE,
+   action: "Ne citer aucun montant de contravention sans le décret de reclassement.", verifie_le: "2026-12-20"}
+# ---------- 7.2 Données personnelles ----------
+- {id: DP-01, texte: "Loi organique n° 2004-63", article: "Art. 13", date_publication: "2004-07-27", version: "en vigueur (projet 95/2025 non adopté)", source: src_loi_2004_63,
+   citation: "[paraphrase] Interdiction de traiter des données relatives aux infractions, à leur constatation, aux poursuites et aux peines, sauf exceptions.",
+   interpretation: "Point bloquant PB1 : un acteur privé ne peut pas constituer une base d'infractions rattachées à des personnes. Les dérogations des art. 53-54 visent les autorités et établissements publics.",
+   fonctionnalites: [A2, A3, A6, A7], certitude: MOYENNE, autorite: "INPDP", statut: NON_CONFORME, nature: OBLIGATION_LEGALE,
+   action: "Développement sur données fictives, ouvertes ou réellement anonymes ; floutage avant envoi ; aucune identification ; avis écrit d'un juriste avant tout pilote ; piste : portage public (art. 53).", verifie_le: "2026-12-21"}
+- {id: DP-02, texte: "Loi organique n° 2004-63", article: "Art. 27", date_publication: "2004-07-27", version: "en vigueur", source: src_loi_2004_63,
+   citation: "[paraphrase] Le traitement exige le consentement exprès et écrit de la personne concernée, révocable à tout moment.",
+   interpretation: "Couvre l'utilisateur de RAKIB. Ne couvre PAS les personnes filmées : leur protection repose sur le floutage et la minimisation, pas sur le consentement de l'utilisateur.",
+   fonctionnalites: [A2, RAKIB], certitude: MOYENNE, autorite: "INPDP", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Case non pré-cochée horodatée ; corriger le défaut A2 (clips envoyés après retrait).", verifie_le: "2026-12-21"}
+- {id: DP-03, texte: "Loi organique n° 2004-63", article: "Art. 31", date_publication: "2004-07-27", version: "en vigueur", source: src_loi_2004_63,
+   citation: "[paraphrase] Information préalable de la personne sur 11 éléments (nature, finalités, destinataires, responsable, droits, durée, etc.).",
+   interpretation: "Le texte de consentement v1.1 couvre les 11 éléments ; l'identité et l'adresse du responsable manquent.",
+   fonctionnalites: [RAKIB], certitude: MOYENNE, autorite: "INPDP", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Compléter [RESPONSABLE] et [ADRESSE_RESPONSABLE] (encadrante) ; faire relire la version arabe.", verifie_le: "2026-12-21"}
+- {id: DP-04, texte: "Loi organique n° 2004-63", article: "Art. 21, 32 à 43", date_publication: "2004-07-27", version: "en vigueur", source: src_loi_2004_63,
+   citation: "[paraphrase] Droits d'accès, de rectification et d'opposition.",
+   interpretation: "Les signalements envoyés ne sont pas supprimables aujourd'hui (défaut A2/A7) ; aucune voie pour la personne filmée.",
+   fonctionnalites: [A2, A7], certitude: MOYENNE, autorite: "INPDP", statut: NON_CONFORME, nature: OBLIGATION_LEGALE,
+   action: "Ajouter consultation, suppression et contestation d'un signalement ; contact unique dans l'application.", verifie_le: "2026-12-21"}
+- {id: DP-05, texte: "Loi organique n° 2004-63", article: "Art. 45 (et 74 pour la vidéosurveillance)", date_publication: "2004-07-27", version: "en vigueur", source: src_loi_2004_63,
+   citation: "[paraphrase] Les données sont détruites dès que la finalité du traitement est atteinte.",
+   interpretation: "Seule OBLIGATION LÉGALE de durée applicable à RAKIB : pas de chiffre, une règle de finalité.",
+   fonctionnalites: [A2, A3, A7], certitude: MOYENNE, autorite: "INPDP", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Suppression automatique à la fin de la finalité (voir RET-01 à RET-05).", verifie_le: "2026-12-21"}
+- {id: DP-06, texte: "Référentiel INPDP relatif à la vidéoprotection (délibération n° 5 du 05/09/2018)", article: "Art. 18 (p. 24 du référentiel)", date_publication: "2021-03-25", version: "copie Conseil de l'Europe", source: src_inpdp_referentiel_video,
+   citation: "[paraphrase] Images de vidéoprotection conservées 30 jours au plus, détruites dès la finalité atteinte.",
+   interpretation: "RECOMMANDATION INSTITUTIONNELLE propre à la vidéoprotection (caméras fixes). Le référentiel ne traite pas des smartphones : les 30 jours ne sont PAS transposés à RAKIB.",
+   fonctionnalites: [A7], certitude: MOYENNE, autorite: "INPDP", statut: NON_APPLICABLE, nature: RECOMMANDATION_INSTITUTIONNELLE,
+   action: "Ne pas citer 30 jours comme règle RAKIB ; demander à l'INPDP si le référentiel s'applique (voir DP-08).", verifie_le: "2026-12-22"}
+- {id: DP-07, texte: "Loi organique n° 2004-63 ; décret n° 2007-3004", article: "LO art. 7 ; décret art. 1 à 5", date_publication: "2004-07-27 / 2007-11-27", version: "en vigueur", source: src_decret_2007_3004,
+   citation: "[paraphrase] Déclaration préalable du traitement à l'INPDP ; réputée acceptée faute d'opposition dans le mois.",
+   interpretation: "Obligatoire avant toute collecte réelle auprès du public. Aucun numéro de déclaration n'existe à ce jour (ne jamais en inventer).",
+   fonctionnalites: [RAKIB], certitude: ELEVEE, autorite: "INPDP", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Déposer le formulaire II.1 au moins un mois avant le pilote.", verifie_le: "2026-12-22"}
+- {id: DP-08, texte: "Loi organique n° 2004-63 ; décret n° 2007-3004", article: "LO art. 69 ; décret art. 10 et 12", date_publication: "2004-07-27 / 2007-11-27", version: "en vigueur", source: src_inpdp_manuel_procedures,
+   citation: "[paraphrase] La vidéosurveillance est soumise à autorisation de l'INPDP ; décision en un mois, le silence vaut refus.",
+   interpretation: "Qualification de RAKIB (vidéos citoyennes mobiles) non tranchée.",
+   fonctionnalites: [A2, A3, A7], certitude: FAIBLE, autorite: "INPDP", statut: A_VERIFIER, nature: OBLIGATION_LEGALE,
+   action: "Question écrite à l'INPDP ou avis d'un juriste ; si applicable, formulaire II.3.", verifie_le: "2026-12-22"}
+- {id: DP-09, texte: "Loi organique n° 2004-63", article: "Art. 71, 87", date_publication: "2004-07-27", version: "en vigueur", source: src_loi_2004_63,
+   citation: "[paraphrase] Enregistrement sonore interdit en vidéosurveillance ; sanctions pénales jusqu'à 2 ans et 10 000 DT.",
+   interpretation: "Appliqué par prudence aux clips citoyens ; A2 n'enregistre pas le son.",
+   fonctionnalites: [A2, A3], certitude: MOYENNE, autorite: "INPDP", statut: CONFORME, nature: OBLIGATION_LEGALE,
+   action: "Maintenir le micro désactivé ; test automatique côté A2.", verifie_le: "2026-12-22"}
+- {id: DP-10, texte: "Loi organique n° 2004-63", article: "Art. 50 à 52", date_publication: "2004-07-27", version: "en vigueur", source: src_loi_2004_63,
+   citation: "[paraphrase] Transfert de données personnelles à l'étranger soumis à autorisation de l'INPDP.",
+   interpretation: "Hébergement en Tunisie : conforme. Services tiers (Google Play, tuiles OSM) peuvent impliquer des flux hors de Tunisie.",
+   fonctionnalites: [A2, A5, A7], certitude: MOYENNE, autorite: "INPDP", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "GPS sans Google Play si possible ; serveur de tuiles chez A7 ; pas de cloud étranger.", verifie_le: "2026-12-21"}
+- {id: DP-11, texte: "Convention 108 du Conseil de l'Europe et protocole 181", article: "adhésion", date_publication: "2017-07-18", version: "108 ratifiée ; 108+ signée le 24/05/2019, non ratifiée", source: src_coe_108,
+   citation: "[paraphrase] La Tunisie est partie à la Convention 108.",
+   interpretation: "Engagement international ; la Convention 108+ n'est pas en vigueur pour la Tunisie.",
+   fonctionnalites: [RAKIB], certitude: MOYENNE, autorite: "INPDP", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Aucune action propre ; suivre la ratification de 108+.", verifie_le: "2026-12-19"}
+- {id: DP-12, texte: "Proposition de loi organique n° 95/2025 (protection des données)", article: "—", date_publication: "2025-07-14", version: "en commission (dernière audition 17/02/2026)", source: src_projet_loi_dp_2025,
+   citation: "[paraphrase] Proposition déposée à l'ARP, non adoptée.",
+   interpretation: "PAS un texte applicable. À surveiller.", fonctionnalites: [RAKIB], certitude: ELEVEE, autorite: "ARP", statut: NON_APPLICABLE, nature: OBLIGATION_LEGALE,
+   action: "Veille ; ne pas présenter comme droit en vigueur.", verifie_le: "2026-12-20"}
+# ---------- 7.3 Images citoyennes, responsabilité ----------
+- {id: IC-01, texte: "Code pénal", article: "Art. 248", date_publication: "1913-07-09", version: "consolidée (copie Refworld)", source: src_code_penal,
+   citation: "[paraphrase] La dénonciation calomnieuse est punie d'emprisonnement (2 à 5 ans selon la copie consultée).",
+   interpretation: "Risque pour l'utilisateur qui accuse faussement une personne. Faible dans RAKIB car aucune personne n'est désignée (plaque floutée).",
+   fonctionnalites: [A2], certitude: MOYENNE, autorite: "Ministère public", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Avertissement dans l'application ; pas de désignation de personne ; validation humaine.", verifie_le: "2026-12-19"}
+- {id: IC-02, texte: "Décret-loi n° 2022-54 (modifié par décret-loi n° 2026-1)", article: "A_VERIFIER (article sur les fausses informations et l'atteinte aux personnes)", date_publication: "2022-09-13 / 2026-09-30", version: "modifié 2026", source: src_decret_loi_2022_54,
+   citation: "[paraphrase] Infractions liées aux systèmes d'information et de communication.",
+   interpretation: "Publication de vidéos ou d'accusations en ligne : risque pénal pour l'utilisateur et l'exploitant. Article précis non relu.",
+   fonctionnalites: [A2, A7, RAKIB], certitude: FAIBLE, autorite: "Ministère public", statut: A_VERIFIER, nature: OBLIGATION_LEGALE,
+   action: "Aucune publication publique des clips (déjà prévu) ; faire identifier l'article par un juriste.", verifie_le: "2026-12-20"}
+- {id: IC-03, texte: "Code des obligations et des contrats", article: "Art. 82, 83", date_publication: "1906-12-15 (A_VERIFIER)", version: "copie cabinet d'avocats", source: src_coc,
+   citation: "[paraphrase] Responsabilité de celui qui cause un dommage par sa faute ; inefficacité de certaines clauses d'exonération (A_VERIFIER sur texte officiel).",
+   interpretation: "Une alerte fausse, une absence d'alerte, une distraction ou une fuite peuvent engager la responsabilité civile de l'exploitant ; des CGU ne suffisent pas à l'écarter.",
+   fonctionnalites: [A6, A7, RAKIB], certitude: FAIBLE, autorite: "Tribunaux civils", statut: A_VERIFIER, nature: OBLIGATION_LEGALE,
+   action: "Alertes présentées comme indicatives avec niveau de confiance ; pas de notification pendant la conduite ; assurance RC à étudier ; CGU à rédiger (RS4).", verifie_le: "2026-12-19"}
+# ---------- 7.4 Drones ----------
+- {id: DR-01, texte: "Code de l'aéronautique civile (loi n° 99-58)", article: "silence sur les drones ; art. 75", date_publication: "1999-06-29", version: "consolidée", source: src_code_aeronautique,
+   citation: "[paraphrase] Le code ne contient pas de régime spécifique aux aéronefs sans pilote.",
+   interpretation: "Aucun régime civil publié pour les vols de drones de surveillance : aucun vol réel ne peut être considéré comme autorisé.",
+   fonctionnalites: [A3], certitude: MOYENNE, autorite: "Ministère du Transport (OACA), Défense, Intérieur", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "MVP sur enregistrements et jeux ouverts uniquement (confirmé par A3).", verifie_le: "2026-12-20"}
+- {id: DR-02, texte: "Loi n° 2025-17 (loi de finances 2026)", article: "Art. 105", date_publication: "2025-12-12", version: "JORT 148/2025", source: src_lf_2026,
+   citation: "[paraphrase] Autorise l'usage de drones à des fins agricoles.",
+   interpretation: "Ne couvre pas la surveillance du trafic.", fonctionnalites: [A3], certitude: ELEVEE, autorite: "Ministère de l'Agriculture", statut: NON_APPLICABLE, nature: OBLIGATION_LEGALE,
+   action: "Ne pas invoquer pour RAKIB.", verifie_le: "2026-12-20"}
+- {id: DR-03, texte: "Projet de décret drones (2021) et proposition de loi 009/2023", article: "—", date_publication: "2021-02-17 / 2023-06-21", version: "non adoptés", source: src_arp_drones_009_2023,
+   citation: "[paraphrase] Textes en préparation ou en commission.",
+   interpretation: "PAS applicables.", fonctionnalites: [A3], certitude: ELEVEE, autorite: "ARP / Gouvernement", statut: NON_APPLICABLE, nature: OBLIGATION_LEGALE,
+   action: "Veille ; ne jamais présenter comme autorisation.", verifie_le: "2026-12-20"}
+- {id: DR-04, texte: "Licences des jeux de données drone (SinD, VisDrone, AU-AIR, ATG-PVD)", article: "conditions de licence", date_publication: "—", version: "—", source: src_cdc_rakib,
+   citation: "[paraphrase] Le cahier des charges demande de vérifier contenu et licence avant usage.",
+   interpretation: "Usage de recherche probable, licences non lues.", fonctionnalites: [A3], certitude: FAIBLE, autorite: "Ayants droit", statut: A_VERIFIER, nature: OBLIGATION_LEGALE,
+   action: "A3 fournit la licence de chaque jeu ; aucun usage commercial.", verifie_le: "2026-12-21"}
+- {id: DR-05, texte: "Importation et détention d'un drone", article: "A_VERIFIER", date_publication: "—", version: "—", source: src_presse_drones_2025,
+   citation: "[paraphrase] La presse rapporte un encadrement en préparation (non applicable).",
+   interpretation: "Régime douanier et autorisations non vérifiés.", fonctionnalites: [A3], certitude: FAIBLE, autorite: "Douane, Défense, Intérieur", statut: A_VERIFIER, nature: OBLIGATION_LEGALE,
+   action: "Aucune importation ni achat de drone dans le cadre du MVP.", verifie_le: "2026-12-20"}
+# ---------- 7.6 Cybersécurité et IA ----------
+- {id: CY-01, texte: "Décret-loi n° 2023-17 (cybersécurité)", article: "Art. 6 (audit) ; art. 20 (notification d'incident)", date_publication: "2023-03-11", version: "JORT 26/2023", source: src_decret_loi_2023_17,
+   citation: "[paraphrase] Audit de sécurité obligatoire et notification des incidents pour les structures assujetties.",
+   interpretation: "Applicable seulement si l'exploitant entre dans le champ des structures assujetties : non tranché pour un projet étudiant ou une start-up.",
+   fonctionnalites: [A7], certitude: FAIBLE, autorite: "Agence nationale de cybersécurité", statut: A_VERIFIER, nature: OBLIGATION_LEGALE,
+   action: "Appliquer de toute façon : TLS, jetons, journal d'audit, plan de réponse aux incidents.", verifie_le: "2026-12-19"}
+- {id: CY-02, texte: "Décisions automatisées et explicabilité", article: "aucune disposition spécifique identifiée en droit tunisien en vigueur", date_publication: "—", version: "stratégie IA 2026-2030 seulement présentée (15/08/2026)", source: src_pm_ia_2026,
+   citation: "[paraphrase] Stratégie présentée en conseil ministériel ; pas de texte normatif.",
+   interpretation: "Pas d'obligation légale identifiée : explicabilité et supervision humaine sont des protections de conception.",
+   fonctionnalites: [A6, A7], certitude: FAIBLE, autorite: "—", statut: A_VERIFIER, nature: PROTECTION_CONCEPTION,
+   action: "Aucune décision automatique produisant un effet sur une personne ; validation humaine ; facteurs explicatifs affichés.", verifie_le: "2026-12-20"}
+# ---------- Protections de conception (choix A1) ----------
+- {id: PC-01, texte: "Floutage des visages et plaques", article: "choix A1 (fondé sur LO 2004-63 art. 13 et minimisation)", date_publication: "—", version: "contraintes v0.5.0", source: src_loi_2004_63,
+   citation: "[paraphrase] Aucun texte n'impose explicitement le floutage des vidéos citoyennes.",
+   interpretation: "Protection retenue pour limiter les données identifiantes et d'infraction.", fonctionnalites: [A2, A3, A7], certitude: MOYENNE, autorite: "—",
+   statut: A_VERIFIER, nature: PROTECTION_CONCEPTION, action: "Mesurer le taux d'erreur de floutage (A2, A3) ; double floutage téléphone + serveur.", verifie_le: "2026-12-21"}
+- {id: PC-02, texte: "Blocage de la capture si l'utilisateur peut être conducteur ou si le contexte est incertain", article: "cahier des charges A2 module 1 ; sécurité des personnes", date_publication: "2026-11-09", version: "CDC EPT", source: src_cdc_rakib,
+   citation: "[paraphrase] La capture est bloquée hors piéton et passager identifié ; le système échoue vers le blocage.",
+   interpretation: "Exigence du cahier des charges, protection de conception.", fonctionnalites: [A2], certitude: ELEVEE, autorite: "Encadrement",
+   statut: CONFORME_SOUS_CONDITIONS, nature: PROTECTION_CONCEPTION, action: "Mesurer le taux de faux « passager » (critère d'acceptation A2).", verifie_le: "2026-12-21"}
+- {id: PC-03, texte: "Validation humaine avant toute alerte issue d'un signalement ou d'un drone", article: "choix A1", date_publication: "—", version: "contraintes v0.5.0", source: src_cdc_rakib,
+   citation: "[paraphrase] A7 prévoit une file de validation humaine minimale.", interpretation: "Protection contre les faux signalements et les erreurs algorithmiques.",
+   fonctionnalites: [A7], certitude: MOYENNE, autorite: "—", statut: A_VERIFIER, nature: PROTECTION_CONCEPTION, action: "Interface de validation ; délai mesuré ; journal.", verifie_le: "2026-12-21"}
+# ---------- Durées de conservation (brief §8 : légal / recommandation / conception séparés) ----------
+- {id: RET-01, texte: "Clip sur le téléphone après envoi", article: "LO 2004-63 art. 45", date_publication: "2004-07-27", version: "contraintes v0.5.0", source: src_loi_2004_63,
+   citation: "[paraphrase] Destruction dès la finalité atteinte.", interpretation: "Durée de conception : 0 h après accusé de réception du serveur.",
+   fonctionnalites: [A2], certitude: MOYENNE, autorite: "INPDP", statut: CONFORME_SOUS_CONDITIONS, nature: OBLIGATION_LEGALE,
+   action: "Terminer le nettoyage automatique A2 avant le pilote.", verifie_le: "2026-12-25"}
+- {id: RET-02, texte: "Clip brut non flouté sur le serveur", article: "choix A1 (LO 2004-63 art. 45)", date_publication: "—", version: "contraintes v0.5.0", source: src_loi_2004_63,
+   citation: "[paraphrase] Destruction dès la finalité atteinte.", interpretation: "Durée de conception : 0 h (aucune copie non floutée conservée).",
+   fonctionnalites: [A7], certitude: MOYENNE, autorite: "INPDP", statut: A_VERIFIER, nature: PROTECTION_CONCEPTION, action: "Floutage de contrôle à la réception puis suppression du brut.", verifie_le: "2026-12-25"}
+- {id: RET-03, texte: "Clip flouté et métadonnées d'un signalement", article: "choix A1 (LO 2004-63 art. 45) ; référentiel INPDP 30 j NON transposé", date_publication: "—", version: "contraintes v0.5.0", source: src_loi_2004_63,
+   citation: "[paraphrase] Destruction dès la finalité atteinte.",
+   interpretation: "Durée de conception : suppression dès la validation (rejet) ou l'émission de l'alerte ; plafond de conception provisoire 7 jours, dimensionné sur le délai de validation humaine (un week-end + marge), à recalculer quand A7 aura mesuré ce délai.",
+   fonctionnalites: [A7, A6], certitude: FAIBLE, autorite: "INPDP", statut: A_VERIFIER, nature: PROTECTION_CONCEPTION, action: "Valider le plafond avec un juriste ; mesurer le délai de validation.", verifie_le: "2026-12-25"}
+- {id: RET-04, texte: "Signalement rejeté", article: "choix A1 (LO 2004-63 art. 45)", date_publication: "—", version: "contraintes v0.5.0", source: src_loi_2004_63,
+   citation: "[paraphrase] Destruction dès la finalité atteinte.", interpretation: "Durée de conception : 0 h après la décision de rejet.",
+   fonctionnalites: [A7], certitude: MOYENNE, autorite: "INPDP", statut: A_VERIFIER, nature: PROTECTION_CONCEPTION, action: "Suppression automatique au rejet.", verifie_le: "2026-12-25"}
+- {id: RET-05, texte: "Événement agrégé sans image (zone, heure arrondie, type)", article: "aucune limite légale identifiée (données non personnelles)", date_publication: "—", version: "contraintes v0.5.0", source: src_loi_2004_63,
+   citation: "[paraphrase] La loi vise les données personnelles.", interpretation: "Durée de conception : durée du projet ; vérifier qu'aucune réidentification n'est possible (cellules < 5 masquées).",
+   fonctionnalites: [A4, A6, A7], certitude: FAIBLE, autorite: "—", statut: A_VERIFIER, nature: PROTECTION_CONCEPTION, action: "Test de réidentification avant publication.", verifie_le: "2026-12-25"}

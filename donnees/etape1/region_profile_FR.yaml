@@ -1,0 +1,691 @@
+# =============================================================================
+# RAKIB (رقيب) — Agent A1 — Profil de région : FRANCE (seconde région)
+# Conforme à region_profile.schema.yaml v1.2.0
+#
+# AVERTISSEMENT : ce fichier est une AIDE À L'ANALYSE produite dans le cadre
+# d'un projet étudiant (MVP). Il ne constitue pas un avis juridique. Il doit
+# être validé par un juriste avant toute décision de déploiement.
+#
+# Lecture des statuts :
+#   VERIFIE_OFFICIEL   = lu sur un site officiel français (statistiques)
+#   VERIFIE_SECONDAIRE = lu sur une fiche ou une copie publiée par une autorité
+#                        (service-public.gouv.fr, CNIL…) ou sur une reproduction
+#                        fidèle du texte ; seule la version Légifrance / EUR-Lex
+#                        fait foi. Légifrance et EUR-Lex n'étaient pas
+#                        accessibles depuis l'outil de recherche le 22/12/2026.
+#   A_VERIFIER         = "TO VERIFY" : ne pas utiliser sans contrôle
+# =============================================================================
+
+meta:
+  profil_id: fr
+  version_profil: "0.1.0"
+  version_schema: "1.2.0"
+  date_maj: "2026-12-22"
+  statut: BROUILLON
+  auteur: "Équipe A1 — Projet RAKIB (EPT)"
+  role_region: SECONDE_REGION
+  avertissement: >-
+    Aide à l'analyse uniquement. Résultat à faire valider par un juriste avant
+    toute décision de déploiement. Les valeurs marquées A_VERIFIER ne doivent
+    pas être utilisées comme acquises. Profil construit pour tester la
+    portabilité de la grille : aucun déploiement en France n'est prévu.
+
+identite:
+  pays: "France"
+  code_iso_3166_1: FR
+  zone_pilote:
+    nom: "Paris (département 75) — zone fictive pour l'exercice de portabilité"
+    niveau_administratif: "département"
+    statut: A_VERIFIER
+    note: "Hypothèse H1-FR posée par A1 le 2026-12-22, à confirmer par l'équipe."
+  langues:
+    officielles: [fr]
+    interface_app: [fr]
+    consentement: [fr]
+    sens_ecriture: {fr: ltr}
+    source_ids: [src_cdc_rakib]
+  fuseau_horaire: "Europe/Paris"
+  monnaie: EUR
+  sens_circulation: droite
+  unites: {vitesse: "km/h", distance: km}
+
+autorites:
+  - id: aut_cnil
+    nom: "Commission nationale de l'informatique et des libertés"
+    sigle: CNIL
+    role_normalise: AUTORITE_PROTECTION_DONNEES
+    url: "https://www.cnil.fr"
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_loi_78_17]
+  - id: aut_onisr
+    nom: "Observatoire national interministériel de la sécurité routière"
+    sigle: ONISR
+    role_normalise: STATISTIQUES_ACCIDENTS
+    tutelle: "Délégation à la sécurité routière (ministère de l'Intérieur)"
+    url: "https://www.onisr.securite-routiere.gouv.fr"
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_onisr_bilan_2024]
+  - id: aut_police
+    nom: "Police nationale, gendarmerie et police municipale (à Paris : police municipale de la Ville, signalements via DansMaRue ou le 3975)"
+    role_normalise: POLICE_CIRCULATION
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_paris_dansmarue, src_cnil_videoverbalisation]
+  - id: aut_prefet
+    nom: "Préfet de département (à Paris : préfet de police) — autorise la vidéoprotection"
+    role_normalise: AUTRE
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_sp_videoprotection, src_cnil_videoprotection]
+  - id: aut_dgac
+    nom: "Direction générale de l'aviation civile"
+    sigle: DGAC
+    role_normalise: AVIATION_CIVILE_DRONES
+    tutelle: "Ministère chargé des transports"
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_sp_drones]
+  - id: aut_insee
+    nom: "Institut national de la statistique et des études économiques"
+    sigle: INSEE
+    role_normalise: STATISTIQUE_NATIONALE
+    url: "https://www.insee.fr"
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_insee_bilan_2025]
+  - id: aut_antai
+    nom: "Agence nationale de traitement automatisé des infractions"
+    sigle: ANTAI
+    role_normalise: POLICE_CIRCULATION
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_antai_bareme]
+
+cadre_juridique:
+
+  engagements_internationaux:
+    - source_id: src_rgpd
+      role: "Règlement général sur la protection des données (UE) 2016/679, directement applicable : c'est le texte principal, la loi 78-17 le complète"
+      statut_juridique: EN_VIGUEUR
+    - source_id: src_ria
+      role: "Règlement (UE) 2024/1689 sur l'intelligence artificielle, modifié par l'« omnibus IA » publié au JOUE le 24/07/2026"
+      statut_juridique: EN_VIGUEUR
+
+  # --- 1. Données personnelles ----------------------------------------------
+  donnees_personnelles:
+    textes:
+      - source_id: src_rgpd
+        role: "Cadre général : bases légales, information, droits, analyse d'impact"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 6(1)", objet: "Six bases légales (consentement, contrat, obligation légale, intérêts vitaux, mission d'intérêt public, intérêt légitime) ; l'intérêt légitime n'est pas ouvert aux autorités publiques dans l'exercice de leurs missions", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 10", objet: "Les données relatives aux condamnations pénales et aux infractions ne peuvent être traitées que sous le contrôle de l'autorité publique, ou si le droit de l'UE ou d'un État membre l'autorise avec des garanties appropriées", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 13", objet: "Information des personnes lors de la collecte (liste fixée par l'article)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 15 à 18, 21", objet: "Droits d'accès, de rectification, d'effacement, de limitation et d'opposition", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 22", objet: "Droit de ne pas faire l'objet d'une décision fondée exclusivement sur un traitement automatisé produisant des effets juridiques ; garanties : intervention humaine, possibilité de contester", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 35(3)(c)", objet: "Analyse d'impact obligatoire pour la surveillance systématique à grande échelle d'une zone accessible au public", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 44 à 46", objet: "Transferts hors UE : décision d'adéquation ou garanties appropriées", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_loi_78_17
+        role: "Loi Informatique et libertés : complète le RGPD (marges nationales)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 46", objet: "Liste fermée des personnes pouvant traiter des données relatives aux infractions : juridictions et autorités publiques ; certains organismes privés désignés par décret ; auxiliaires de justice ; personnes physiques ou morales pour préparer et suivre une action en justice comme victime ou mise en cause ; organismes de gestion collective (propriété intellectuelle) ; réutilisateurs de décisions de justice. Aucune catégorie ne vise une association ou une application qui recueille des signalements d'infractions commises par des tiers", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_cnil_cepd_art10_2026
+        role: "Avis du CEPD (plénière des 15-16/12/2026) relayé par la CNIL : l'art. 10 RGPD ne viserait que les données liées à des procédures pénales ; les données sur des infractions présumées sans procédure restent à haut risque"
+        statut_juridique: EN_VIGUEUR
+    points_attention:
+      - constat: >-
+          Équivalent français du blocage tunisien (art. 13 de la loi 2004-63) :
+          RGPD art. 10 et loi 78-17 art. 46. Une application privée qui collecte
+          des vidéos d'infractions commises par des tiers n'entre dans aucune
+          catégorie de l'art. 46. Seul un portage par une autorité publique
+          (ex. une commune, comme le fait déjà Paris avec DansMaRue) ou un texte
+          spécifique l'ouvrirait. L'avis du CEPD de décembre 2026 sur le champ
+          de l'art. 10 pourrait réduire ce blocage : point à soumettre à un
+          avocat.
+        impact_rakib: BLOQUANT_POTENTIEL
+        agents_concernes: [A2, A3, A7, RAKIB]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_rgpd, src_loi_78_17, src_cnil_cepd_art10_2026, src_paris_dansmarue]
+      - constat: >-
+          Pas de déclaration préalable générale à la CNIL depuis le RGPD : la
+          conformité repose sur la responsabilisation (registre, analyse
+          d'impact). L'analyse d'impact est obligatoire ici (surveillance d'une
+          zone accessible au public, art. 35(3)(c)). Pour une autorité publique
+          qui filme la voie publique, un engagement de conformité est envoyé à
+          la CNIL au préalable (CSI R. 253-7, loi 78-17 art. 31 IV).
+        impact_rakib: FORT
+        agents_concernes: [A1, A7, RAKIB]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_rgpd, src_cnil_videoprotection]
+      - constat: >-
+          Base légale du consentement (art. 6(1)(a)) pour l'utilisateur qui
+          filme ; aucune base évidente pour les tiers filmés (passants,
+          conducteurs) hors mission d'intérêt public d'une autorité. Le droit
+          d'opposition (art. 21) ne peut pas être exercé en pratique par les
+          personnes filmées : la CNIL estime alors qu'un texte au moins
+          réglementaire est nécessaire.
+        impact_rakib: FORT
+        agents_concernes: [A2, A7, RAKIB]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_rgpd, src_cnil_cameras_augmentees]
+      - constat: "Hébergement dans l'Union européenne (H5-FR) : pas de transfert hors UE. Tout sous-traitant hors UE relèverait des art. 44 à 46."
+        impact_rakib: FAIBLE
+        agents_concernes: [A7]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_rgpd]
+
+  # --- 2. Droit à l'image et captation en espace public ----------------------
+  image_espace_public:
+    textes:
+      - source_id: src_csi_videoprotection
+        role: "Code de la sécurité intérieure, art. L. 251-1 à L. 255-1 : vidéoprotection de la voie publique"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "L. 251-2, L. 252-1", objet: "Seules les autorités publiques filment la voie publique pour des finalités listées (dont la régulation du trafic) ; commerçants et personnes morales seulement aux abords immédiats de leurs locaux ; autorisation du préfet après avis d'une commission", statut: VERIFIE_SECONDAIRE}
+          - {article: "L. 252-5, R. 253-4", objet: "Conservation fixée par l'autorisation, sans excéder un mois ; effacement automatique", statut: VERIFIE_SECONDAIRE}
+          - {article: "R. 253-1", objet: "Pas de son ; pas d'algorithme d'analyse ni de reconnaissance faciale dans ce cadre", statut: VERIFIE_SECONDAIRE}
+          - {article: "R. 253-6", objet: "Information du public par panneau ; droits d'accès, rectification, effacement, limitation ; pas de droit d'opposition", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_sp_droit_image
+        role: "Droit à l'image (Code civil art. 9) et atteinte à la vie privée (Code pénal art. 226-1 à 226-9)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Code civil art. 9", objet: "Respect de la vie privée : accord écrit nécessaire pour diffuser l'image d'une personne reconnaissable et isolée dans un lieu public ; pas d'accord pour une foule où personne n'est individualisé", statut: VERIFIE_SECONDAIRE}
+          - {article: "Code pénal art. 226-1 et s.", objet: "Filmer une personne dans un lieu privé sans son accord : 1 an et 45 000 € ; diffusion sans accord : 1 an et 15 000 €", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_cnil_cameras_augmentees
+        role: "Position CNIL sur les caméras « augmentées » : un texte est nécessaire pour les usages de police ; l'expérimentation JO 2024 (loi 2023-380 art. 10) était prévue jusqu'au 31/03/2025"
+        statut_juridique: EN_VIGUEUR
+    points_attention:
+      - constat: >-
+          La voie publique est filmée par les autorités, avec autorisation
+          préfectorale et 1 mois de conservation au maximum. Une application
+          citoyenne n'entre pas dans ce régime : il n'existe pas de cadre
+          législatif pour des vidéos de smartphone transmises à un service
+          tiers. Le floutage des visages et plaques est la mesure de base.
+        impact_rakib: FORT
+        agents_concernes: [A2, A3, A7]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_csi_videoprotection, src_sp_videoprotection, src_cnil_videoprotection]
+      - constat: "Diffusion d'une image de personne reconnaissable sans accord interdite (Code civil art. 9) : aucune image non floutée ne doit être affichée ni publiée."
+        impact_rakib: FORT
+        agents_concernes: [A2, A6, A7]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_sp_droit_image]
+      - constat: "Les analyses algorithmiques de flux vidéo par une autorité (détection automatique d'événements) exigent un texte spécifique selon la CNIL : la détection automatique d'infractions par A3 serait concernée si RAKIB était porté par une autorité."
+        impact_rakib: MOYEN
+        agents_concernes: [A3, A6]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_cnil_cameras_augmentees]
+
+  # --- 3. Vidéos citoyennes et images de drone -------------------------------
+  videos_citoyennes_drones:
+    textes:
+      - source_id: src_sp_drones
+        role: "Règles de pilotage : règlement (UE) 2019/947, Code des transports L6111-1, L6214-1 à 3, arrêtés du 3 décembre 2020, Code pénal 226-1 à 226-7"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Catégorie ouverte", objet: "Pas de survol de l'espace public en agglomération ; pas de survol de personnes (classe C1) ; 150 m des zones habitées (C2 sans certificat, C3, C4)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Vie privée", objet: "Pas d'images permettant de reconnaître des personnes (visages, plaques) sans leur accord ; jusqu'à 1 an et 45 000 €", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_cnil_cameras_embarquees
+        role: "Caméras embarquées : régime prévu pour les forces de l'ordre (CSI L. 243-1 et s., 7 jours) et une expérimentation ferroviaire ; rien sur les caméras de particuliers"
+        statut_juridique: EN_VIGUEUR
+    points_attention:
+      - constat: >-
+          Un cadre drone existe (règlement UE, catégorie ouverte), mais il
+          interdit le survol de l'espace public en agglomération : un vol au-
+          dessus de rues parisiennes exigerait une catégorie « spécifique » et
+          des autorisations (A_VERIFIER). Le MVP A3 reste sur jeux ouverts.
+        impact_rakib: BLOQUANT_POTENTIEL
+        agents_concernes: [A3]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_sp_drones]
+      - constat: "Pas de régime trouvé pour les vidéos de smartphone ou dashcam de particuliers transmises à un tiers ; la valeur probante des vidéos citoyennes est hors périmètre du MVP."
+        impact_rakib: MOYEN
+        agents_concernes: [A2, A7]
+        statut: A_VERIFIER
+        source_ids: [src_cnil_cameras_embarquees, src_cdc_rakib]
+
+  # --- 4. Code de la route local ---------------------------------------------
+  code_route:
+    textes:
+      - source_id: src_code_route_fr
+        role: "Code de la route (parties législative et réglementaire), lu via service-public.gouv.fr et l'ANTAI"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "R. 417-9 à R. 417-13", objet: "Arrêt ou stationnement dangereux, gênant, très gênant ou abusif ; très gênant (trottoir, passage piéton, piste cyclable) : 4e classe, 135 €", statut: VERIFIE_SECONDAIRE}
+          - {article: "R. 415-1 à R. 415-15", objet: "Priorité ; refus de céder le passage au piéton : 4e classe, 6 points", statut: VERIFIE_SECONDAIRE}
+          - {article: "R. 412-29 à R. 412-33 (R. 412-30)", objet: "Feu rouge : 4e classe, 4 points", statut: VERIFIE_SECONDAIRE}
+          - {article: "R. 431-1", objet: "Casque des deux-roues motorisés : 4e classe, 3 points", statut: VERIFIE_SECONDAIRE}
+          - {article: "R. 412-6-1", objet: "Téléphone tenu en main : 4e classe, 3 points", statut: VERIFIE_SECONDAIRE}
+          - {article: "R. 121-6", objet: "Liste des infractions dont le titulaire du certificat d'immatriculation répond (téléphone, priorité piéton, casque, arrêts…) : base de la vidéoverbalisation", statut: VERIFIE_SECONDAIRE}
+          - {article: "L. 130-4", objet: "Agents habilités à constater, dont agents de police municipale et ASVP pour le stationnement ; pas de constatation par un particulier", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_sp_amende_forfaitaire
+        role: "Montants : 4e classe 90 € minorée, 135 € forfaitaire, 375 € majorée"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_sp_stationnement
+        role: "Stationnement très gênant : trottoir, passage piéton, piste cyclable, 135 €"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_sp_points
+        role: "Barème des points retirés"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_antai_bareme
+        role: "Barème ANTAI (classes, articles, points)"
+        statut_juridique: EN_VIGUEUR
+    points_attention:
+      - constat: >-
+          Les 4 infractions candidates de RAKIB sont des contraventions de 4e
+          classe (135 €) : stationnement très gênant, refus de priorité au
+          piéton (6 points), feu rouge (4 points), casque (3 points). En
+          Tunisie, le feu rouge est un délit ; en France, c'est une
+          contravention. Plusieurs sont déjà verbalisables sans interception
+          (R. 121-6), mais seulement par des agents habilités.
+        impact_rakib: FORT
+        agents_concernes: [A2, A3, A6]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_code_route_fr, src_sp_amende_forfaitaire, src_sp_points, src_sp_stationnement, src_antai_bareme]
+      - constat: "Un signalement RAKIB n'est qu'une information : seuls les agents de L. 130-4 constatent. À Paris, le signalement citoyen de stationnement gênant existe déjà via l'application municipale DansMaRue, traité par la police municipale."
+        impact_rakib: FORT
+        agents_concernes: [A2, A7, RAKIB]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_cnil_videoverbalisation, src_paris_dansmarue, src_presse_vigilo]
+
+  # --- 5. Responsabilité ------------------------------------------------------
+  responsabilite:
+    textes:
+      - source_id: src_code_civil_resp
+        role: "Responsabilité civile pour faute (Code civil art. 1240 et 1241)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 1240, 1241", objet: "Réparation du dommage causé par sa faute, sa négligence ou son imprudence (texte non lu)", statut: A_VERIFIER}
+      - source_id: src_code_penal_fr
+        role: "Dénonciation calomnieuse (art. 226-10) ; non lue"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 226-10", objet: "Dénonciation calomnieuse auprès d'une autorité (peine non vérifiée)", statut: A_VERIFIER}
+    points_attention:
+      - constat: "Responsabilité pour faute en cas de fausse alerte ou d'accident lié à l'usage ; portée des clauses limitatives dans les CGU à faire vérifier par un juriste."
+        impact_rakib: FORT
+        agents_concernes: [A2, A6, A7, RAKIB]
+        statut: A_VERIFIER
+        source_ids: [src_code_civil_resp]
+      - constat: "Faux signalement transmis à une autorité : risque de dénonciation calomnieuse (art. 226-10) ; prévoir avertissement, validation et recours."
+        impact_rakib: FORT
+        agents_concernes: [A2, A7]
+        statut: A_VERIFIER
+        source_ids: [src_code_penal_fr]
+
+  # --- 6. IA et applications mobiles -----------------------------------------
+  ia_applications_mobiles:
+    textes:
+      - source_id: src_ria
+        role: "Règlement IA, modifié par l'omnibus IA (en vigueur le 27/07/2026)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Annexe III", objet: "Obligations des systèmes à haut risque reportées du 02/08/2026 au 02/12/2027", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 50", objet: "Obligations de transparence applicables depuis le 02/08/2026", statut: VERIFIE_SECONDAIRE}
+          - {article: "Classement de RAKIB", objet: "Haut risque si utilisé par ou pour les forces de l'ordre (annexe III) : qualification non vérifiée", statut: A_VERIFIER}
+    points_attention:
+      - constat: >-
+          Contrairement à la Tunisie, une loi IA s'applique. RAKIB porté par
+          une autorité de police pourrait être un système à haut risque
+          (obligations à partir du 02/12/2027) ; dans tous les cas, l'IA
+          d'A2/A3 doit être signalée à l'utilisateur (art. 50).
+        impact_rakib: MOYEN
+        agents_concernes: [A2, A3, A6, A7]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_ria]
+
+reseau_routier:
+  source_geographique:
+    nom: "OpenStreetMap"
+    extrait: "Geofabrik — europe/france/ile-de-france"
+    licence: "ODbL 1.0"
+  longueur_reseau_classe:
+    valeur: null
+    unite: km
+    statut: A_VERIFIER
+    source_ids: []
+    note: "À calculer depuis OSM (A4)."
+  classification: ["autoroute", "route nationale", "route départementale", "voie communale", "voirie urbaine"]
+  gestionnaire: "État, départements, communes (A_VERIFIER)"
+
+contexte_socio_economique:
+  population:
+    valeur: 69082000
+    unite: habitants
+    annee_reference: 2026
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_insee_bilan_2025]
+    note: "France entière au 1er janvier 2026 (66,8 millions en métropole), estimation provisoire."
+  menages_connectes_internet:
+    valeur: null
+    unite: "% des personnes"
+    annee_reference: 2025
+    statut: A_VERIFIER
+    source_ids: [src_arcep_barometre_2026]
+    note: "Valeur de 78 % lue près du libellé « accès à internet à domicile » mais mise en page ambiguë : non retenue."
+  taux_equipement_smartphone:
+    valeur: 91
+    unite: "% des 12 ans et plus"
+    annee_reference: 2025
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_arcep_barometre_2026]
+  salaire_minimum_mensuel:
+    valeur: 1897.35
+    unite: "EUR brut (35 h)"
+    annee_reference: 2026
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_sp_smic]
+    note: "12,51 € brut de l'heure ; décret n° 2026-1082 du 25/11/2026. Date d'effet non affichée."
+  assurance_auto_obligatoire:
+    valeur: true
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_sp_assurance_auto]
+    note: "Responsabilité civile obligatoire (Code des assurances L211-1 et s. ; Code de la route L324-1, L324-2) ; défaut d'assurance : 3 750 €."
+  financement_public:
+    - valeur: "Plans départementaux d'actions de sécurité routière (PDASR) : appels à projets annuels des préfectures, subventions aux porteurs de projets (ex. Isère : budget annuel d'environ 100 000 €, demande minimale 1 000 €, dépôt avant le 22/02/2027)"
+      statut: VERIFIE_OFFICIEL
+      source_ids: [src_isere_pdasr_2026]
+      note: "Orienté vers la sensibilisation ; financement d'un outil numérique non mentionné."
+    - valeur: "Coût de l'insécurité routière 2024 : 83,4 Md€ (méthode VALOR, 2,8 % du PIB) ; valeur statistique d'un tué 4,159 M€ (Quinet) à 6,680 M€ (VALOR)"
+      statut: VERIFIE_OFFICIEL
+      source_ids: [src_onisr_bilan_2024]
+  accidentologie:
+    accidents: {valeur: 51058, annee_reference: 2024, statut: VERIFIE_OFFICIEL, source_ids: [src_onisr_bilan_2024], note: "Accidents corporels, France métropolitaine (3 344 en outre-mer)."}
+    tues: {valeur: 3193, annee_reference: 2024, statut: VERIFIE_OFFICIEL, source_ids: [src_onisr_chiffres_2024], note: "Métropole ; 3 432 avec l'outre-mer. 456 piétons tués."}
+    blesses: {valeur: 236000, annee_reference: 2024, statut: VERIFIE_OFFICIEL, source_ids: [src_onisr_chiffres_2024], note: "Environ 236 000 blessés, dont environ 16 000 graves."}
+    causes_principales:
+      - {cause: "Vitesse excessive ou inadaptée", part_pct: 29}
+      - {cause: "Alcool", part_pct: 22}
+      - {cause: "Inattention", part_pct: 14}
+      - {cause: "Stupéfiants", part_pct: 13}
+      - {cause: "Malaise", part_pct: 10}
+    source_ids: [src_onisr_bilan_2024]
+    statut: VERIFIE_OFFICIEL
+  acceptabilite_notes:
+    - "Facteurs chez les présumés responsables d'accidents mortels (pas les causes de tous les accidents comme en Tunisie) : comparaison directe à éviter."
+    - "Signalement citoyen déjà pratiqué : DansMaRue (Paris), Vigilo (associations cyclistes, 80 % de stationnement gênant à Marseille en 2019)."
+
+donnees_disponibles:
+  - nom: "Bases annuelles des accidents corporels (BAAC), ONISR"
+    famille: S3
+    proprietaire: ONISR
+    format: CSV
+    licence: "A_VERIFIER (publiées sur data.gouv.fr, licence non lue)"
+    statut: A_VERIFIER
+  - nom: "OpenStreetMap France"
+    famille: S4
+    proprietaire: "Contributeurs OSM"
+    licence: "ODbL 1.0"
+    statut: VERIFIE_SECONDAIRE
+
+hypotheses:
+  - {id: H1-FR, hypothese: "Zone pilote fictive : Paris (département 75)", a_confirmer_par: "Équipe A1"}
+  - {id: H2-FR, hypothese: "Même application qu'en Tunisie : réponses A2 à A5 du 21/12/2026 reprises sans changement", a_confirmer_par: "Équipe A1"}
+  - {id: H3-FR, hypothese: "Interface et consentement en français uniquement", a_confirmer_par: "Équipe A2"}
+  - {id: H4-FR, hypothese: "Aucun vol de drone réel", a_confirmer_par: "Équipe A3"}
+  - {id: H5-FR, hypothese: "Hébergement A7 dans l'Union européenne", a_confirmer_par: "Équipe A7"}
+
+sources:
+  - id: src_cdc_rakib
+    titre: "Cahier des charges — Projet RAKIB (رقيب), version EPT"
+    type: AUTRE
+    autorite_emettrice: "EPT — encadrement du projet multidisciplinaire"
+    date_texte: "2026"
+    version: "Version EPT (fichier reçu le 2026-12-19)"
+    url: "fichier local : 2026_MultiProject_Cahier des charges_Version_EPT_ - Projet RAKIB.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_rgpd
+    titre: "Règlement (UE) 2016/679 du 27 avril 2016 (RGPD)"
+    type: REGLEMENT_SUPRANATIONAL
+    numero: "2016/679"
+    autorite_emettrice: "Parlement européen et Conseil de l'UE"
+    date_texte: "2016-04-27"
+    publication_officielle: "JOUE ; rectificatif JOUE L 127 du 23/05/2018"
+    version: "Texte reproduit par la CNIL (titres et considérants) et par gdpr-text.com (art. 6, 10, 22) ; EUR-Lex non accessible"
+    url: "https://cnil.fr/fr/reglement-europeen-protection-donnees"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_loi_78_17
+    titre: "Loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés"
+    type: LOI
+    numero: "78-17"
+    autorite_emettrice: "Parlement français"
+    date_texte: "1978-01-06"
+    version: "Version consolidée publiée par la CNIL (page datée du 15/11/2024) ; Légifrance fait foi"
+    url: "https://cnil.fr/fr/la-loi-informatique-et-libertes"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_cnil_cepd_art10_2026
+    titre: "CNIL — actualité : avis du CEPD sur l'article 10 du RGPD (plénière des 15-16/12/2026)"
+    type: DOCTRINE_AUTORITE
+    autorite_emettrice: "CNIL (relayant le CEPD)"
+    date_texte: "2026-12-18"
+    version: "page web ; avis du CEPD non lu"
+    url: "https://cnil.fr/fr/node/169302"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_cnil_videoprotection
+    titre: "CNIL — La vidéoprotection : synthèse des références applicables (annexe)"
+    type: DOCTRINE_AUTORITE
+    autorite_emettrice: "CNIL"
+    date_texte: "2024-11"
+    version: "PDF non daté (dossier de novembre 2024)"
+    url: "https://cnil.fr/sites/cnil/files/2024-11/annexe_videoprotection_synthese_des_references_applicables.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_csi_videoprotection
+    titre: "Code de la sécurité intérieure, art. L. 251-1 à L. 255-1 et R. 251-1 à R. 254-2 (vidéoprotection)"
+    type: LOI
+    autorite_emettrice: "République française"
+    date_texte: "2012-03-12"
+    version: "Lu via la synthèse CNIL et la fiche service-public F34057 ; Légifrance non accessible"
+    url: "https://cnil.fr/sites/cnil/files/2024-11/annexe_videoprotection_synthese_des_references_applicables.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+    note: "Date de l'ordonnance créant la partie législative du CSI à vérifier."
+  - id: src_sp_videoprotection
+    titre: "Caméras de surveillance sur la voie publique et dans les lieux ouverts au public (fiche F34057)"
+    type: AUTRE
+    autorite_emettrice: "Service-public.gouv.fr (DILA)"
+    date_texte: "2026-01-06"
+    version: "Vérifiée le 06/01/2026"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34057"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_cnil_cameras_augmentees
+    titre: "CNIL — Caméras augmentées sur la voie publique : références juridiques applicables (annexe)"
+    type: DOCTRINE_AUTORITE
+    autorite_emettrice: "CNIL"
+    date_texte: "2024-11"
+    version: "PDF non daté (postérieur au décret du 28/08/2023)"
+    url: "https://cnil.fr/sites/cnil/files/2024-11/annexe_cameras_augmentees_sur_la_voie_publique_references_juridiques_applicables.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_cnil_videoverbalisation
+    titre: "CNIL — La vidéoverbalisation : synthèse des références juridiques applicables"
+    type: DOCTRINE_AUTORITE
+    autorite_emettrice: "CNIL"
+    date_texte: "2024-12"
+    version: "PDF non daté (arrêté du 14/04/2009, délibération 2008-305)"
+    url: "https://www.cnil.fr/sites/default/files/2024-12/videoverbalisation_synthese_des_references_juridiques_applicables_0.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_cnil_cameras_embarquees
+    titre: "CNIL — Les caméras embarquées : synthèse des références juridiques applicables (annexe 5)"
+    type: DOCTRINE_AUTORITE
+    autorite_emettrice: "CNIL"
+    date_texte: "2025-06"
+    version: "PDF non daté"
+    url: "https://www.cnil.fr/sites/default/files/2025-06/annexe_5_cameras_embarquees.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_sp_droit_image
+    titre: "Droit à l'image et respect de la vie privée (fiche F32103)"
+    type: AUTRE
+    autorite_emettrice: "Service-public.gouv.fr (DILA)"
+    date_texte: "2022-05-06"
+    version: "Vérifiée le 06/05/2022"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F32103"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_sp_drones
+    titre: "Drone : règles de pilotage à respecter (fiche F34630)"
+    type: AUTRE
+    autorite_emettrice: "Service-public.gouv.fr (DILA)"
+    date_texte: "2024-01-01"
+    version: "Vérifiée le 01/01/2024"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34630"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_code_route_fr
+    titre: "Code de la route (articles R. 121-6, L. 130-4, R. 412-6-1, R. 412-30, R. 415-1 à 15, R. 417-9 à 13, R. 431-1)"
+    type: LOI
+    autorite_emettrice: "République française"
+    date_texte: "2001-05"
+    version: "Lu via service-public.gouv.fr, ANTAI et CNIL ; Légifrance non accessible"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34212"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+    note: "Date de recodification à vérifier."
+  - id: src_sp_amende_forfaitaire
+    titre: "Amende forfaitaire pour une infraction routière (fiche F18509)"
+    type: AUTRE
+    autorite_emettrice: "Service-public.gouv.fr (DILA)"
+    date_texte: "2026-11-20"
+    version: "Vérifiée le 20/11/2026"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F18509"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_sp_stationnement
+    titre: "Amende pour stationnement interdit, gênant, très gênant, dangereux (fiche F34212)"
+    type: AUTRE
+    autorite_emettrice: "Service-public.gouv.fr (DILA)"
+    date_texte: "2025-05-20"
+    version: "Vérifiée le 20/05/2025"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34212"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_sp_points
+    titre: "Permis de conduire : barème des points retirés (fiche F31551)"
+    type: AUTRE
+    autorite_emettrice: "Service-public.gouv.fr (DILA)"
+    date_texte: "2026-02-27"
+    version: "Vérifiée le 27/02/2026"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31551"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_antai_bareme
+    titre: "ANTAI — Barème des amendes et des retraits de points"
+    type: AUTRE
+    autorite_emettrice: "ANTAI"
+    date_texte: "2021-10"
+    version: "PDF v2 (dossier d'octobre 2021) ; montants non affichés"
+    url: "https://antai.gouv.fr/sites/default/files/2021-10/Les_avis_de_contravention-Bareme_points_v2.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_code_civil_resp
+    titre: "Code civil, art. 1240 et 1241 (responsabilité extracontractuelle)"
+    type: LOI
+    autorite_emettrice: "République française"
+    date_texte: "2016-02-10"
+    version: "Non lu (Légifrance non accessible)"
+    url: "https://www.legifrance.gouv.fr"
+    date_consultation: "2026-12-22"
+    statut: A_VERIFIER
+  - id: src_code_penal_fr
+    titre: "Code pénal, art. 226-10 (dénonciation calomnieuse)"
+    type: LOI
+    autorite_emettrice: "République française"
+    date_texte: "1992-07-22"
+    version: "Non lu (Légifrance non accessible)"
+    url: "https://www.legifrance.gouv.fr"
+    date_consultation: "2026-12-22"
+    statut: A_VERIFIER
+  - id: src_ria
+    titre: "Règlement (UE) 2024/1689 sur l'intelligence artificielle, modifié par l'omnibus IA (JOUE du 24/07/2026)"
+    type: REGLEMENT_SUPRANATIONAL
+    numero: "2024/1689"
+    autorite_emettrice: "Parlement européen et Conseil de l'UE"
+    date_texte: "2024-06-13"
+    version: "Calendrier modifié lu dans une note de cabinet d'avocats (Lewis Silkin, 27/07/2026) ; texte non lu"
+    url: "https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_onisr_chiffres_2024
+    titre: "ONISR — Chiffres clés 2024 définitifs"
+    type: STATISTIQUE_OFFICIELLE
+    autorite_emettrice: "ONISR"
+    date_texte: "2025-05-28"
+    version: "v4"
+    url: "https://www.onisr.securite-routiere.gouv.fr/sites/default/files/2025-05/2025%2005%2028%20Chiffres%20cles%202024%20definitifs%20v4.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_onisr_bilan_2024
+    titre: "ONISR — La sécurité routière en France, bilan de l'accidentalité de l'année 2024"
+    type: STATISTIQUE_OFFICIELLE
+    autorite_emettrice: "ONISR"
+    date_texte: "2025-09"
+    version: "version site internet du 12 septembre 2025"
+    url: "https://www.onisr.securite-routiere.gouv.fr/sites/default/files/2025-09/Bilan%20SR%202024%20version%20site%20internet%2012%20septembre.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_insee_bilan_2025
+    titre: "INSEE Première n° 2087 — Bilan démographique 2025"
+    type: STATISTIQUE_OFFICIELLE
+    autorite_emettrice: "INSEE"
+    date_texte: "2026-01"
+    version: "n° 2087"
+    url: "https://www.insee.fr/fr/statistiques/fichier/8719824/ip2087.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_arcep_barometre_2026
+    titre: "Baromètre du numérique, édition 2026 (infographie)"
+    type: STATISTIQUE_OFFICIELLE
+    autorite_emettrice: "Arcep, Arcom, CGE, ANCT (enquête CREDOC)"
+    date_texte: "2026"
+    version: "Édition 2026, terrain du 5 au 21 juin 2025"
+    url: "https://www.arcep.fr/uploads/tx_gspublication/barometre-du-numerique-edition-2026_INFOGRAPHIE.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_sp_smic
+    titre: "Smic (fiche F2300)"
+    type: AUTRE
+    autorite_emettrice: "Service-public.gouv.fr (DILA)"
+    date_texte: "2026-12-01"
+    version: "Vérifiée le 01/12/2026 ; renvoie au décret n° 2026-1082 du 25/11/2026"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_sp_assurance_auto
+    titre: "Assurance auto obligatoire ou « au tiers » (fiche F2628)"
+    type: AUTRE
+    autorite_emettrice: "Service-public.gouv.fr (DILA)"
+    date_texte: "2024-04-01"
+    version: "Vérifiée le 01/04/2024"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2628"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_isere_pdasr_2026
+    titre: "Appel à projets sécurité routière 2026 (PDASR) — préfecture de l'Isère"
+    type: AUTRE
+    autorite_emettrice: "Préfecture de l'Isère"
+    date_texte: "2026-12-17"
+    version: "page mise à jour le 17/12/2026 (exemple d'un département ; Paris non consulté)"
+    url: "https://www.isere.gouv.fr/Actions-de-l-Etat/Securites/Securite-routiere/Le-Plan-departemental-d-actions-de-securite-routiere-PDASR/Appel-a-projets-securite-routiere-2026"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_paris_dansmarue
+    titre: "Ville de Paris — Signaler un stationnement gênant"
+    type: AUTRE
+    autorite_emettrice: "Ville de Paris"
+    date_texte: "2025-07-29"
+    version: "page mise à jour le 29/07/2025"
+    url: "https://www.paris.fr/pages/signaler-un-stationnement-genant-32019"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_presse_vigilo
+    titre: "Made in Marseille — Vigilo, l'application de signalement des cyclistes"
+    type: PRESSE
+    autorite_emettrice: "Made in Marseille"
+    date_texte: "2019-12-03"
+    version: "article"
+    url: "https://madeinmarseille.net/a-la-une-marseille/57274-vigilo-application-signalement-cycliste/"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE

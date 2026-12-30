@@ -1,0 +1,46 @@
+# RAKIB - A1 - Correspondance entre le contrat d'interface commun et les règles d'A1.
+# Générique : aucune donnée de région. Si l'équipe A7 change un nom de champ, c'est ici qu'on l'adapte, pas dans le code.
+# Origine : cahier des charges (09/11/2026), section 7. Le contrat ne définit que l'enveloppe et l'exemple
+# infraction_detected ; les noms marqués PROPOSITION_A1 sont à faire adopter par A7.
+version: "1.0"
+schema_versions_acceptees: ["1.0"]
+enveloppe_obligatoire: [schema_version, message_id, type, source_agent, timestamp_utc, location, payload, confidence]
+types_verifies: [infraction_detected, alert_issued]
+
+infraction_detected:
+  champ_infraction: infraction              # contrat commun
+  champ_mode: mode                          # contrat commun (context.mode)
+  champ_version_consentement: version_consentement   # PROPOSITION_A1 (context.version_consentement)
+  agents_sur_telephone: [A2]                # contexte de captation et consentement exigés
+  modes_sans_captation: [rejeu]             # PROPOSITION_A1 : seul mode admis pour les agents hors téléphone (A3)
+  alias_modes:                              # valeurs reçues -> contextes de l'extension A1
+    pieton: PIETON
+    passager: PASSAGER_CONFIRME
+    passager_confirme: PASSAGER_CONFIRME
+    passager_identifie: PASSAGER_CONFIRME
+    conducteur: CONDUCTEUR
+    conducteur_deux_roues: CONDUCTEUR_DEUX_ROUES
+    incertain: CONTEXTE_INCERTAIN
+    contexte_incertain: CONTEXTE_INCERTAIN
+  categories_conservation:
+    clip: clip_floute_et_metadonnees_signalement
+    brut: clip_brut_non_floute_sur_serveur
+    rejet: signalement_rejete_en_validation
+
+alert_issued:                               # PROPOSITION_A1 : noms des champs du payload
+  champ_niveau: niveau
+  champ_causes: causes
+  champ_origine: origine
+  champ_validation: validee_par_humain
+  champs_zone: [troncon, maille, zone]
+
+# Noms de champs refusés partout dans un message (repérés à n'importe quel niveau).
+# « mots » : un des mots de la clé suffit (plaque_numero). « cles » : nom exact.
+# Une valeur vide, nulle ou false n'est pas une donnée : elle est ignorée.
+champs_interdits:
+  mots: [plaque, plate, immatriculation, matricule, ocr, cin, telephone, phone, email, audio, micro, contacts, conducteur, driver, proprietaire, owner]
+  cles: [nom, prenom, name, firstname, lastname, son]
+  mots_neutres: [floute, floutee, floutes, floutees, blurred]     # plaque_floutee n'est pas une plaque
+champs_interdits_alerte:                    # en plus, dans une alerte diffusée aux usagers
+  mots: [video, image, photo, clip, frame, appareil, device, auteur, author]
+  cles: []

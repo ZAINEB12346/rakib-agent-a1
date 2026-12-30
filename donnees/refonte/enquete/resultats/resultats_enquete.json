@@ -1,0 +1,2655 @@
+{
+ "meta": {
+  "reponses_recues": 43,
+  "reponses_eligibles": 43,
+  "avertissement": "échantillon de convenance, non représentatif ; intervalles de Wilson à 95 % ; aucune réponse simulée",
+  "texte_libre_non_vide": 2
+ },
+ "questions": {
+  "Q2": {
+   "intitule": "Q2. Quelle est votre tranche d’âge ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "18–24": {
+     "n": 34,
+     "part": 0.791,
+     "ic95": [
+      0.648,
+      0.886
+     ]
+    },
+    "25–34": {
+     "n": 5,
+     "part": 0.116,
+     "ic95": [
+      0.051,
+      0.245
+     ]
+    },
+    "55–64": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "35–44": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    }
+   }
+  },
+  "Q3": {
+   "intitule": "Q3. Vous êtes :",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Un homme": {
+     "n": 28,
+     "part": 0.651,
+     "ic95": [
+      0.502,
+      0.776
+     ]
+    },
+    "Une femme": {
+     "n": 15,
+     "part": 0.349,
+     "ic95": [
+      0.224,
+      0.498
+     ]
+    }
+   }
+  },
+  "Q4": {
+   "intitule": "Q4. Dans quel gouvernorat utilisez-vous principalement les routes ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Sfax": {
+     "n": 13,
+     "part": 0.302,
+     "ic95": [
+      0.186,
+      0.451
+     ]
+    },
+    "Sidi Bouzid": {
+     "n": 9,
+     "part": 0.209,
+     "ic95": [
+      0.114,
+      0.352
+     ]
+    },
+    "Tunis": {
+     "n": 7,
+     "part": 0.163,
+     "ic95": [
+      0.081,
+      0.3
+     ]
+    },
+    "Sousse": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "Ariana": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "Médenine": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "Nabeul": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "Gafsa": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    },
+    "Kairouan": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    },
+    "Kasserine": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    },
+    "Kébili": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    },
+    "Mahdia": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    },
+    "Jendouba": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    }
+   }
+  },
+  "Q5": {
+   "intitule": "Q5. Dans quel type de zone vous déplacez-vous principalement ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Plusieurs types": {
+     "n": 20,
+     "part": 0.465,
+     "ic95": [
+      0.325,
+      0.611
+     ]
+    },
+    "Urbaine": {
+     "n": 18,
+     "part": 0.419,
+     "ic95": [
+      0.284,
+      0.567
+     ]
+    },
+    "Périurbaine": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    },
+    "Rurale": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    }
+   }
+  },
+  "Q6": {
+   "intitule": "Q6. Quels moyens de déplacement utilisez-vous régulièrement ?",
+   "n": 43,
+   "multiple": true,
+   "reponses": {
+    "Voiture (conducteur)": {
+     "n": 23,
+     "part": 0.535,
+     "ic95": [
+      0.389,
+      0.675
+     ]
+    },
+    "Marche": {
+     "n": 22,
+     "part": 0.512,
+     "ic95": [
+      0.368,
+      0.654
+     ]
+    },
+    "Taxi ou louage": {
+     "n": 21,
+     "part": 0.488,
+     "ic95": [
+      0.346,
+      0.632
+     ]
+    },
+    "Voiture (passager)": {
+     "n": 21,
+     "part": 0.488,
+     "ic95": [
+      0.346,
+      0.632
+     ]
+    },
+    "Transport collectif": {
+     "n": 18,
+     "part": 0.419,
+     "ic95": [
+      0.284,
+      0.567
+     ]
+    },
+    "Moto ou scooter": {
+     "n": 8,
+     "part": 0.186,
+     "ic95": [
+      0.097,
+      0.326
+     ]
+    },
+    "Vélo": {
+     "n": 5,
+     "part": 0.116,
+     "ic95": [
+      0.051,
+      0.245
+     ]
+    },
+    "Véhicule professionnel": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    },
+    "Autre": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    }
+   }
+  },
+  "Q7": {
+   "intitule": "Q7. À quelle fréquence utilisez-vous les routes tunisiennes ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Tous les jours": {
+     "n": 21,
+     "part": 0.488,
+     "ic95": [
+      0.346,
+      0.632
+     ]
+    },
+    "Plusieurs fois par semaine": {
+     "n": 16,
+     "part": 0.372,
+     "ic95": [
+      0.244,
+      0.521
+     ]
+    },
+    "Plusieurs fois par mois": {
+     "n": 5,
+     "part": 0.116,
+     "ic95": [
+      0.051,
+      0.245
+     ]
+    },
+    "Rarement": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    }
+   }
+  },
+  "Q8": {
+   "intitule": "Q8. Avez-vous un smartphone avec Internet mobile ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Oui, toujours": {
+     "n": 30,
+     "part": 0.698,
+     "ic95": [
+      0.549,
+      0.814
+     ]
+    },
+    "Oui, mais Internet limité": {
+     "n": 9,
+     "part": 0.209,
+     "ic95": [
+      0.114,
+      0.352
+     ]
+    },
+    "Non": {
+     "n": 4,
+     "part": 0.093,
+     "ic95": [
+      0.037,
+      0.216
+     ]
+    }
+   }
+  },
+  "Q9": {
+   "intitule": "Q9. Avez-vous été impliqué dans un accident de circulation au cours des 12 derniers mois ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Non": {
+     "n": 34,
+     "part": 0.791,
+     "ic95": [
+      0.648,
+      0.886
+     ]
+    },
+    "Oui, une fois": {
+     "n": 4,
+     "part": 0.093,
+     "ic95": [
+      0.037,
+      0.216
+     ]
+    },
+    "Oui, plusieurs fois": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    },
+    "Je préfère ne pas répondre": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    }
+   }
+  },
+  "Q10": {
+   "intitule": "Q10. Au cours des 30 derniers jours, combien de fois avez-vous vécu une situation où un accident a failli se produire ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Jamais": {
+     "n": 16,
+     "part": 0.372,
+     "ic95": [
+      0.244,
+      0.521
+     ]
+    },
+    "Une fois": {
+     "n": 11,
+     "part": 0.256,
+     "ic95": [
+      0.149,
+      0.402
+     ]
+    },
+    "2–3 fois": {
+     "n": 7,
+     "part": 0.163,
+     "ic95": [
+      0.081,
+      0.3
+     ]
+    },
+    "Je ne sais pas": {
+     "n": 6,
+     "part": 0.14,
+     "ic95": [
+      0.066,
+      0.273
+     ]
+    },
+    "4 fois ou plus": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    }
+   }
+  },
+  "Q12": {
+   "intitule": "Q12. Comment évaluez-vous la sécurité routière en Tunisie ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "3 — Moyenne": {
+     "n": 17,
+     "part": 0.395,
+     "ic95": [
+      0.264,
+      0.544
+     ]
+    },
+    "2 — Mauvaise": {
+     "n": 16,
+     "part": 0.372,
+     "ic95": [
+      0.244,
+      0.521
+     ]
+    },
+    "1 — Très mauvaise": {
+     "n": 10,
+     "part": 0.233,
+     "ic95": [
+      0.132,
+      0.377
+     ]
+    }
+   }
+  },
+  "Q13": {
+   "intitule": "Q13. Utilisez-vous actuellement une application d’information sur le trafic ou les dangers routiers ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Jamais": {
+     "n": 31,
+     "part": 0.721,
+     "ic95": [
+      0.573,
+      0.833
+     ]
+    },
+    "Occasionnellement": {
+     "n": 7,
+     "part": 0.163,
+     "ic95": [
+      0.081,
+      0.3
+     ]
+    },
+    "Régulièrement": {
+     "n": 5,
+     "part": 0.116,
+     "ic95": [
+      0.051,
+      0.245
+     ]
+    }
+   }
+  },
+  "Q14": {
+   "intitule": "Q14. Installeriez-vous RAKIB si l’application était gratuite ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Certainement oui": {
+     "n": 19,
+     "part": 0.442,
+     "ic95": [
+      0.304,
+      0.589
+     ]
+    },
+    "Probablement oui": {
+     "n": 15,
+     "part": 0.349,
+     "ic95": [
+      0.224,
+      0.498
+     ]
+    },
+    "Incertain": {
+     "n": 6,
+     "part": 0.14,
+     "ic95": [
+      0.066,
+      0.273
+     ]
+    },
+    "Probablement non": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    }
+   }
+  },
+  "Q16": {
+   "intitule": "Q16. Face à une alerte fiable avant votre départ, que feriez-vous probablement ?",
+   "n": 43,
+   "multiple": true,
+   "reponses": {
+    "Être plus vigilant": {
+     "n": 35,
+     "part": 0.814,
+     "ic95": [
+      0.674,
+      0.903
+     ]
+    },
+    "Adapter ma vitesse": {
+     "n": 23,
+     "part": 0.535,
+     "ic95": [
+      0.389,
+      0.675
+     ]
+    },
+    "Modifier mon itinéraire": {
+     "n": 18,
+     "part": 0.419,
+     "ic95": [
+      0.284,
+      0.567
+     ]
+    },
+    "Reporter le déplacement": {
+     "n": 9,
+     "part": 0.209,
+     "ic95": [
+      0.114,
+      0.352
+     ]
+    },
+    "Ne rien changer": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "Je ne sais pas": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    }
+   }
+  },
+  "Q17": {
+   "intitule": "Q17. Combien d’alertes par jour accepteriez-vous au maximum ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "2 à 3": {
+     "n": 27,
+     "part": 0.628,
+     "ic95": [
+      0.479,
+      0.756
+     ]
+    },
+    "Plus de 3": {
+     "n": 7,
+     "part": 0.163,
+     "ic95": [
+      0.081,
+      0.3
+     ]
+    },
+    "1": {
+     "n": 6,
+     "part": 0.14,
+     "ic95": [
+      0.066,
+      0.273
+     ]
+    },
+    "Aucune": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    }
+   }
+  },
+  "Q18": {
+   "intitule": "Q18. Quels éléments vous décourageraient d’utiliser RAKIB régulièrement ?",
+   "n": 43,
+   "multiple": true,
+   "reponses": {
+    "Informations incorrectes": {
+     "n": 29,
+     "part": 0.674,
+     "ic95": [
+      0.525,
+      0.795
+     ]
+    },
+    "Trop de notifications": {
+     "n": 15,
+     "part": 0.349,
+     "ic95": [
+      0.224,
+      0.498
+     ]
+    },
+    "Manque de confiance": {
+     "n": 11,
+     "part": 0.256,
+     "ic95": [
+      0.149,
+      0.402
+     ]
+    },
+    "Internet": {
+     "n": 10,
+     "part": 0.233,
+     "ic95": [
+      0.132,
+      0.377
+     ]
+    },
+    "Manque d’utilité": {
+     "n": 10,
+     "part": 0.233,
+     "ic95": [
+      0.132,
+      0.377
+     ]
+    },
+    "Batterie": {
+     "n": 7,
+     "part": 0.163,
+     "ic95": [
+      0.081,
+      0.3
+     ]
+    },
+    "Difficulté d’utilisation": {
+     "n": 6,
+     "part": 0.14,
+     "ic95": [
+      0.066,
+      0.273
+     ]
+    },
+    "Aucun": {
+     "n": 5,
+     "part": 0.116,
+     "ic95": [
+      0.051,
+      0.245
+     ]
+    },
+    "Autre": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    },
+    "Collecte de données": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    }
+   }
+  },
+  "Q19": {
+   "intitule": "Q19. Signaleriez-vous une situation dangereuse si vous pouviez le faire sans risque ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Certainement oui": {
+     "n": 23,
+     "part": 0.535,
+     "ic95": [
+      0.389,
+      0.675
+     ]
+    },
+    "Probablement oui": {
+     "n": 12,
+     "part": 0.279,
+     "ic95": [
+      0.167,
+      0.427
+     ]
+    },
+    "Probablement non": {
+     "n": 5,
+     "part": 0.116,
+     "ic95": [
+      0.051,
+      0.245
+     ]
+    },
+    "Incertain": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    }
+   }
+  },
+  "Q20": {
+   "intitule": "Q20. Quelles situations seriez-vous disposé à signaler ?",
+   "n": 43,
+   "multiple": true,
+   "reponses": {
+    "Accident déjà survenu": {
+     "n": 34,
+     "part": 0.791,
+     "ic95": [
+      0.648,
+      0.886
+     ]
+    },
+    "Obstacle": {
+     "n": 29,
+     "part": 0.674,
+     "ic95": [
+      0.525,
+      0.795
+     ]
+    },
+    "Route endommagée": {
+     "n": 26,
+     "part": 0.605,
+     "ic95": [
+      0.456,
+      0.736
+     ]
+    },
+    "Stationnement dangereux": {
+     "n": 18,
+     "part": 0.419,
+     "ic95": [
+      0.284,
+      0.567
+     ]
+    },
+    "Signalisation défectueuse": {
+     "n": 18,
+     "part": 0.419,
+     "ic95": [
+      0.284,
+      0.567
+     ]
+    },
+    "Feu rouge franchi": {
+     "n": 16,
+     "part": 0.372,
+     "ic95": [
+      0.244,
+      0.521
+     ]
+    },
+    "Non-port du casque": {
+     "n": 11,
+     "part": 0.256,
+     "ic95": [
+      0.149,
+      0.402
+     ]
+    },
+    "Autre": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "Aucune": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    }
+   }
+  },
+  "Q21": {
+   "intitule": "Q21. Quelles sont vos préoccupations concernant les signalements citoyens ?",
+   "n": 43,
+   "multiple": true,
+   "reponses": {
+    "Faux signalements": {
+     "n": 23,
+     "part": 0.535,
+     "ic95": [
+      0.389,
+      0.675
+     ]
+    },
+    "Représailles": {
+     "n": 22,
+     "part": 0.512,
+     "ic95": [
+      0.368,
+      0.654
+     ]
+    },
+    "Distraction au volant": {
+     "n": 16,
+     "part": 0.372,
+     "ic95": [
+      0.244,
+      0.521
+     ]
+    },
+    "Utilisation abusive": {
+     "n": 15,
+     "part": 0.349,
+     "ic95": [
+      0.224,
+      0.498
+     ]
+    },
+    "Erreurs IA": {
+     "n": 13,
+     "part": 0.302,
+     "ic95": [
+      0.186,
+      0.451
+     ]
+    },
+    "Manque de confiance": {
+     "n": 12,
+     "part": 0.279,
+     "ic95": [
+      0.167,
+      0.427
+     ]
+    },
+    "Atteinte à la vie privée": {
+     "n": 11,
+     "part": 0.256,
+     "ic95": [
+      0.149,
+      0.402
+     ]
+    },
+    "Autre": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "Aucune": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    }
+   }
+  },
+  "Q22": {
+   "intitule": "Q22. Signaler un comportement dangereux d’un autre usager, c’est de la délation.",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "3 — Ni d’accord ni en désaccord": {
+     "n": 16,
+     "part": 0.372,
+     "ic95": [
+      0.244,
+      0.521
+     ]
+    },
+    "1 — Pas du tout d’accord": {
+     "n": 14,
+     "part": 0.326,
+     "ic95": [
+      0.205,
+      0.475
+     ]
+    },
+    "4 — Plutôt d’accord": {
+     "n": 8,
+     "part": 0.186,
+     "ic95": [
+      0.097,
+      0.326
+     ]
+    },
+    "2 — Plutôt pas d’accord": {
+     "n": 4,
+     "part": 0.093,
+     "ic95": [
+      0.037,
+      0.216
+     ]
+    },
+    "5 — Tout à fait d’accord": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    }
+   }
+  },
+  "Q25": {
+   "intitule": "Q25. Un système de récompenses pourrait-il encourager des signalements abusifs ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "Certainement oui": {
+     "n": 23,
+     "part": 0.535,
+     "ic95": [
+      0.389,
+      0.675
+     ]
+    },
+    "Probablement oui": {
+     "n": 11,
+     "part": 0.256,
+     "ic95": [
+      0.149,
+      0.402
+     ]
+    },
+    "Incertain": {
+     "n": 5,
+     "part": 0.116,
+     "ic95": [
+      0.051,
+      0.245
+     ]
+    },
+    "Probablement non": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    },
+    "Certainement non": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    }
+   }
+  },
+  "Q27": {
+   "intitule": "Q27. Une application où les citoyens filment la rue me donne l’impression d’être surveillé.",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "4 — Plutôt d’accord": {
+     "n": 14,
+     "part": 0.326,
+     "ic95": [
+      0.205,
+      0.475
+     ]
+    },
+    "1 — Pas du tout d’accord": {
+     "n": 11,
+     "part": 0.256,
+     "ic95": [
+      0.149,
+      0.402
+     ]
+    },
+    "3 — Ni d’accord ni en désaccord": {
+     "n": 8,
+     "part": 0.186,
+     "ic95": [
+      0.097,
+      0.326
+     ]
+    },
+    "2 — Plutôt pas d’accord": {
+     "n": 7,
+     "part": 0.163,
+     "ic95": [
+      0.081,
+      0.3
+     ]
+    },
+    "5 — Tout à fait d’accord": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    }
+   }
+  },
+  "Q28": {
+   "intitule": "Q28. Quelles organisations acceptez-vous de voir recevoir des statistiques agrégées et anonymes ?",
+   "n": 43,
+   "multiple": true,
+   "reponses": {
+    "Autorités publiques": {
+     "n": 24,
+     "part": 0.558,
+     "ic95": [
+      0.411,
+      0.696
+     ]
+    },
+    "Municipalités": {
+     "n": 16,
+     "part": 0.372,
+     "ic95": [
+      0.244,
+      0.521
+     ]
+    },
+    "Centres de recherche": {
+     "n": 15,
+     "part": 0.349,
+     "ic95": [
+      0.224,
+      0.498
+     ]
+    },
+    "Assureurs": {
+     "n": 10,
+     "part": 0.233,
+     "ic95": [
+      0.132,
+      0.377
+     ]
+    },
+    "Je ne sais pas": {
+     "n": 8,
+     "part": 0.186,
+     "ic95": [
+      0.097,
+      0.326
+     ]
+    },
+    "Associations": {
+     "n": 7,
+     "part": 0.163,
+     "ic95": [
+      0.081,
+      0.3
+     ]
+    },
+    "Aucune": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    }
+   }
+  },
+  "Q29": {
+   "intitule": "Q29. À qui feriez-vous confiance pour gérer une telle application ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "L’ONSR ou un ministère": {
+     "n": 21,
+     "part": 0.488,
+     "ic95": [
+      0.346,
+      0.632
+     ]
+    },
+    "Une université": {
+     "n": 10,
+     "part": 0.233,
+     "ic95": [
+      0.132,
+      0.377
+     ]
+    },
+    "Une entreprise privée": {
+     "n": 8,
+     "part": 0.186,
+     "ic95": [
+      0.097,
+      0.326
+     ]
+    },
+    "Personne": {
+     "n": 3,
+     "part": 0.07,
+     "ic95": [
+      0.024,
+      0.186
+     ]
+    },
+    "Une association": {
+     "n": 1,
+     "part": 0.023,
+     "ic95": [
+      0.004,
+      0.121
+     ]
+    }
+   }
+  },
+  "Q30": {
+   "intitule": "Q30. Globalement, quelle confiance accorderiez-vous à RAKIB ?",
+   "n": 43,
+   "multiple": false,
+   "reponses": {
+    "3 — Moyenne": {
+     "n": 20,
+     "part": 0.465,
+     "ic95": [
+      0.325,
+      0.611
+     ]
+    },
+    "4 — Forte": {
+     "n": 13,
+     "part": 0.302,
+     "ic95": [
+      0.186,
+      0.451
+     ]
+    },
+    "5 — Très forte": {
+     "n": 6,
+     "part": 0.14,
+     "ic95": [
+      0.066,
+      0.273
+     ]
+    },
+    "2 — Faible": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    },
+    "1 — Aucune": {
+     "n": 2,
+     "part": 0.047,
+     "ic95": [
+      0.013,
+      0.155
+     ]
+    }
+   }
+  }
+ },
+ "grilles": {
+  "Q11": {
+   "Excès de vitesse": {
+    "n": 43,
+    "reponses": {
+     "Souvent": {
+      "n": 16,
+      "part": 0.372,
+      "ic95": [
+       0.244,
+       0.521
+      ]
+     },
+     "Parfois": {
+      "n": 12,
+      "part": 0.279,
+      "ic95": [
+       0.167,
+       0.427
+      ]
+     },
+     "Très souvent": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Rarement": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     },
+     "Non applicable": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     },
+     "Jamais": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Feu rouge franchi": {
+    "n": 43,
+    "reponses": {
+     "Parfois": {
+      "n": 19,
+      "part": 0.442,
+      "ic95": [
+       0.304,
+       0.589
+      ]
+     },
+     "Souvent": {
+      "n": 8,
+      "part": 0.186,
+      "ic95": [
+       0.097,
+       0.326
+      ]
+     },
+     "Très souvent": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Jamais": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Rarement": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     }
+    }
+   },
+   "Non-port du casque": {
+    "n": 43,
+    "reponses": {
+     "Très souvent": {
+      "n": 14,
+      "part": 0.326,
+      "ic95": [
+       0.205,
+       0.475
+      ]
+     },
+     "Souvent": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Parfois": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Rarement": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Jamais": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Non applicable": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     }
+    }
+   },
+   "Téléphone au volant": {
+    "n": 43,
+    "reponses": {
+     "Souvent": {
+      "n": 18,
+      "part": 0.419,
+      "ic95": [
+       0.284,
+       0.567
+      ]
+     },
+     "Parfois": {
+      "n": 16,
+      "part": 0.372,
+      "ic95": [
+       0.244,
+       0.521
+      ]
+     },
+     "Très souvent": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Jamais": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     },
+     "Rarement": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     }
+    }
+   },
+   "Dépassement dangereux": {
+    "n": 43,
+    "reponses": {
+     "Souvent": {
+      "n": 14,
+      "part": 0.326,
+      "ic95": [
+       0.205,
+       0.475
+      ]
+     },
+     "Parfois": {
+      "n": 10,
+      "part": 0.233,
+      "ic95": [
+       0.132,
+       0.377
+      ]
+     },
+     "Très souvent": {
+      "n": 8,
+      "part": 0.186,
+      "ic95": [
+       0.097,
+       0.326
+      ]
+     },
+     "Rarement": {
+      "n": 8,
+      "part": 0.186,
+      "ic95": [
+       0.097,
+       0.326
+      ]
+     },
+     "Jamais": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     }
+    }
+   },
+   "Non-respect de priorité": {
+    "n": 43,
+    "reponses": {
+     "Souvent": {
+      "n": 12,
+      "part": 0.279,
+      "ic95": [
+       0.167,
+       0.427
+      ]
+     },
+     "Parfois": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Très souvent": {
+      "n": 10,
+      "part": 0.233,
+      "ic95": [
+       0.132,
+       0.377
+      ]
+     },
+     "Rarement": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Jamais": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     },
+     "Non applicable": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     }
+    }
+   },
+   "Stationnement dangereux": {
+    "n": 43,
+    "reponses": {
+     "Parfois": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Souvent": {
+      "n": 10,
+      "part": 0.233,
+      "ic95": [
+       0.132,
+       0.377
+      ]
+     },
+     "Très souvent": {
+      "n": 9,
+      "part": 0.209,
+      "ic95": [
+       0.114,
+       0.352
+      ]
+     },
+     "Rarement": {
+      "n": 9,
+      "part": 0.209,
+      "ic95": [
+       0.114,
+       0.352
+      ]
+     },
+     "Jamais": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     }
+    }
+   },
+   "Non-respect du passage piéton": {
+    "n": 43,
+    "reponses": {
+     "Souvent": {
+      "n": 18,
+      "part": 0.419,
+      "ic95": [
+       0.284,
+       0.567
+      ]
+     },
+     "Rarement": {
+      "n": 9,
+      "part": 0.209,
+      "ic95": [
+       0.114,
+       0.352
+      ]
+     },
+     "Parfois": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Jamais": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Très souvent": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Non applicable": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     }
+    }
+   },
+   "Chaussée dégradée": {
+    "n": 43,
+    "reponses": {
+     "Très souvent": {
+      "n": 17,
+      "part": 0.395,
+      "ic95": [
+       0.264,
+       0.544
+      ]
+     },
+     "Souvent": {
+      "n": 12,
+      "part": 0.279,
+      "ic95": [
+       0.167,
+       0.427
+      ]
+     },
+     "Parfois": {
+      "n": 8,
+      "part": 0.186,
+      "ic95": [
+       0.097,
+       0.326
+      ]
+     },
+     "Non applicable": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Rarement": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     },
+     "Jamais": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   }
+  },
+  "Q15": {
+   "Alertes zones dangereuses": {
+    "n": 43,
+    "reponses": {
+     "Utile": {
+      "n": 18,
+      "part": 0.419,
+      "ic95": [
+       0.284,
+       0.567
+      ]
+     },
+     "Très utile": {
+      "n": 16,
+      "part": 0.372,
+      "ic95": [
+       0.244,
+       0.521
+      ]
+     },
+     "Peu": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Moyennement": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     },
+     "Pas du tout": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     }
+    }
+   },
+   "Carte des points noirs": {
+    "n": 43,
+    "reponses": {
+     "Utile": {
+      "n": 14,
+      "part": 0.326,
+      "ic95": [
+       0.205,
+       0.475
+      ]
+     },
+     "Moyennement": {
+      "n": 12,
+      "part": 0.279,
+      "ic95": [
+       0.167,
+       0.427
+      ]
+     },
+     "Très utile": {
+      "n": 10,
+      "part": 0.233,
+      "ic95": [
+       0.132,
+       0.377
+      ]
+     },
+     "Peu": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Pas du tout": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Météo": {
+    "n": 43,
+    "reponses": {
+     "Utile": {
+      "n": 15,
+      "part": 0.349,
+      "ic95": [
+       0.224,
+       0.498
+      ]
+     },
+     "Moyennement": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Très utile": {
+      "n": 9,
+      "part": 0.209,
+      "ic95": [
+       0.114,
+       0.352
+      ]
+     },
+     "Peu": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Pas du tout": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     }
+    }
+   },
+   "Prédiction des risques": {
+    "n": 43,
+    "reponses": {
+     "Utile": {
+      "n": 16,
+      "part": 0.372,
+      "ic95": [
+       0.244,
+       0.521
+      ]
+     },
+     "Très utile": {
+      "n": 14,
+      "part": 0.326,
+      "ic95": [
+       0.205,
+       0.475
+      ]
+     },
+     "Moyennement": {
+      "n": 7,
+      "part": 0.163,
+      "ic95": [
+       0.081,
+       0.3
+      ]
+     },
+     "Peu": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Pas du tout": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     }
+    }
+   },
+   "Signalement des dangers": {
+    "n": 43,
+    "reponses": {
+     "Très utile": {
+      "n": 19,
+      "part": 0.442,
+      "ic95": [
+       0.304,
+       0.589
+      ]
+     },
+     "Utile": {
+      "n": 14,
+      "part": 0.326,
+      "ic95": [
+       0.205,
+       0.475
+      ]
+     },
+     "Moyennement": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Peu": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     },
+     "Pas du tout": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Alertes sur trajets habituels": {
+    "n": 43,
+    "reponses": {
+     "Très utile": {
+      "n": 16,
+      "part": 0.372,
+      "ic95": [
+       0.244,
+       0.521
+      ]
+     },
+     "Utile": {
+      "n": 14,
+      "part": 0.326,
+      "ic95": [
+       0.205,
+       0.475
+      ]
+     },
+     "Moyennement": {
+      "n": 7,
+      "part": 0.163,
+      "ic95": [
+       0.081,
+       0.3
+      ]
+     },
+     "Peu": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Pas du tout": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Informations trafic": {
+    "n": 43,
+    "reponses": {
+     "Très utile": {
+      "n": 21,
+      "part": 0.488,
+      "ic95": [
+       0.346,
+       0.632
+      ]
+     },
+     "Utile": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Moyennement": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Peu": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Pas du tout": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   }
+  },
+  "Q23": {
+   "IA seule": {
+    "n": 43,
+    "reponses": {
+     "Moyenne": {
+      "n": 23,
+      "part": 0.535,
+      "ic95": [
+       0.389,
+       0.675
+      ]
+     },
+     "Faible": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Forte": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Aucune": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Très forte": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Vérificateur humain": {
+    "n": 43,
+    "reponses": {
+     "Moyenne": {
+      "n": 17,
+      "part": 0.395,
+      "ic95": [
+       0.264,
+       0.544
+      ]
+     },
+     "Forte": {
+      "n": 16,
+      "part": 0.372,
+      "ic95": [
+       0.244,
+       0.521
+      ]
+     },
+     "Très forte": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Faible": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Aucune": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     }
+    }
+   },
+   "IA avec validation humaine": {
+    "n": 43,
+    "reponses": {
+     "Forte": {
+      "n": 19,
+      "part": 0.442,
+      "ic95": [
+       0.304,
+       0.589
+      ]
+     },
+     "Très forte": {
+      "n": 17,
+      "part": 0.395,
+      "ic95": [
+       0.264,
+       0.544
+      ]
+     },
+     "Moyenne": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Faible": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     },
+     "Aucune": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Autorité compétente": {
+    "n": 43,
+    "reponses": {
+     "Forte": {
+      "n": 16,
+      "part": 0.372,
+      "ic95": [
+       0.244,
+       0.521
+      ]
+     },
+     "Très forte": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Moyenne": {
+      "n": 8,
+      "part": 0.186,
+      "ic95": [
+       0.097,
+       0.326
+      ]
+     },
+     "Faible": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Aucune": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     }
+    }
+   }
+  },
+  "Q24": {
+   "Contribution sans récompense": {
+    "n": 43,
+    "reponses": {
+     "Moyennement": {
+      "n": 16,
+      "part": 0.372,
+      "ic95": [
+       0.244,
+       0.521
+      ]
+     },
+     "Faiblement": {
+      "n": 13,
+      "part": 0.302,
+      "ic95": [
+       0.186,
+       0.451
+      ]
+     },
+     "Fortement": {
+      "n": 7,
+      "part": 0.163,
+      "ic95": [
+       0.081,
+       0.3
+      ]
+     },
+     "Pas du tout": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Non applicable": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Récompense financière (après vérification)": {
+    "n": 43,
+    "reponses": {
+     "Fortement": {
+      "n": 20,
+      "part": 0.465,
+      "ic95": [
+       0.325,
+       0.611
+      ]
+     },
+     "Moyennement": {
+      "n": 9,
+      "part": 0.209,
+      "ic95": [
+       0.114,
+       0.352
+      ]
+     },
+     "Pas du tout": {
+      "n": 9,
+      "part": 0.209,
+      "ic95": [
+       0.114,
+       0.352
+      ]
+     },
+     "Faiblement": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Non applicable": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Réduction assurance": {
+    "n": 43,
+    "reponses": {
+     "Fortement": {
+      "n": 23,
+      "part": 0.535,
+      "ic95": [
+       0.389,
+       0.675
+      ]
+     },
+     "Moyennement": {
+      "n": 10,
+      "part": 0.233,
+      "ic95": [
+       0.132,
+       0.377
+      ]
+     },
+     "Pas du tout": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Faiblement": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Non applicable": {
+      "n": 1,
+      "part": 0.023,
+      "ic95": [
+       0.004,
+       0.121
+      ]
+     }
+    }
+   },
+   "Réductions commerciales": {
+    "n": 43,
+    "reponses": {
+     "Fortement": {
+      "n": 20,
+      "part": 0.465,
+      "ic95": [
+       0.325,
+       0.611
+      ]
+     },
+     "Moyennement": {
+      "n": 10,
+      "part": 0.233,
+      "ic95": [
+       0.132,
+       0.377
+      ]
+     },
+     "Pas du tout": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Faiblement": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Non applicable": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     }
+    }
+   },
+   "Points de fidélité": {
+    "n": 43,
+    "reponses": {
+     "Fortement": {
+      "n": 17,
+      "part": 0.395,
+      "ic95": [
+       0.264,
+       0.544
+      ]
+     },
+     "Moyennement": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Pas du tout": {
+      "n": 7,
+      "part": 0.163,
+      "ic95": [
+       0.081,
+       0.3
+      ]
+     },
+     "Faiblement": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Non applicable": {
+      "n": 2,
+      "part": 0.047,
+      "ic95": [
+       0.013,
+       0.155
+      ]
+     }
+    }
+   },
+   "Don à une association": {
+    "n": 43,
+    "reponses": {
+     "Fortement": {
+      "n": 21,
+      "part": 0.488,
+      "ic95": [
+       0.346,
+       0.632
+      ]
+     },
+     "Moyennement": {
+      "n": 9,
+      "part": 0.209,
+      "ic95": [
+       0.114,
+       0.352
+      ]
+     },
+     "Faiblement": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Pas du tout": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     },
+     "Non applicable": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     }
+    }
+   }
+  },
+  "Q26": {
+   "Localisation ponctuelle": {
+    "n": 43,
+    "reponses": {
+     "Sous conditions": {
+      "n": 19,
+      "part": 0.442,
+      "ic95": [
+       0.304,
+       0.589
+      ]
+     },
+     "Oui": {
+      "n": 17,
+      "part": 0.395,
+      "ic95": [
+       0.264,
+       0.544
+      ]
+     },
+     "Non": {
+      "n": 4,
+      "part": 0.093,
+      "ic95": [
+       0.037,
+       0.216
+      ]
+     },
+     "Je ne sais pas": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     }
+    }
+   },
+   "Historique des trajets": {
+    "n": 43,
+    "reponses": {
+     "Sous conditions": {
+      "n": 21,
+      "part": 0.488,
+      "ic95": [
+       0.346,
+       0.632
+      ]
+     },
+     "Oui": {
+      "n": 12,
+      "part": 0.279,
+      "ic95": [
+       0.167,
+       0.427
+      ]
+     },
+     "Non": {
+      "n": 7,
+      "part": 0.163,
+      "ic95": [
+       0.081,
+       0.3
+      ]
+     },
+     "Je ne sais pas": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     }
+    }
+   },
+   "Images avec visages et plaques floutés": {
+    "n": 43,
+    "reponses": {
+     "Sous conditions": {
+      "n": 17,
+      "part": 0.395,
+      "ic95": [
+       0.264,
+       0.544
+      ]
+     },
+     "Oui": {
+      "n": 14,
+      "part": 0.326,
+      "ic95": [
+       0.205,
+       0.475
+      ]
+     },
+     "Non": {
+      "n": 9,
+      "part": 0.209,
+      "ic95": [
+       0.114,
+       0.352
+      ]
+     },
+     "Je ne sais pas": {
+      "n": 3,
+      "part": 0.07,
+      "ic95": [
+       0.024,
+       0.186
+      ]
+     }
+    }
+   },
+   "Statistiques anonymes": {
+    "n": 43,
+    "reponses": {
+     "Oui": {
+      "n": 21,
+      "part": 0.488,
+      "ic95": [
+       0.346,
+       0.632
+      ]
+     },
+     "Sous conditions": {
+      "n": 11,
+      "part": 0.256,
+      "ic95": [
+       0.149,
+       0.402
+      ]
+     },
+     "Je ne sais pas": {
+      "n": 6,
+      "part": 0.14,
+      "ic95": [
+       0.066,
+       0.273
+      ]
+     },
+     "Non": {
+      "n": 5,
+      "part": 0.116,
+      "ic95": [
+       0.051,
+       0.245
+      ]
+     }
+    }
+   }
+  }
+ },
+ "segments": {
+  "Autres gouvernorats": 21,
+  "Sfax": 13,
+  "Grand Tunis": 9
+ },
+ "parametres": {
+  "intention_installer": {
+   "k": 34,
+   "n": 43,
+   "part": 0.791,
+   "ic95": [
+    0.648,
+    0.886
+   ],
+   "usage": "plafond déclaratif de M3.part_usagers_actifs ; l'usage réel est bien plus bas (écart intention-usage)"
+  },
+  "intention_signaler": {
+   "k": 35,
+   "n": 43,
+   "part": 0.814,
+   "ic95": [
+    0.674,
+    0.903
+   ],
+   "usage": "borne haute déclarative de M1.p_signalement"
+  },
+  "alerte_sans_changement": {
+   "k": 2,
+   "n": 43,
+   "part": 0.047,
+   "ic95": [
+    0.013,
+    0.155
+   ],
+   "usage": "part déclarant ne rien changer après une alerte (borne M3.effet_comportement)"
+  },
+  "accord_stats_municipalites": {
+   "k": 16,
+   "n": 43,
+   "part": 0.372,
+   "ic95": [
+    0.244,
+    0.521
+   ],
+   "usage": "acceptabilité de M4 (transmission de statistiques aux communes) ; pas p_partenaire"
+  },
+  "confiance_moyenne": {
+   "n": 43,
+   "moyenne": 3.44
+  }
+ }
+}

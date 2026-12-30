@@ -1,0 +1,994 @@
+# =============================================================================
+# RAKIB (رقيب) — Agent A1 — Profil de région : TUNISIE (région de référence)
+# Conforme à region_profile.schema.yaml v1.0.0
+#
+# AVERTISSEMENT : ce fichier est une AIDE À L'ANALYSE produite dans le cadre
+# d'un projet étudiant (MVP). Il ne constitue pas un avis juridique. Il doit
+# être validé par un juriste avant toute décision de déploiement.
+#
+# Lecture des statuts :
+#   VERIFIE_OFFICIEL   = lu sur un site officiel tunisien
+#   VERIFIE_SECONDAIRE = lu sur une copie publiée par une institution (INS,
+#                        Conseil de l'Europe…) ; le texte arabe du JORT fait foi
+#   A_VERIFIER         = "TO VERIFY" : ne pas utiliser sans contrôle
+# =============================================================================
+
+meta:
+  profil_id: tn
+  version_profil: "0.10.0"
+  version_schema: "1.1.0"
+  date_maj: "2026-12-22"
+  statut: BROUILLON
+  auteur: "Équipe A1 — Projet RAKIB (EPT)"
+  role_region: REFERENCE
+  avertissement: >-
+    Aide à l'analyse uniquement. Résultat à faire valider par un juriste avant
+    toute décision de déploiement. Les valeurs marquées A_VERIFIER ne doivent
+    pas être utilisées comme acquises.
+
+identite:
+  pays: "Tunisie"
+  code_iso_3166_1: TN
+  zone_pilote:
+    nom: "Grand Tunis (gouvernorats de Tunis, Ariana, Ben Arous, Manouba)"
+    niveau_administratif: "gouvernorat"
+    statut: VERIFIE_SECONDAIRE
+    note: >-
+      H1 confirmée par l'équipe A1 le 2026-12-19. Choix motivé par le fait que
+      Tunis concentre le plus d'accidents en 2024 : 995 accidents et 137 tués
+      (source src_onsr_2024).
+  langues:
+    officielles: [ar]
+    interface_app: [ar, fr]
+    consentement: [ar, fr]
+    sens_ecriture: {ar: rtl, fr: ltr}
+    source_ids: [src_constitution_2022, src_cdc_rakib]
+  fuseau_horaire: "Africa/Tunis"
+  monnaie: TND
+  sens_circulation: droite
+  unites: {vitesse: "km/h", distance: km}
+
+autorites:
+  - id: aut_inpdp
+    nom: "Instance nationale de protection des données à caractère personnel"
+    sigle: INPDP
+    role_normalise: AUTORITE_PROTECTION_DONNEES
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_loi_2004_63, src_coe_inpdp]
+  - id: aut_onsr
+    nom: "Observatoire national de la sécurité routière"
+    sigle: ONSR
+    role_normalise: STATISTIQUES_ACCIDENTS
+    tutelle: "Ministère de l'Intérieur (en-tête du rapport statistique ONSR 2024)"
+    url: "https://www.onsr.nat.tn"
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_onsr_2024, src_mail_encadrante]
+  - id: aut_police_circulation
+    nom: "Sûreté nationale et Garde nationale (police de la circulation)"
+    role_normalise: POLICE_CIRCULATION
+    tutelle: "Ministère de l'Intérieur"
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_code_route_99_71]
+  - id: aut_transport
+    nom: "Ministère du Transport"
+    role_normalise: REGULATEUR_TRANSPORT_ROUTIER
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_presse_drones_2025]
+  - id: aut_dgac
+    nom: "Direction générale de l'aviation civile"
+    sigle: DGAC
+    role_normalise: AVIATION_CIVILE_DRONES
+    tutelle: "Ministère du Transport"
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_presse_drones_2025]
+  - id: aut_defense
+    nom: "Ministère de la Défense nationale"
+    role_normalise: DEFENSE_ESPACE_AERIEN
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_presse_drones_2025]
+  - id: aut_inai
+    nom: "Instance nationale d'accès à l'information"
+    sigle: INAI
+    role_normalise: ACCES_INFORMATION
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_loi_2016_22]
+  - id: aut_ins
+    nom: "Institut national de la statistique"
+    sigle: INS
+    role_normalise: STATISTIQUE_NATIONALE
+    url: "https://www.ins.tn"
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_ins_rgph_2024]
+  - id: aut_cyber
+    nom: "Agence nationale de la cyber-sécurité (remplace l'Agence nationale de sécurité informatique depuis le 11/09/2023)"
+    sigle: ANCS
+    role_normalise: CYBERSECURITE_NUMERIQUE
+    tutelle: "Ministère chargé des technologies de la communication"
+    statut: A_VERIFIER
+    source_ids: [src_decret_loi_2023_17]
+
+cadre_juridique:
+
+  engagements_internationaux:
+    - source_id: src_coe_108
+      role: "Convention 108 + Protocole additionnel (STE 181) : en vigueur pour la Tunisie depuis le 01/11/2017"
+      statut_juridique: EN_VIGUEUR
+    - source_id: src_coe_108plus
+      role: "Convention 108+ (protocole d'amendement STCE 223) : signée par la Tunisie le 24/05/2019 ; aucune ratification trouvée (non en vigueur pour la Tunisie à ce stade)"
+      statut_juridique: PROJET
+
+  # --- 1. Données personnelles ----------------------------------------------
+  donnees_personnelles:
+    textes:
+      - source_id: src_constitution_2022
+        role: "Fondement constitutionnel : protection de la vie privée et des données personnelles"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 30", objet: "L'État protège la vie privée, le domicile, les correspondances, les communications et les données personnelles", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_loi_2004_63
+        role: "Loi cadre actuellement en vigueur"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 7", objet: "Déclaration préalable de tout traitement auprès de l'INPDP", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 13", objet: "Interdiction de traiter des données relatives aux infractions, à leur constatation et aux poursuites (sauf exceptions, art. 47 et 73)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 22", objet: "Conditions personnelles du responsable de traitement (nationalité, résidence, casier)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 27", objet: "Consentement exprès et écrit de la personne concernée (principe)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 45", objet: "Destruction des données à l'expiration de la durée de conservation", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 31", objet: "Information préalable écrite ou traçable : nature des données, finalités, caractère obligatoire ou facultatif de la réponse, destinataires, identité et domicile du responsable, droits d'accès, de retrait du consentement et d'opposition, durée de conservation, mesures de sécurité, pays de destination en cas de transfert", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 21, 32 à 43", objet: "Droits de rectification (21, 39, 40), d'accès (32 à 38) et d'opposition (42, 43)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 53 et 54", objet: "Régime dérogatoire réservé aux autorités publiques, collectivités et établissements publics (sécurité publique, poursuites pénales, missions légales) : exemption notamment des art. 7, 13 et 27 ; ne s'étend pas à un acteur privé", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 50 à 52", objet: "Transfert à l'étranger : niveau de protection adéquat + autorisation INPDP", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 87", objet: "Sanction pénale de la violation de l'art. 13", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_decret_2007_3004
+        role: "Conditions et procédures de déclaration et d'autorisation (décret d'application) ; JORT n° 96 du 30/11/2007"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 1 à 5", objet: "Champ d'application, formulaires de déclaration et d'autorisation, dépôt, demandes de compléments", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 10", objet: "Autorisation préalable de l'INPDP avant toute vidéosurveillance (lu via le référentiel INPDP p. 10 et 25 et le manuel de procédures ; texte du décret non lu)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 12", objet: "L'INPDP statue en un mois ; son silence vaut refus (d'après le manuel de procédures INPDP)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 13 et 14", objet: "Procédure de retrait de l'autorisation, audition avec préavis d'au moins 7 jours (d'après le référentiel INPDP p. 34)", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_inpdp_manuel_procedures
+        role: "Procédures pratiques de l'INPDP : déclaration (formulaire II.1), autorisations (II.3 vidéosurveillance)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Déclaration", objet: "Déclaration préalable par le responsable (LO art. 7) sur formulaire II.1, dépôt contre récépissé ou par moyen traçable ; réputée acceptée sans opposition de l'INPDP dans un délai d'un mois", statut: VERIFIE_SECONDAIRE}
+          - {article: "Vidéosurveillance", objet: "Autorisation préalable (décret 2007-3004 art. 10) sur formulaire II.3 : lieux, finalité, plan et champ des caméras, information du public ; décision en un mois, silence = refus (art. 12)", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_projet_loi_dp_2025
+        role: "Proposition de loi organique n° 95/2025 : déposée le 14/07/2025, en commission des droits et libertés ; dernière réunion le 03/06/2026 ; ni vote ni publication"
+        statut_juridique: PROJET
+    points_attention:
+      - constat: >-
+          L'art. 13 interdit en principe le traitement de données relatives aux
+          infractions. Or le cœur de RAKIB (A2, A3) est de détecter et transmettre
+          des infractions. Il faut identifier une exception applicable (traitement
+          par ou pour une autorité publique, art. 47 / 73) ou un partenariat
+          institutionnel ; à défaut, limiter le MVP à des données anonymisées.
+        impact_rakib: BLOQUANT_POTENTIEL
+        agents_concernes: [A2, A3, A7, RAKIB]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_loi_2004_63]
+      - constat: >-
+          Consentement exprès ET écrit (loi 2004-63, art. 27). La loi 2000-83
+          (art. 1 al. 3, art. 4 à 7) applique le régime de l'écrit aux documents
+          électroniques : un consentement électronique horodaté, conservé et
+          signé (case à cocher + journal) est la piste retenue. Suffisance d'une
+          simple case à cocher à confirmer par un juriste.
+        impact_rakib: FORT
+        agents_concernes: [A2, A7, RAKIB]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_loi_2004_63, src_loi_2000_83]
+      - constat: "Hébergement prévu en Tunisie (H5) : pas de transfert à l'étranger en principe. Tout recours à un cloud ou sous-traitant étranger resterait soumis à autorisation INPDP (art. 50-52)."
+        impact_rakib: MOYEN
+        agents_concernes: [A7]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_loi_2004_63]
+      - constat: >-
+          La loi ne fixe pas de durée chiffrée générale : durée à justifier par la
+          finalité (art. 45, 64). Pour les images, le référentiel INPDP (2021)
+          indique 30 jours maximum, sauf accord exceptionnel de l'INPDP : valeur
+          de référence proposée pour les vidéos à l'étape 5.
+        impact_rakib: MOYEN
+        agents_concernes: [A2, A3, A4, A7]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_loi_2004_63, src_inpdp_referentiel_video]
+      - constat: >-
+          Refonte en commission (non adoptée). Selon l'ARP (17/02/2026), elle
+          prévoit : droit de ne pas être soumis à une décision exclusivement
+          automatisée, analyse d'impact pour les traitements à haut risque,
+          encadrement de la vidéosurveillance et de l'IA. Concevoir RAKIB dès
+          maintenant avec validation humaine et analyse d'impact limite le
+          risque de devoir tout revoir si le texte est adopté.
+        impact_rakib: MOYEN
+        agents_concernes: [A1, A6, A7]
+        statut: VERIFIE_OFFICIEL
+        source_ids: [src_projet_loi_dp_2025, src_arp_communique_dp_2026]
+
+  # --- 2. Droit à l'image et captation en espace public ----------------------
+  image_espace_public:
+    textes:
+      - source_id: src_constitution_2022
+        role: "Vie privée (art. 30)"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_loi_2004_63
+        role: "Régime de la vidéosurveillance (art. 69 à 74)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 69", objet: "Autorisation préalable de l'INPDP pour la vidéosurveillance", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 70", objet: "Lieux autorisés (lieux ouverts au public, parkings, transports, gares…)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 71", objet: "Finalités limitées (sécurité, prévention des accidents…) ; pas d'enregistrement sonore", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 72", objet: "Information claire et permanente du public", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 73", objet: "Communication des enregistrements limitée (consentement, autorités, infractions)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 74", objet: "Destruction des enregistrements devenus inutiles", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_inpdp_referentiel_video
+        role: "Référentiel INPDP sur la vidéoprotection (25/03/2021) : document pédagogique, « sans valeur juridique en soi », qui résume la loi 2004-63, le décret 2007-3004 et la délibération INPDP n° 5 du 05/09/2018"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Conservation (p. 24)", objet: "Destruction dès que la finalité est atteinte (LO art. 74) ; 30 jours au maximum sauf prolongation exceptionnelle de l'INPDP (délibération n° 5 du 05/09/2018, art. 18) ; images extraites pour une procédure pénale ou disciplinaire gardées le temps de la procédure, avec registre", statut: VERIFIE_SECONDAIRE}
+          - {article: "Son (p. 22-23)", objet: "Enregistrement sonore interdit (LO art. 71), aucune dérogation accordée ; sanction art. 87 : jusqu'à 2 ans et 10 000 DT", statut: VERIFIE_SECONDAIRE}
+          - {article: "Autorisation (p. 25-26, 36-40)", objet: "Autorisation préalable (LO art. 69, décret 2007-3004 art. 10) sur formulaire INPDP : finalité, caméras et champ de vision, sécurité, information du public, droits d'accès, durée de conservation, plan des caméras", statut: VERIFIE_SECONDAIRE}
+          - {article: "Champ (p. 19-21)", objet: "Ne traite ni des smartphones, ni des dashcams, ni des vidéos de citoyens ; ne parle pas de floutage. Caméras portées par des agents publics : aucun texte, règles générales recommandées", statut: VERIFIE_SECONDAIRE}
+          - {article: "Information", objet: "Panneau obligatoire (existence du système, n° et date d'autorisation INPDP, responsable, contact) ; caméras cachées illégales", statut: VERIFIE_SECONDAIRE}
+          - {article: "Caméras portées", objet: "Aucun texte spécifique ; l'INPDP recommande d'informer les personnes et de sécuriser les enregistrements", statut: VERIFIE_SECONDAIRE}
+    points_attention:
+      - constat: "Aucune loi spécifique sur le droit à l'image identifiée à ce stade (A_VERIFIER) : le régime repose sur l'art. 30 de la Constitution, la loi 2004-63 et le droit civil."
+        impact_rakib: FORT
+        agents_concernes: [A2, A3]
+        statut: A_VERIFIER
+        source_ids: [src_constitution_2022, src_loi_2004_63]
+      - constat: "Applicabilité des art. 69-74 (caméras fixes) à des vidéos de smartphone citoyennes : non tranchée ; le référentiel INPDP ne traite ni des smartphones ni des dashcams et ne parle pas de floutage. Floutage visages/plaques recommandé par défaut."
+        impact_rakib: FORT
+        agents_concernes: [A2, A3, A7]
+        statut: A_VERIFIER
+        source_ids: [src_loi_2004_63]
+      - constat: "Pas d'enregistrement sonore en vidéosurveillance (art. 71) : par prudence, couper le son des vidéos transmises."
+        impact_rakib: MOYEN
+        agents_concernes: [A2, A7]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_loi_2004_63]
+
+  # --- 3. Vidéos citoyennes et images de drone -------------------------------
+  videos_citoyennes_drones:
+    textes:
+      - source_id: src_projet_decret_drones_2021
+        role: "Projet de décret gouvernemental de 92 articles sur l'usage des drones, mis en consultation le 17/02/2021, jamais publié. La TAP rappelle que l'usage de drones et la prise de vues aériennes sont soumis à des autorisations strictes de plusieurs organismes de l'État"
+        statut_juridique: PROJET
+      - source_id: src_presse_drones_2025
+        role: "Nov. 2025 : texte « finalisé et transmis pour avis », non présenté comme publié"
+        statut_juridique: PROJET
+      - source_id: src_lf_2026
+        role: >-
+          Loi n° 2025-17 du 12/12/2025 portant loi de finances 2026 (JORT n° 148) :
+          autorise l'usage de drones par les agriculteurs pour l'épandage de produits
+          phytosanitaires, sous réserve des autorisations des autorités compétentes.
+          Usage agricole uniquement : ne couvre pas la surveillance routière.
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 105", objet: "Autorise les agriculteurs à importer et utiliser des drones destinés à un usage agricole (art. 135 au stade du projet)", statut: VERIFIE_OFFICIEL}
+      - source_id: src_presse_drones_agri_2025
+        role: "Vote de l'article par l'ARP (début décembre 2025) ; annonce d'un projet de loi spécifique sur les drones"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_arp_drones_009_2023
+        role: "Proposition de loi n° 009/2023 sur les autorisations d'usage des drones : déposée le 21/06/2023, commission de la défense et de la sécurité ; dernière audition le 24/04/2024"
+        statut_juridique: PROJET
+      - source_id: src_code_aeronautique
+        role: "Code de l'aéronautique civile : ne mentionne pas les aéronefs sans pilote ; le survol peut être interdit pour raison militaire ou de sécurité publique (art. 75)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 73", objet: "Aucun aéronef ne circule sans documents d'immatriculation, de navigabilité et d'exploitation", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 75", objet: "Interdiction possible du survol pour nécessité militaire ou sécurité publique", statut: VERIFIE_OFFICIEL}
+    points_attention:
+      - constat: >-
+          Pas de régime général publié pour les drones civils (le décret de 2021
+          n'a jamais été publié, la proposition de loi 009/2023 est en commission,
+          le code de l'aéronautique n'en parle pas ; seule la loi de finances
+          2026 ouvre un usage AGRICOLE). Tout vol réel pour RAKIB est à considérer
+          comme INTERDIT sans autorisation (Défense, DGAC, Intérieur). Le MVP A3
+          se limite aux jeux de données ouverts et enregistrements existants.
+        impact_rakib: BLOQUANT_POTENTIEL
+        agents_concernes: [A3]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_projet_decret_drones_2021, src_presse_drones_2025, src_lf_2026, src_arp_drones_009_2023, src_code_aeronautique]
+      - constat: "Valeur probante des vidéos citoyennes : hors périmètre du MVP (cahier des charges) ; les vidéos ne sont qu'un signalement à valider."
+        impact_rakib: MOYEN
+        agents_concernes: [A2, A7]
+        statut: VERIFIE_OFFICIEL
+        source_ids: [src_cdc_rakib]
+
+  # --- 4. Code de la route local ---------------------------------------------
+  code_route:
+    textes:
+      - source_id: src_code_route_99_71
+        role: "Code de la route en vigueur (JORT n° 61 du 30/07/1999, p. 1239), modifié ponctuellement ; aucun nouveau code au 01/07/2026"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 83 (modifié par la loi 2024-48, art. 49)", objet: "Contraventions en 3 catégories : 20, 40 et 60 DT ; liste par catégorie fixée par décret (décret de reclassement non trouvé). L'ancien système à 5 catégories (6 à 60 DT) est abrogé", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 85, point 1 (loi 2009-66)", objet: "Délit : non-respect des signalisations ou indications d'arrêt, amende de 100 à 200 DT (couvre le feu rouge, cf. décret 2000-150 art. 5)", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 100", objet: "Agents habilités à constater : OPJ, Sûreté et Garde nationale, agents assermentés (transport, équipement, environnement). Pas de constatation par un particulier", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 73", objet: "Port du casque (conducteur et passager de motocycle à deux roues) ; contravention n° 88 (ligne vérifiée au JORT ; renvoi à l'art. 73 lu par l'équipe dans le recueil ministériel, OCR du JORT illisible)", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 26 (dernier al.)", objet: "Céder le passage aux piétons qui traversent ; contravention n° 39 c, catégorie 3", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 25 à 32", objet: "Non-respect de la priorité ; contravention n° 33, catégorie 5", statut: A_VERIFIER}
+      - source_id: src_decret_2000_151
+        role: "Règles générales de la circulation routière (décret d'application)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 2, point 3", objet: "Téléphone mobile en conduisant ; contravention n° 16, catégorie 5 (60 DT)", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 21 (1 et 2)", objet: "Arrêt ou stationnement gênant sur trottoir ou passage piéton ; contravention n° 52 a, catégorie 3", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 22 (5)", objet: "Stationnement à moins de 20 m d'un passage piéton hors intersection ; n° 53 c, catégorie 3", statut: A_VERIFIER}
+      - source_id: src_decret_2000_150
+        role: "Indications et signalisation routière"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 5, point 1", objet: "Le feu rouge interdit de franchir la ligne d'arrêt ou, à défaut, le signal lui-même", statut: VERIFIE_OFFICIEL}
+      - source_id: src_loi_2009_66
+        role: "Modifie le code de la route : nouvel art. 85 (délits de 100 à 200 DT), art. 101 bis à quater (radars)"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_loi_2024_48
+        role: "Loi de finances 2025, art. 49 : remplace les catégories de contraventions de l'art. 83 (3 catégories, 20/40/60 DT)"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_arrete_2000_cycles
+        role: "Arrêté sur les cycles et motocycles : casque obligatoire (art. 9), norme NT 31-20 (art. 10)"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 9", objet: "Casque obligatoire pour le conducteur et le passager d'un deux-roues motorisé, en et hors agglomération", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 10", objet: "Casque conforme à la norme NT 31-20", statut: VERIFIE_OFFICIEL}
+      - source_id: src_decret_2010_262
+        role: "Liste des contraventions au code de la route et à ses textes d'application (abroge le décret n° 2000-153) ; modifié par le décret gouvernemental 2017-811 (ceinture uniquement). Ses catégories (1 à 5) sont devenues caduques avec la loi 2024-48 : les montants exacts dépendent d'un décret de reclassement non trouvé"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_decret_2017_811
+        role: "Modifie la ligne 112 (ceinture de sécurité) du décret 2010-262 ; aucun effet sur les infractions RAKIB"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_decret_2023_454
+        role: "Modifie le décret 2000-151 : 30 km/h obligatoire aux abords signalés des écoles, universités, installations de jeunesse et sportives ; traversée des personnes handicapées"
+        statut_juridique: EN_VIGUEUR
+    points_attention:
+      - constat: >-
+          Les 4 infractions candidates sont rattachées à un texte vérifié :
+          stationnement sur trottoir ou passage piéton (contravention n° 52 a,
+          décret 2000-151 art. 21) ; refus de priorité au piéton (n° 39 c, code
+          art. 26) ; non-port du casque (n° 88, code art. 73, arrêté du
+          25/01/2000 art. 9) ; feu rouge (DÉLIT, code art. 85 point 1 et décret
+          2000-150 art. 5, amende de 100 à 200 DT). Le feu rouge, plus grave,
+          cause 47 accidents en 2024 selon l'ONSR. Les montants des
+          contraventions ont changé en 2025 (20/40/60 DT) et leur classement
+          précis reste à trouver.
+        impact_rakib: FORT
+        agents_concernes: [A2, A3, A6]
+        statut: VERIFIE_OFFICIEL
+        source_ids: [src_code_route_99_71, src_decret_2000_151, src_decret_2010_262, src_decret_2000_150, src_loi_2009_66, src_loi_2024_48, src_arrete_2000_cycles]
+      - constat: >-
+          Seuls les agents listés à l'art. 100 constatent les infractions : un
+          signalement RAKIB n'est qu'une information transmise, jamais une
+          constatation. À refléter dans le texte de l'application et le
+          niveau de diffusion des alertes.
+        impact_rakib: FORT
+        agents_concernes: [A2, A7, RAKIB]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_code_route_99_71]
+
+  # --- 5. Responsabilité ------------------------------------------------------
+  responsabilite:
+    textes:
+      - source_id: src_coc
+        role: "Responsabilité civile délictuelle"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 82", objet: "Réparation du dommage matériel ou moral causé sciemment et volontairement ; toute clause contraire est sans effet", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 83", objet: "Responsabilité pour faute, même sans intention de nuire (omission ou action fautive) ; toute clause contraire est sans effet", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 84", objet: "Responsabilité de l'État et des administrations pour les fautes de leurs agents", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_code_penal
+        role: "Dénonciation calomnieuse"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 248", objet: "Dénonciation fausse à une autorité administrative ou judiciaire : 2 à 5 ans d'emprisonnement et amende (montant à vérifier sur la version en vigueur)", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_decret_loi_2022_54
+        role: "Infractions liées aux systèmes d'information (JORT n° 103 du 16/09/2022) ; risque pour les signalements faux ou diffamatoires"
+        statut_juridique: EN_VIGUEUR
+      - source_id: src_decret_loi_2026_1
+        role: "Modifie le décret-loi 2022-54 (l'art. 24 serait remplacé selon l'index ; contenu non lu)"
+        statut_juridique: EN_VIGUEUR
+    points_attention:
+      - constat: >-
+          Responsabilité pour faute (COC art. 83) en cas de fausse alerte ou
+          d'accident lié à l'usage. Les clauses qui l'excluent sont « sans effet »
+          (art. 82-83) : les CGU de RAKIB ne peuvent pas écarter cette
+          responsabilité ; il faut la réduire par la conception (blocage par
+          défaut, validation humaine, avertissements). Qualification exacte à
+          confirmer par un juriste.
+        impact_rakib: FORT
+        agents_concernes: [A2, A6, A7, RAKIB]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_coc]
+      - constat: >-
+          Signalements abusifs : un faux signalement transmis à une autorité peut
+          relever de la dénonciation calomnieuse (Code pénal art. 248 : 2 à 5 ans).
+          Le décret-loi 2022-54 (modifié en 2026) ajoute un risque pour les contenus
+          diffusés en ligne ; articles précis à analyser. Prévoir avertissement,
+          validation et recours.
+        impact_rakib: FORT
+        agents_concernes: [A2, A7]
+        statut: VERIFIE_SECONDAIRE
+        source_ids: [src_code_penal, src_decret_loi_2022_54, src_decret_loi_2026_1]
+
+  # --- 6. IA et applications mobiles -----------------------------------------
+  ia_applications_mobiles:
+    textes:
+      - source_id: src_pm_ia_2026
+        role: "Stratégie nationale IA 2026-2030 présentée au conseil ministériel du 15/08/2026 (validée selon le ministre en novembre 2026, cf. presse) ; aucun cadre juridique spécifique à l'IA"
+        statut_juridique: PROJET
+      - source_id: src_presse_ia_2026
+        role: "Presse (30/08/2026 et 19/11/2026) : aucune loi dédiée à l'IA ; le ministre annonce en novembre 2026 que la stratégie est validée et en cours de mise en œuvre"
+        statut_juridique: INCONNU
+      - source_id: src_loi_2000_83
+        role: "Échanges et commerce électroniques : écrit et signature électroniques, information de l'utilisateur"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 1 (al. 3), 4", objet: "Régime des contrats écrits applicable aux contrats électroniques ; conservation du document électronique", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 5 à 7", objet: "Signature électronique", statut: VERIFIE_SECONDAIRE}
+          - {article: "Art. 25, 27, 29", objet: "Information avant conclusion, récapitulatif, document écrit sur demande", statut: VERIFIE_SECONDAIRE}
+      - source_id: src_decret_loi_2023_17
+        role: "Cybersécurité ; crée l'ANCS (art. 4), qui remplace l'Agence nationale de sécurité informatique (art. 27) ; abroge la loi 2004-5 (art. 28) ; en vigueur 6 mois après publication (art. 30), soit le 11/09/2023"
+        statut_juridique: EN_VIGUEUR
+        articles_cles:
+          - {article: "Art. 6", objet: "Audit de sécurité obligatoire et périodique, notamment pour les entreprises qui traitent les données personnelles de leurs usagers via les réseaux de télécommunications et pour les hébergeurs", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 19, 20", objet: "Adhésion à un centre de réponse aux urgences ; information immédiate des incidents et attaques", statut: VERIFIE_OFFICIEL}
+          - {article: "Art. 24, 25", objet: "Sanctions administratives (déclassement) pour défaut d'audit ou non-respect des mesures d'urgence", statut: VERIFIE_OFFICIEL}
+      - source_id: src_loi_2016_22
+        role: "Accès à l'information (données publiques ONSR)"
+        statut_juridique: EN_VIGUEUR
+    points_attention:
+      - constat: "Pas de loi IA : seule une stratégie 2026-2030 a été présentée. Appliquer par défaut la loi 2004-63 et les bonnes pratiques (contrôle humain, explicabilité, biais)."
+        impact_rakib: MOYEN
+        agents_concernes: [A2, A3, A6, A7]
+        statut: VERIFIE_OFFICIEL
+        source_ids: [src_pm_ia_2026]
+      - constat: >-
+          Un RAKIB déployé (hors MVP) traiterait les données personnelles de ses
+          usagers via les réseaux : il entrerait dans le champ de l'audit de
+          sécurité obligatoire (DL 2023-17, art. 6) et devrait signaler sans délai
+          tout incident (art. 20). À prévoir dans le budget et l'architecture A7.
+        impact_rakib: MOYEN
+        agents_concernes: [A7]
+        statut: VERIFIE_OFFICIEL
+        source_ids: [src_decret_loi_2023_17]
+
+reseau_routier:
+  source_geographique:
+    nom: "OpenStreetMap"
+    extrait: "Geofabrik — africa/tunisia"
+    licence: "ODbL 1.0"
+  longueur_reseau_classe:
+    valeur: null
+    unite: km
+    statut: A_VERIFIER
+    source_ids: []
+    note: "À obtenir auprès du ministère de l'Équipement ou à calculer depuis OSM (A4)."
+  classification: ["autoroute", "route nationale", "route régionale", "route locale", "voirie urbaine"]
+  gestionnaire: "Ministère de l'Équipement (A_VERIFIER)"
+
+contexte_socio_economique:
+  population:
+    valeur: 11972169
+    unite: habitants
+    annee_reference: 2024
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_ins_rgph_2024]
+  menages_connectes_internet:
+    valeur: 40.4
+    unite: "% des ménages"
+    annee_reference: 2024
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_ins_rgph_2024]
+  taux_equipement_smartphone:
+    valeur: 73
+    unite: "% de la population"
+    annee_reference: 2024
+    statut: VERIFIE_OFFICIEL
+    source_ids: [src_int_terminaux_2024]
+    note: "Pénétration des smartphones rapportée à la population, décembre 2024 ; les smartphones font 72 % des 12,1 millions de terminaux actifs."
+  salaire_minimum_mensuel:
+    valeur: 554.736
+    unite: TND
+    annee_reference: 2026
+    statut: VERIFIE_SECONDAIRE
+    source_ids: [src_presse_smig_2026]
+    note: "SMIG non agricole, régime 48 h (40 h : 470,251 DT) ; 582,400 DT en 2027 et 611,520 DT en 2028. Décret n° 2026-67, JORT du 30/04/2026 (texte du décret non lu)."
+  assurance_auto_obligatoire:
+    valeur: null
+    statut: A_VERIFIER
+    source_ids: [src_ftusa_strategie]
+    note: "Obligation et article du Code des assurances non vérifiés. La Fédération tunisienne des sociétés d'assurances (FTUSA) est partenaire de la stratégie nationale 2025-2034 : interlocuteur possible pour la piste « réduction d'assurance »."
+  financement_public:
+    - valeur: "Fonds de prévention des accidents de la circulation (صندوق الوقاية من حوادث المرور) : finance des projets sur dossier (fiche projet, étude de faisabilité, budget détaillé, 3 devis) ; associations et structures éligibles"
+      statut: VERIFIE_OFFICIEL
+      source_ids: [src_onsr_fonds_formulaire, src_onsr_fonds_programme]
+      note: "Texte créant le fonds et montants disponibles non vérifiés (A_VERIFIER). Le programme du fonds prévoit d'activer une plateforme numérique participative."
+    - valeur: "Stratégie nationale multisectorielle de sécurité routière 2025-2034 (CNSR, appui OMS) : cartographie géospatiale du risque, programmes fondés sur les données, partenariats avec municipalités, universités et assureurs"
+      statut: VERIFIE_OFFICIEL
+      source_ids: [src_onsr_strategie_2025_2034]
+  accidentologie:
+    accidents: {valeur: 5774, annee_reference: 2024, statut: VERIFIE_SECONDAIRE, source_ids: [src_onsr_2024], note: "Rapport ONSR définitif. La presse de janvier 2025 citait 5 687 (chiffre provisoire). Recouper avec le fichier XML (A4)."}
+    tues: {valeur: 1172, annee_reference: 2024, statut: VERIFIE_SECONDAIRE, source_ids: [src_onsr_2024]}
+    blesses: {valeur: 7876, annee_reference: 2024, statut: VERIFIE_SECONDAIRE, source_ids: [src_onsr_2024]}
+    causes_principales:
+      - {cause: "Inattention", part_pct: 42.14}
+      - {cause: "Vitesse", part_pct: 14.24}
+      - {cause: "Traversée de la chaussée (piétons)", part_pct: 8.16}
+      - {cause: "Non-respect de la priorité", part_pct: 7.19}
+      - {cause: "Franchissement du feu rouge", part_pct: 0.81}
+    source_ids: [src_onsr_2024]
+    statut: VERIFIE_SECONDAIRE
+  acceptabilite_notes:
+    - "La délation est un sujet sensible : à traiter dans l'étude sociale (étape 8)."
+
+donnees_disponibles:
+  - nom: "Historique des accidents ONSR (XML)"
+    famille: S3
+    proprietaire: ONSR
+    url: "https://www.onsr.nat.tn/onsr/index.php?page=4ar"
+    format: XML
+    licence: "A_VERIFIER"
+    statut: VERIFIE_SECONDAIRE
+  - nom: "Dataset plaques d'immatriculation + notebook (fourni par l'encadrement)"
+    famille: S1
+    proprietaire: "Encadrement EPT"
+    format: "images + notebook"
+    licence: "A_VERIFIER (données personnelles possibles : plaques)"
+    statut: VERIFIE_SECONDAIRE
+  - nom: "OpenStreetMap Tunisie"
+    famille: S4
+    proprietaire: "Contributeurs OSM"
+    licence: "ODbL 1.0"
+    statut: VERIFIE_SECONDAIRE
+
+hypotheses:
+  - {id: H1, hypothese: "Zone pilote : Grand Tunis — CONFIRMÉE le 2026-12-19", a_confirmer_par: "Équipe A1 (fait)"}
+  - {id: H2, hypothese: "Seconde région : France (même grille, seul le profil change) — CONFIRMÉE le 2026-12-19", a_confirmer_par: "Équipe A1 (fait)"}
+  - {id: H3, hypothese: "Langues de l'app et du consentement : arabe et français (cahier des charges, §6)", a_confirmer_par: "Équipe A2 / encadrement"}
+  - {id: H4, hypothese: "Aucun vol de drone réel pendant le MVP", a_confirmer_par: "Équipe A3 / encadrement"}
+  - {id: H5, hypothese: "Hébergement du serveur A7 en Tunisie — CONFIRMÉ le 2026-12-19 ; vérifier que les sauvegardes et services tiers restent aussi en Tunisie", a_confirmer_par: "Équipe A7"}
+
+sources:
+  - id: src_cdc_rakib
+    titre: "Cahier des charges — Projet RAKIB (رقيب), version EPT"
+    type: AUTRE
+    autorite_emettrice: "EPT — encadrement du projet multidisciplinaire"
+    date_texte: "2026"
+    version: "Version EPT (fichier reçu le 2026-12-19)"
+    url: "fichier local : 2026_MultiProject_Cahier des charges_Version_EPT_ - Projet RAKIB.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_mail_encadrante
+    titre: "Courriel de l'encadrante : liens dataset, ONSR, suivi"
+    type: AUTRE
+    autorite_emettrice: "Encadrement EPT"
+    date_texte: "2026-12-02"
+    version: "courriel"
+    url: "https://www.onsr.nat.tn/onsr/index.php?page=4ar"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_constitution_2022
+    titre: "Constitution de la République tunisienne"
+    type: CONSTITUTION
+    autorite_emettrice: "Président de la République (adoptée par référendum)"
+    date_texte: "2022-08-17"
+    publication_officielle: "JORT, numéro spécial du 18/08/2022"
+    version: "Traduction française pour information (texte arabe fait foi)"
+    url: "https://biblioteka.sejm.gov.pl/wp-content/uploads/2023/02/Tunezja_francuski_pdf_2022.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+    note: "Art. 6 (langue officielle : arabe), art. 30 (vie privée, données personnelles)."
+  - id: src_loi_2004_63
+    titre: "Loi organique n° 2004-63 du 27 juillet 2004 portant sur la protection des données à caractère personnel"
+    type: LOI_ORGANIQUE
+    numero: "2004-63"
+    autorite_emettrice: "Parlement tunisien"
+    date_texte: "2004-07-27"
+    publication_officielle: "JORT (numéro à vérifier)"
+    version: "Version française publiée par l'INS ; modifications éventuelles depuis 2004 à vérifier"
+    url: "https://www.ins.tn/sites/default/files/2020-04/Loi 63-2004 Fr.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_decret_2007_3004
+    titre: "Décret n° 2007-3004 du 27 novembre 2007 fixant les conditions et les procédures de déclaration et d'autorisation pour le traitement des données à caractère personnel"
+    type: DECRET
+    numero: "2007-3004"
+    autorite_emettrice: "Président de la République"
+    date_texte: "2007-11-27"
+    publication_officielle: "JORT n° 96 du 30/11/2007, p. 4038-4039"
+    version: "Extrait du JORT publié par le ministère des Technologies de la communication ; texte lu jusqu'à l'art. 5"
+    url: "https://www.mtc.gov.tn/fileadmin/texte_juridiques/D2007-3003.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_coe_inpdp
+    titre: "Page INPDP — Bureau du Conseil de l'Europe à Tunis"
+    type: AUTRE
+    autorite_emettrice: "Conseil de l'Europe"
+    date_texte: "s.d."
+    version: "page web"
+    url: "https://www.coe.int/web/tunis/inpdp"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_coe_108
+    titre: "Welcome Tunisia: new party to Convention 108 (STE 108 et Protocole STE 181)"
+    type: CONVENTION_INTERNATIONALE
+    autorite_emettrice: "Conseil de l'Europe"
+    date_texte: "2017-07-18"
+    version: "Communiqué ; entrée en vigueur pour la Tunisie le 2017-11-01"
+    url: "https://www.coe.int/en/web/data-protection/home/-/asset_publisher/RMbj8Pk1ApgJ/content/welcome-tunisia-new-party-to-convention-108"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_coe_108plus
+    titre: "La Tunisie, 30e pays à signer la Convention 108+ (protocole d'amendement STCE 223)"
+    type: CONVENTION_INTERNATIONALE
+    autorite_emettrice: "Conseil de l'Europe"
+    date_texte: "2019-05-24"
+    version: "Communiqué du 27/05/2019 ; signature à Bruxelles le 24/05/2019 ; aucune ratification mentionnée"
+    url: "https://www.coe.int/fr/web/tunis/-/la-tunisie-30eme-pays-a-signer-la-convention-108-"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+    note: "Absence de ratification au 11/12/2026 selon l'index de l'équipe : à confirmer sur le registre officiel des traités."
+  - id: src_projet_loi_dp_2025
+    titre: "Proposition de loi organique n° 95/2025 relative à la protection des données personnelles"
+    type: PROJET_DE_TEXTE
+    numero: "95/2025"
+    autorite_emettrice: "Assemblée des représentants du peuple (ARP), initiative de députés"
+    date_texte: "2025-07-14"
+    version: "Fiche de suivi ARP : transmise le 16/07/2025 à la commission des droits et libertés ; réunions jusqu'au 03/06/2026 ; aucune lecture en plénière. Texte intégral : PDF scanné de 47 pages, non lisible par nos outils"
+    url: "https://www.arp.tn/loi/project/4237"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_inpdp_referentiel_video
+    titre: "Référentiel relatif à la vidéoprotection"
+    type: DOCTRINE_AUTORITE
+    autorite_emettrice: "INPDP"
+    date_texte: "2021-03-25"
+    version: "Copie publiée par le Conseil de l'Europe ; document pédagogique sans valeur juridique autonome"
+    url: "https://rm.coe.int/referentiel-video-inpdp/pdf/1680a291e8"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_inpdp_manuel_procedures
+    titre: "Manuel de procédures de l'Instance nationale de protection des données personnelles"
+    type: DOCTRINE_AUTORITE
+    autorite_emettrice: "INPDP"
+    date_texte: "2020-02"
+    version: "Couverture février 2020, pieds de page février 2021 ; copie publiée par le Conseil de l'Europe ; formulaires annexés (II.1 déclaration, II.3 vidéosurveillance) visibles en titre seulement"
+    url: "https://rm.coe.int/manuel-procedures-inpdp/pdf/1680a297e2"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_int_terminaux_2024
+    titre: "Panorama des terminaux en Tunisie, 4e trimestre 2024"
+    type: STATISTIQUE_OFFICIELLE
+    autorite_emettrice: "Instance nationale des télécommunications (INT), Observatoire"
+    date_texte: "2024-12"
+    version: "TR4-2024"
+    url: "https://www.intt.tn/upload/files/Panorama des Terminaux TR4-2024.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_presse_smig_2026
+    titre: "SMIG, primes et pensions : ce que prévoit la nouvelle grille salariale"
+    type: PRESSE
+    autorite_emettrice: "La Presse de Tunisie, citant les décrets n° 66 à 69 de 2026 (JORT du 30/04/2026)"
+    date_texte: "2026-04-30"
+    version: "article en ligne"
+    url: "https://www.lapresse.tn/2026/04/30/smig-primes-et-pensions-ce-que-prevoit-la-nouvelle-grille-salariale/"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_ftusa_strategie
+    titre: "Stratégie nationale multisectorielle (mention de la FTUSA comme partenaire du couplage des données)"
+    type: AUTRE
+    autorite_emettrice: "ONSR / CNSR"
+    date_texte: "2023-12"
+    version: "voir src_onsr_strategie_2025_2034, section Performances actuelles"
+    url: "https://www.onsr.nat.tn/onsr/pdf/Strategy.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_onsr_strategie_2025_2034
+    titre: "Stratégie nationale multisectorielle de la sécurité routière, Tunisie (2025-2034)"
+    type: AUTRE
+    autorite_emettrice: "Conseil national de la sécurité routière / ONSR, avec l'appui de l'OMS"
+    date_texte: "2023-12"
+    version: "PDF de 35 pages publié sur onsr.nat.tn"
+    url: "https://www.onsr.nat.tn/onsr/pdf/Strategy.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_onsr_fonds_formulaire
+    titre: "Demande de financement d'un projet (annexes 1 et 2) – Fonds de prévention des accidents de la circulation"
+    type: AUTRE
+    autorite_emettrice: "ONSR / Fonds de prévention des accidents de la circulation"
+    date_texte: "2020-10"
+    version: "formulaire PDF de 14 pages"
+    url: "https://www.onsr.nat.tn/onsr/pdf/Demande de financement.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_onsr_fonds_programme
+    titre: "Programme d'intervention annuel du Fonds de prévention des accidents de la circulation"
+    type: AUTRE
+    autorite_emettrice: "ONSR / Fonds de prévention des accidents de la circulation"
+    date_texte: "2026-04"
+    version: "PDF de 3 pages (fpac.pdf)"
+    url: "https://www.onsr.nat.tn/onsr/pdf/fpac.pdf"
+    date_consultation: "2026-12-22"
+    statut: VERIFIE_OFFICIEL
+  - id: src_projet_decret_drones_2021
+    titre: "Technologie : un décret gouvernemental régissant l'utilisation des drones élaboré et soumis à la consultation du public"
+    type: PRESSE
+    autorite_emettrice: "Tunis Afrique Presse (TAP, agence nationale), citant le ministère du Transport et de la Logistique"
+    date_texte: "2021-02-17"
+    version: "Dépêche originale lue ; le projet de décret lui-même (legislation.tn) est introuvable et n'a jamais été publié au JORT"
+    url: "https://www.tap.info.tn/fr/Portail_FR_Sciences_technologies/13695895-technologie-un"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+    note: "Le rapport parlementaire de novembre 2026 cité par l'équipe (https://www.arp.tn/document/download/123141) n'a pas pu être ouvert."
+  - id: src_presse_drones_2025
+    titre: "Drones : la Tunisie passe à l'action pour encadrer leur utilisation"
+    type: PRESSE
+    autorite_emettrice: "La Presse de Tunisie, citant le ministre de la Défense nationale"
+    date_texte: "2025-11-12"
+    version: "Article de presse"
+    url: "https://www.lapresse.tn/2025/11/12/drones-la-tunisie-passe-a-laction-pour-encadrer-leur-utilisation/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+    note: "Fiable pour l'existence d'un projet et les autorités impliquées, pas pour un régime en vigueur."
+  - id: src_presse_drones_agri_2025
+    titre: "Loi de finances 2026 : le Parlement autorise l'usage des drones agricoles"
+    type: PRESSE
+    autorite_emettrice: "Tunisie Numérique et Business News (presse)"
+    date_texte: "2025-12-04"
+    version: "Article de presse sur le vote de l'article 135 du projet"
+    url: "https://www.tunisienumerique.com/loi-de-finances-2026-le-parlement-autorise-lusage-des-drones-agricoles-et-cree-un-fonds-pour-restructurer-les-terres-domaniales/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_code_route_99_71
+    titre: "Loi n° 99-71 du 26 juillet 1999 portant promulgation du code de la route (telle que modifiée)"
+    type: LOI
+    numero: "99-71"
+    autorite_emettrice: "Parlement tunisien"
+    date_texte: "1999-07-26"
+    publication_officielle: "JORT n° 61 du 30/07/1999, p. 1239"
+    version: "Recueil IORT « revu et corrigé le 04/01/2018 » (copie hébergée par un cabinet ; seuls les 120 000 premiers caractères ont pu être lus)"
+    url: "https://jort.tn/view/journal-officiel/fr/1999/061/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+    note: "Recueil consolidé : https://www.aglawfirm.tn/wp-content/uploads/2022/05/Route.pdf (même fichier que https://www.transport.tn/uploads/Loi/Route.pdf, non joignable)."
+  - id: src_coc
+    titre: "Code des obligations et des contrats"
+    type: LOI
+    autorite_emettrice: "État tunisien"
+    date_texte: "1906-12-15 (A_VERIFIER)"
+    version: "Édition française IORT revue et corrigée du 02/01/2015, copie hébergée par un cabinet ; le texte arabe (ministère de la Justice) fait foi"
+    url: "https://www.aglawfirm.tn/wp-content/uploads/2022/05/COC.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_decret_loi_2022_54
+    titre: "Décret-loi n° 2022-54 du 13 septembre 2022 relatif à la lutte contre les infractions se rapportant aux systèmes d'information et de communication"
+    type: DECRET_LOI
+    numero: "2022-54"
+    autorite_emettrice: "Président de la République"
+    date_texte: "2022-09-13"
+    publication_officielle: "JORT n° 103 du 16/09/2022, p. 2655"
+    version: "Version d'origine ; modifié par le décret-loi n° 2026-1 ; contenu des articles non analysé"
+    url: "https://jort.tn/view/journal-officiel/fr/2022/103/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_loi_2000_83
+    titre: "Loi n° 2000-83 du 9 août 2000 relative aux échanges et au commerce électroniques"
+    type: LOI
+    numero: "2000-83"
+    autorite_emettrice: "Parlement tunisien"
+    date_texte: "2000-08-09"
+    publication_officielle: "JORT (numéro à vérifier)"
+    version: "Version française publiée par le Conseil du marché financier"
+    url: "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_loi_2016_22
+    titre: "Loi organique n° 2016-22 du 24 mars 2016 relative au droit d'accès à l'information"
+    type: LOI_ORGANIQUE
+    numero: "2016-22"
+    autorite_emettrice: "Assemblée des représentants du peuple"
+    date_texte: "2016-03-24"
+    version: "Version française (legislation-securite.tn) ; référence vérifiée, contenu non analysé"
+    url: "https://legislation-securite.tn/wp-content/uploads/sites/5/2023/11/Loi-organique-n°-2016-22-du-24-mars-2016-Fr.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_presse_ia_2026
+    titre: "L'intelligence artificielle en Tunisie : du potentiel à la maîtrise, le défi du passage à l'échelle"
+    type: PRESSE
+    autorite_emettrice: "La Presse de Tunisie (Meriem Khdimallah)"
+    date_texte: "2026-08-30"
+    version: "Article original lu ; complété par La Presse du 19/11/2026 (stratégie validée et en cours de mise en œuvre)"
+    url: "https://www.lapresse.tn/2026/08/30/lintelligence-artificielle-en-tunisie-du-potentiel-a-la-maitrise-le-defi-du-passage-a-lechelle/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+    note: "https://www.lapresse.tn/2026/11/19/tunisie-les-outils-de-controle-parental-sur-internet-seront-gratuits/"
+  - id: src_ins_rgph_2024
+    titre: "Recensement général de la population et de l'habitat 2024 — communiqué de presse"
+    type: STATISTIQUE_OFFICIELLE
+    autorite_emettrice: "Institut national de la statistique (INS)"
+    date_texte: "2025-09"
+    version: "Communiqué de presse"
+    url: "https://www.ins.tn/sites/default/files-ftp3/files/2025-09/Communiqu%C3%A9%20de%20presse.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_onsr_2024
+    titre: "Statistiques des accidents de la route 2024"
+    type: STATISTIQUE_OFFICIELLE
+    autorite_emettrice: "Ministère de l'Intérieur — Observatoire national de la sécurité routière (ONSR)"
+    date_texte: "2026-08-20"
+    version: "Rapport PDF de 10 pages fourni par l'équipe (en-tête ONSR, édition du 20/08/2026) ; site onsr.nat.tn inaccessible depuis notre outil"
+    url: "https://www.onsr.nat.tn/onsr/pdf/2024.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+    note: "Le fichier XML de l'ONSR reste à recouper par A4."
+  - id: src_lf_2026
+    titre: "Loi n° 2025-17 du 12 décembre 2025 portant loi de finances pour l'année 2026"
+    type: LOI
+    numero: "2025-17"
+    autorite_emettrice: "Parlement tunisien"
+    date_texte: "2025-12-12"
+    publication_officielle: "JORT n° 148 du 12/12/2025"
+    version: "Texte arabe publié par l'ARP ; art. 105 lu"
+    url: "https://arp.tn/ar_SY/document/download/115725"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+    note: "Sommaire JORT : https://jort.tn/view/journal-officiel/fr/2025/148/"
+  - id: src_decret_loi_2026_1
+    titre: "Décret-loi n° 2026-1 du 30 septembre 2026 modifiant le décret-loi n° 2022-54"
+    type: DECRET_LOI
+    numero: "2026-1"
+    autorite_emettrice: "Président de la République"
+    date_texte: "2026-09-30"
+    publication_officielle: "JORT n° 96 de 2026 (arabe)"
+    version: "Intitulé vérifié ; contenu de la modification non lu (art. 24 selon l'index)"
+    url: "https://jort.tn/view/journal-officiel/ar/2026/096/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_code_penal
+    titre: "Code pénal (décret du 9 juillet 1913, tel que modifié)"
+    type: LOI
+    autorite_emettrice: "État tunisien"
+    date_texte: "1913-07-09"
+    version: "Copie Refworld non datée (amende exprimée en francs : version ancienne) ; texte arabe du ministère de la Justice à consulter"
+    url: "https://www.refworld.org/legal/legislation/natlegbod/1913/fr/91579"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+  - id: src_decret_2000_151
+    titre: "Décret n° 2000-151 du 24 janvier 2000, relatif aux règles générales de la circulation routière"
+    type: DECRET
+    numero: "2000-151"
+    autorite_emettrice: "Président de la République"
+    date_texte: "2000-01-24"
+    publication_officielle: "JORT n° 8 du 28/01/2000, p. 200"
+    version: "Intitulé et publication vérifiés ; texte non lu (articles connus par les renvois du décret 2010-262) ; modifié notamment par le décret 2023-454"
+    url: "https://jort.tn/view/journal-officiel/fr/2000/008/decret-2000-151/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+    note: "Autres modifications citées par l'équipe, non vérifiées : décrets 2001-2281, 2004-2190, 2011-2588. Version consolidée : https://lois.tn/doc/28397"
+  - id: src_decret_2010_262
+    titre: "Décret n° 2010-262 du 15 février 2010, fixant la liste des contraventions au code de la route"
+    type: DECRET
+    numero: "2010-262"
+    autorite_emettrice: "Président de la République"
+    date_texte: "2010-02-15"
+    publication_officielle: "JORT n° 14 de 2010, p. 466 (édition française)"
+    version: "Texte arabe lu sur l'archive jort.tn (OCR) ; lignes 16, 39 c, 52 a et 88 vérifiées ; modifié par le décret gouvernemental 2017-811"
+    url: "https://jort.tn/view/journal-officiel/ar/2010/014/decret-2010-262/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+    note: "Reproduction française : https://www.webmanagercenter.com/2010/02/25/87225/tunisie-juridique-liste-des-contraventions-aux-dispositions-du-code-de-la-route/"
+  - id: src_decret_loi_2023_17
+    titre: "Décret-loi n° 2023-17 du 11 mars 2023, relatif à la cybersécurité"
+    type: DECRET_LOI
+    numero: "2023-17"
+    autorite_emettrice: "Président de la République"
+    date_texte: "2023-03-11"
+    publication_officielle: "JORT n° 26 du 11/03/2023, p. 534 et suivantes (édition française)"
+    version: "Texte intégral lu (copie du JORT fournie par l'équipe, publication confirmée sur jort.tn) ; en vigueur depuis le 11/09/2023"
+    url: "https://jort.tn/view/journal-officiel/fr/2023/026/decret-loi-2023-17/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+    note: "Copie hébergée par l'ANCS : https://www.ancs.tn/sites/default/files/2024-04/Decret-loi2023_17_0.pdf"
+  - id: src_decret_2017_811
+    titre: "Décret gouvernemental n° 2017-811 du 30 juin 2017, modifiant le décret n° 2010-262"
+    type: DECRET
+    numero: "2017-811"
+    autorite_emettrice: "Chef du Gouvernement"
+    date_texte: "2017-06-30"
+    publication_officielle: "JORT n° 53 du 04/07/2017, p. 2336"
+    version: "Texte lu sur l'archive jort.tn"
+    url: "https://jort.tn/view/journal-officiel/fr/2017/053/decret-gouvernemental-2017-811/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_decret_2023_454
+    titre: "Décret n° 2023-454 du 5 juin 2023, modifiant et complétant le décret n° 2000-151"
+    type: DECRET
+    numero: "2023-454"
+    autorite_emettrice: "Président de la République"
+    date_texte: "2023-06-05"
+    publication_officielle: "JORT n° 62 du 13/06/2023, p. 1632"
+    version: "Texte lu sur l'archive jort.tn (traduction française, le texte arabe fait foi)"
+    url: "https://jort.tn/view/journal-officiel/fr/2023/062/decret-2023-454/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_pm_ia_2026
+    titre: "Conseil ministériel : présentation de la stratégie nationale d'intelligence artificielle 2026-2030"
+    type: AUTRE
+    autorite_emettrice: "Présidence du Gouvernement"
+    date_texte: "2026-08-15"
+    version: "Communiqué officiel"
+    url: "https://pm.gov.tn/fr/article/conseil-ministeriel-33"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_arp_communique_dp_2026
+    titre: "Audition des initiateurs de la proposition de loi organique sur la protection des données personnelles"
+    type: AUTRE
+    autorite_emettrice: "ARP — Commission des droits et libertés"
+    date_texte: "2026-02-17"
+    version: "Communiqué officiel"
+    url: "https://www.arp.tn/blog/1/post/9439"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_arp_drones_009_2023
+    titre: "Proposition de loi n° 009/2023 relative aux autorisations accordées pour l'usage de drones"
+    type: PROJET_DE_TEXTE
+    numero: "009/2023"
+    autorite_emettrice: "ARP — Commission de la défense, de la sécurité et des forces porteuses d'armes"
+    date_texte: "2023-06-21"
+    version: "Fiche de suivi ARP : en commission, première lecture ; dernière audition (ministère du Transport) le 24/04/2024"
+    url: "https://www.arp.tn/loi/project/3937"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_code_aeronautique
+    titre: "Loi n° 99-58 du 29 juin 1999 portant promulgation du code de l'aéronautique civile"
+    type: LOI
+    numero: "99-58"
+    autorite_emettrice: "Parlement tunisien"
+    date_texte: "1999-06-29"
+    version: "Version publiée par le ministère du Transport (la page indique une signature le 24/06/1999 : écart à vérifier) ; aucune mention des aéronefs sans pilote"
+    url: "https://www.transport.tn/uploads/Loi/aeronacivile.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_decret_2000_150
+    titre: "Décret n° 2000-150 du 24 janvier 2000, fixant les indications et la signalisation routière"
+    type: DECRET
+    numero: "2000-150"
+    autorite_emettrice: "Président de la République"
+    date_texte: "2000-01-24"
+    publication_officielle: "JORT n° 8 du 28/01/2000, p. 197"
+    version: "Texte lu sur l'archive jort.tn (traduction française automatique ; le texte arabe fait foi)"
+    url: "https://jort.tn/view/journal-officiel/fr/2000/008/decret-2000-150/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_loi_2009_66
+    titre: "Loi n° 2009-66 du 12 août 2009, modifiant et complétant certaines dispositions du code de la route"
+    type: LOI
+    numero: "2009-66"
+    autorite_emettrice: "Parlement tunisien"
+    date_texte: "2009-08-12"
+    publication_officielle: "JORT n° 65 du 14/08/2009, p. 2343"
+    version: "Texte lu sur l'archive jort.tn (traduction française automatique ; le texte arabe fait foi)"
+    url: "https://jort.tn/view/journal-officiel/fr/2009/065/loi-2009-66/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL
+  - id: src_loi_2024_48
+    titre: "Loi n° 2024-48 du 9 décembre 2024 portant loi de finances pour l'année 2025"
+    type: LOI
+    numero: "2024-48"
+    autorite_emettrice: "Parlement tunisien"
+    date_texte: "2024-12-09"
+    publication_officielle: "JORT n° 149 du 10/12/2024, p. 3420"
+    version: "Publication vérifiée sur jort.tn ; art. 49 lu sur la copie de jibaya.tn ; date d'application de l'art. 49 et décret de reclassement non trouvés"
+    url: "https://jibaya.tn/wp-content/uploads/2024/12/Loi2024_48.pdf"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_SECONDAIRE
+    note: "Sommaire JORT : https://jort.tn/view/journal-officiel/fr/2024/149/loi-2024-48/"
+  - id: src_arrete_2000_cycles
+    titre: "Arrêté du ministre des Transports du 25 janvier 2000, relatif aux cycles et motocycles"
+    type: ARRETE
+    autorite_emettrice: "Ministre des Transports"
+    date_texte: "2000-01-25"
+    publication_officielle: "JORT n° 8 du 28/01/2000, p. 255 (arabe)"
+    version: "Texte arabe lu sur l'archive jort.tn"
+    url: "https://jort.tn/view/journal-officiel/ar/2000/008/arrete-2000-01-25-6/"
+    date_consultation: "2026-12-19"
+    statut: VERIFIE_OFFICIEL

@@ -1,0 +1,22 @@
+# RAKIB - A1 - Informations propres au déploiement, à remplir par l'équipe. RIEN n'est inventé : null = pas encore connu.
+#
+# mode: demonstration -> données fictives, jeux ouverts ou images réellement anonymes uniquement. L'écran le dit.
+# mode: pilote        -> usagers réels. Tant qu'un prérequis manque, l'agent refuse la collecte.
+mode: demonstration
+
+regions:
+  grand_tunis: &tunisie
+    champs:                         # remplacent les [CHAMPS] du texte de consentement
+      RESPONSABLE: null             # nom du responsable de traitement
+      ADRESSE_RESPONSABLE: null
+      CONTACT: null                 # adresse pour exercer ses droits
+      NUMERO_INPDP: null            # numéro réel de déclaration, jamais un numéro d'essai
+    traductions_relues: []          # ex. [ar] une fois le texte relu par un juriste arabophone
+    points_leves: {}                # ex. {PB1: "avis écrit de Me X du JJ/MM/AAAA"}
+    formalites_traitees: {}         # {"libellé exact de la formalité": "preuve, ou pourquoi elle ne s'applique pas"}
+  sfax: *tunisie
+  france:
+    champs: {RESPONSABLE: null, ADRESSE_RESPONSABLE: null, CONTACT: null, CONTACT_DPO: null}
+    traductions_relues: []
+    points_leves: {}
+    formalites_traitees: {}

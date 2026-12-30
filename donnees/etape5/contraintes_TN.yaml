@@ -1,0 +1,410 @@
+# RAKIB - Agent A1 - Étape 5 - Contraintes légales, région TN (données d'entrée du générateur)
+# Ce fichier est la SEULE partie propre à la région. Le générateur et le schéma sont génériques.
+# v0.2.0 (21/12/2026) : art. 31, 32-43, 53-54 vérifiés (texte INS) ; dossier équipe du 21/12 utilisé comme piste, pas comme source.
+# v0.3.0 (22/12/2026) : référentiel vidéoprotection et manuel de procédures INPDP lus (copies Conseil de l'Europe).
+# v0.4.0 (22/12/2026) : jeux de plaques de l'encadrante examinés (vraies plaques tunisiennes, origine non documentée).
+# v0.5.0 (25/12/2026) : refonte phase 5 : les 30 jours du référentiel vidéoprotection ne sont plus transposés ; plafond de conception 7 jours (base_juridique_TN RET-03).
+# Entrées : profil region_profile_TN.yaml v0.9.0 + inventaire_flux_A2-A5.yaml v0.1.0.
+# Règle de statut : une règle ne peut pas être plus vérifiée que sa meilleure source ;
+# une interprétation ou une application par analogie reste A_VERIFIER.
+profil: ../etape1/region_profile_TN.yaml
+version_contraintes: 0.6.0
+statut_document: PROVISOIRE
+location: null
+
+conservation:
+  - categorie: clip_ou_photo_sur_telephone_apres_envoi
+    agents: [A2]
+    donnees_personnelles: true
+    duree_max: {valeur: 0, unite: heures, declencheur: "accusé de réception du serveur A7"}
+    suppression: AUTOMATIQUE
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 45, 74"}]
+    note: "Destruction des données devenues inutiles. Déjà prévu par A2 ; le nettoyage automatique doit être terminé avant le pilote."
+  - categorie: clip_brut_non_floute_sur_serveur
+    agents: [A7]
+    donnees_personnelles: true
+    duree_max: {valeur: 0, unite: heures, declencheur: "fin du floutage de contrôle à la réception"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 45, 74"}]
+    note: "Choix de minimisation : aucune copie non floutée conservée. À revoir seulement si un avocat confirme un usage probatoire licite (voir point bloquant PB1)."
+  - categorie: clip_floute_et_metadonnees_signalement
+    agents: [A7, A6]
+    donnees_personnelles: true
+    duree_max: {valeur: 7, unite: jours, declencheur: "réception par le serveur A7"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements:
+      - {source_id: src_loi_2004_63, articles: "Art. 45 (destruction dès la finalité atteinte)"}
+    note: "Durée de CONCEPTION, pas un délai légal : le clip est supprimé dès que sa finalité est atteinte (signalement rejeté ou alerte émise), et au plus tard 7 jours après réception. Ce plafond est dimensionné sur le délai de validation humaine (un week-end + marge) et sera recalculé quand A7 aura mesuré ce délai. Les 30 jours du référentiel INPDP sur la vidéoprotection ne sont PAS transposés (référentiel propre aux caméras fixes). (v0.4.0 : 30 jours, abandonné le 25/12/2026.)"
+  - categorie: signalement_rejete_en_validation
+    agents: [A7]
+    donnees_personnelles: true
+    duree_max: {valeur: 0, unite: heures, declencheur: "décision de rejet"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 45"}]
+  - categorie: evenement_agrege_sans_image
+    agents: [A6, A7]
+    donnees_personnelles: false
+    duree_max: {valeur: null, unite: duree_projet, declencheur: "fin du projet"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+    note: "Type d'infraction, tronçon, heure arrondie, sans image ni identifiant : non personnel si l'agrégation est respectée."
+  - categorie: journaux_acces_et_audit
+    agents: [A7]
+    donnees_personnelles: true
+    duree_max: {valeur: null, unite: jours, declencheur: "création de l'entrée"}
+    suppression: AUTOMATIQUE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_decret_loi_2023_17, articles: "Art. 6, 20"}]
+    note: "Durée à fixer avec A7 (A7 pas encore interrogé). Aucune durée chiffrée trouvée dans les textes."
+  - categorie: images_drone_jeux_ouverts
+    agents: [A3]
+    donnees_personnelles: true
+    duree_max: {valeur: null, unite: duree_projet, declencheur: "fin du projet"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 45"}]
+    note: "Dans la limite des licences des jeux de données (non vérifiées). Stockage chiffré, accès réservé à l'équipe A3."
+  - categorie: jeux_images_plaques_reels_entrainement
+    agents: [A2, A3]
+    donnees_personnelles: true
+    duree_max: {valeur: null, unite: duree_projet, declencheur: "fin du projet"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 45"}]
+    note: "Images de rue et recadrages montrant de vraies plaques tunisiennes, numéros écrits dans les noms de fichiers et les annotations ; origine et accord des personnes non documentés. Une seule copie, accès restreint à l'équipe, jamais dans Git ni dans un dossier partagé, suppression en fin de projet. Pour l'entraînement à la détection (floutage), renommer les fichiers sans le numéro."
+  - categorie: fichiers_bruts_accidents
+    agents: [A4]
+    donnees_personnelles: false
+    duree_max: {valeur: 0, unite: jours, declencheur: "validation du nettoyage"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+    note: "Proposition d'A4 reprise. Vérifié le 21/12/2026 sur onsr.nat.tn : les fichiers XML (dataXml/<type><année>.xml, 2000 à 2026) sont des totaux annuels par gouvernorat, cause, heure, mois, type de route et usager impliqué, sans ligne par accident ni donnée sur des personnes. Aucune licence ni condition de réutilisation affichée (A_VERIFIER auprès de l'ONSR)."
+  - categorie: cache_meteo
+    agents: [A5]
+    donnees_personnelles: false
+    duree_max: {valeur: null, unite: duree_projet, declencheur: "fin du projet"}
+    suppression: MANUELLE
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+    note: "Données non personnelles : pas de limite légale identifiée."
+
+floutage:
+  obligatoire: true
+  cibles: [visages, plaques]
+  etapes:
+    - {agent: A2, moment: "sur le téléphone, avant tout envoi", role: PRINCIPAL}
+    - {agent: A7, moment: "au serveur, à la réception, avant tout stockage ou affichage", role: CONTROLE}
+    - {agent: A3, moment: "dans le pipeline, avant tout envoi à A7 ou affichage", role: PRINCIPAL}
+  brut_non_floute: {conservation_autorisee: false, note: "Voir conservation.clip_brut_non_floute_sur_serveur."}
+  taux_erreur_max: null
+  statut: A_VERIFIER
+  nature: CHOIX_A1
+  fondements:
+    - {source_id: src_loi_2004_63, articles: "Art. 69 à 74 (vidéosurveillance)"}
+    - {source_id: src_inpdp_referentiel_video, articles: "Caméras portées : informer, sécuriser"}
+  note: "Aucun texte n'impose explicitement le floutage des vidéos citoyennes ; c'est la mesure retenue par A1 pour limiter le traitement de données identifiantes (et de données d'infraction). Les mineurs sont couverts par le floutage des visages, sans exception. Taux d'erreur maximal à fixer après mesure par A2 et A3."
+
+infractions_signalables:
+  statut_juridique_signalement:
+    valeur: INFORMATION_DE_RISQUE
+    statut: VERIFIE_OFFICIEL
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_code_route_99_71, articles: "Art. 100"}]
+    note: "Seuls les agents listés à l'art. 100 constatent les infractions. Un signalement RAKIB n'est ni un procès-verbal ni une dénonciation nominative : c'est une information de risque sur un lieu."
+  liste:
+    - code: stationnement_trottoir_passage_pieton
+      libelle: {fr: "Stationnement sur trottoir ou passage piéton", ar: "الوقوف على الرصيف أو على ممر الراجلين"}
+      qualification: CONTRAVENTION
+      sanction: "Contravention n° 52 a (décret 2010-262) ; montant selon les 3 catégories de la loi 2024-48 (reclassement à vérifier)"
+      signalable_mvp: true
+      agents: [A2, A3]
+      conditions: ["plaques floutées avant envoi", "aucune identification du conducteur", "signalement validé par un humain avant toute alerte"]
+      statut: VERIFIE_OFFICIEL
+      nature: OBLIGATION_LEGALE
+      fondements:
+        - {source_id: src_decret_2000_151, articles: "Art. 21"}
+        - {source_id: src_decret_2010_262, articles: "Ligne 52 a"}
+    - code: franchissement_feu_rouge
+      libelle: {fr: "Franchissement de feu rouge", ar: "عدم احترام الضوء الأحمر"}
+      qualification: DELIT
+      sanction: "Délit, amende de 100 à 200 DT (code de la route art. 85, point 1)"
+      signalable_mvp: true
+      agents: [A3]
+      conditions: ["à partir des images drone de jeux ouverts uniquement pour le MVP", "aucune identification du conducteur", "délit : risque fort au regard de l'art. 13 de la LO 2004-63, voir PB1"]
+      statut: VERIFIE_OFFICIEL
+      nature: OBLIGATION_LEGALE
+      fondements:
+        - {source_id: src_code_route_99_71, articles: "Art. 85, point 1"}
+        - {source_id: src_loi_2009_66, articles: "modification de l'art. 85"}
+        - {source_id: src_decret_2000_150, articles: "Art. 5"}
+    - code: non_respect_priorite_pieton
+      libelle: {fr: "Non-respect de la priorité au piéton", ar: "عدم إعطاء الأولوية للراجلين"}
+      qualification: CONTRAVENTION
+      sanction: "Contravention n° 39 c (décret 2010-262)"
+      signalable_mvp: false
+      agents: [A2]
+      conditions: ["hors MVP : détection difficile à fiabiliser", "à réactiver après validation de l'encadrement"]
+      statut: VERIFIE_OFFICIEL
+      nature: OBLIGATION_LEGALE
+      fondements:
+        - {source_id: src_code_route_99_71, articles: "Art. 26 (dernier alinéa)"}
+        - {source_id: src_decret_2010_262, articles: "Ligne 39 c"}
+    - code: non_port_casque_deux_roues
+      libelle: {fr: "Non-port du casque à deux-roues", ar: "عدم ارتداء الخوذة على الدراجة"}
+      qualification: CONTRAVENTION
+      sanction: "Contravention n° 88 (décret 2010-262)"
+      signalable_mvp: false
+      agents: [A2]
+      conditions: ["hors MVP : vise directement une personne identifiable", "à réactiver après avis d'un avocat"]
+      statut: VERIFIE_SECONDAIRE
+      nature: OBLIGATION_LEGALE
+      fondements:
+        - {source_id: src_code_route_99_71, articles: "Art. 73"}
+        - {source_id: src_decret_2010_262, articles: "Ligne 88"}
+        - {source_id: src_arrete_2000_cycles, articles: "Art. 9"}
+
+consentement:
+  requis: true
+  forme: "exprès et écrit : case à cocher non pré-cochée + bouton « J'accepte », horodaté et versionné (écrit électronique)"
+  moment: "au premier lancement, avant toute capture ; à nouveau à chaque nouvelle version du texte"
+  langues: [ar, fr]
+  version_texte: "1.1-provisoire"
+  champs_a_completer: ["[RESPONSABLE]", "[ADRESSE_RESPONSABLE]", "[CONTACT]", "[NUMERO_INPDP]"]
+  informations_obligatoires:
+    - {element: "nature des données", couvert_par: "point 1"}
+    - {element: "finalités", couvert_par: "point 3"}
+    - {element: "caractère facultatif de la participation et conséquence d'un refus", couvert_par: "point 7"}
+    - {element: "destinataires et leur domicile", couvert_par: "point 4"}
+    - {element: "identité et domicile du responsable", couvert_par: "pied de texte"}
+    - {element: "droit d'accès", couvert_par: "point 6"}
+    - {element: "droit de retirer le consentement à tout moment", couvert_par: "point 6"}
+    - {element: "droit d'opposition", couvert_par: "point 6"}
+    - {element: "durée de conservation", couvert_par: "point 4"}
+    - {element: "résumé des mesures de sécurité", couvert_par: "point 2"}
+    - {element: "pays de destination en cas de transfert", couvert_par: "point 4 (aucun transfert)"}
+  texte:
+    fr: |
+      RAKIB – Information et consentement (version 1.1, provisoire)
+      RAKIB est une application de sécurité routière développée dans le cadre d'un projet étudiant de l'École Polytechnique de Tunisie. Lisez ce qui suit avant de l'utiliser.
+      1. Ce que nous collectons. Quand vous faites un signalement : un clip vidéo de 20 secondes au plus ou une photo, la position GPS, l'heure et le type de situation détectée. Aucun son, aucun nom, aucun numéro de téléphone. Votre appareil est représenté par un identifiant aléatoire.
+      2. Floutage. Les visages et les plaques d'immatriculation sont floutés sur votre téléphone avant l'envoi, puis contrôlés sur notre serveur. Aucune image non floutée n'est conservée. Les échanges sont chiffrés et l'accès au serveur est réservé à l'équipe du projet.
+      3. À quoi cela sert. À repérer les situations dangereuses et à prévenir les usagers. Votre signalement n'est pas un procès-verbal : seuls les agents habilités peuvent constater une infraction.
+      4. Où vont vos données. Uniquement sur le serveur du projet, hébergé en Tunisie, et à l'équipe RAKIB de l'EPT. Aucun transfert hors de Tunisie, aucun autre destinataire. Les clips sont supprimés dès qu'ils ne sont plus utiles, au plus tard 7 jours après leur réception, et immédiatement s'ils sont rejetés.
+      5. Votre sécurité et votre responsabilité. Ne filmez jamais en conduisant : l'application bloque la capture si vous êtes au volant. Un signalement faux ou malveillant peut engager votre responsabilité.
+      6. Vos droits. Vous pouvez retirer votre accord à tout moment dans Réglages : les clips en attente ne seront alors pas envoyés. Vous avez un droit d'accès, de rectification et d'opposition, et vous pouvez demander la suppression de vos signalements à : [CONTACT].
+      7. Participation facultative. L'utilisation de RAKIB est libre. Si vous refusez, vous pouvez consulter la carte et les alertes, mais vous ne pouvez pas envoyer de signalement.
+      Responsable du traitement : [RESPONSABLE], [ADRESSE_RESPONSABLE]. Déclaration auprès de l'INPDP : [NUMERO_INPDP].
+      ☐ J'ai lu ces informations et j'accepte que mes signalements soient traités ainsi.
+    ar: |
+      رقيب – إعلام وموافقة (النسخة 1.1، مؤقتة)
+      رقيب تطبيقة للسلامة المرورية تم تطويرها في إطار مشروع طلابي بالمدرسة التونسية للتقنيات. يرجى قراءة ما يلي قبل استعمالها.
+      1. ما نجمعه. عند القيام بإشعار: مقطع فيديو لا يتجاوز 20 ثانية أو صورة، والموقع الجغرافي (GPS)، والتوقيت، ونوع الوضعية المرصودة. لا صوت، ولا اسم، ولا رقم هاتف. يُمثَّل جهازك بمعرّف عشوائي.
+      2. التمويه. يتم تمويه الوجوه ولوحات الترقيم على هاتفك قبل الإرسال، ثم يتم التثبت منها على الخادم. لا يتم الاحتفاظ بأي صورة غير مموّهة. المبادلات مشفّرة والنفاذ إلى الخادم مقتصر على فريق المشروع.
+      3. الغاية. رصد الوضعيات الخطرة وتنبيه مستعملي الطريق. إشعارك ليس محضرًا: وحدهم الأعوان المؤهلون قانونًا يمكنهم معاينة المخالفات.
+      4. أين تُحفظ معطياتك. على خادم المشروع فقط، وهو مستضاف في تونس، ولدى فريق رقيب بالمدرسة التونسية للتقنيات. لا تُحال المعطيات خارج تونس ولا إلى أي طرف آخر. تُحذف المقاطع عند انتفاء الحاجة إليها، وفي أجل أقصاه 7 أيام من تاريخ استلامها، وفورًا إذا تم رفضها.
+      5. سلامتك ومسؤوليتك. لا تصوّر أبدًا وأنت تقود: التطبيقة تمنع التصوير إذا كنت أنت السائق. الإشعار الكاذب أو الكيدي قد يرتّب مسؤوليتك.
+      6. حقوقك. يمكنك سحب موافقتك في أي وقت من الإعدادات، وعندها لن تُرسل المقاطع التي في الانتظار. لك حق النفاذ والتصحيح والاعتراض، ويمكنك طلب حذف إشعاراتك عبر: [CONTACT].
+      7. المشاركة اختيارية. استعمال رقيب حرّ. إذا رفضت، يمكنك الاطلاع على الخريطة والتنبيهات، لكن لا يمكنك إرسال إشعار.
+      المسؤول عن المعالجة: [RESPONSABLE]، [ADRESSE_RESPONSABLE]. التصريح لدى الهيئة الوطنية لحماية المعطيات الشخصية: [NUMERO_INPDP].
+      ☐ اطّلعت على هذه المعلومات وأوافق على معالجة إشعاراتي على هذا النحو.
+  statut_traduction: {ar: "BROUILLON : à faire relire par un arabophone juriste"}
+  retrait:
+    possible: true
+    effets: ["capture bloquée", "clips en attente supprimés sans être envoyés", "données locales effacées sur demande (« Oublier cet appareil »)"]
+  statut: VERIFIE_SECONDAIRE
+  nature: OBLIGATION_LEGALE
+  fondements:
+    - {source_id: src_loi_2004_63, articles: "Art. 27 (consentement exprès et écrit, retrait à tout moment), art. 31 (information préalable)"}
+    - {source_id: src_loi_2000_83, articles: "Art. 1 al. 3, art. 4 (écrit électronique)"}
+  note: "Le recours à une case cochée comme « écrit » électronique est une interprétation : à confirmer. Le texte couvre les 11 éléments d'information de l'art. 31 (voir informations_obligatoires). Délai et forme exacts de l'information préalable : à confirmer par l'avocat."
+
+diffusion_alertes:
+  niveaux: [vigilance, eleve, critique]
+  destinataires_autorises: ["utilisateurs de l'application RAKIB situés dans la zone ou sur l'itinéraire concerné"]
+  destinataires_interdits: ["publication publique hors application (réseaux sociaux, site ouvert)", "autorités : aucun canal légal identifié pour le MVP"]
+  contenu_autorise: ["type de risque", "tronçon ou maille", "niveau", "heure arrondie", "causes principales", "niveau de confiance"]
+  contenu_interdit: ["image ou vidéo, même floutée", "plaque d'immatriculation", "identifiant de l'appareil auteur du signalement", "position GPS exacte de l'auteur"]
+  precision_localisation: "tronçon ou maille, jamais la position exacte de l'auteur"
+  explication_obligatoire: true
+  validation_humaine: {requise_pour: "toute alerte issue d'un signalement citoyen ou drone", delai_max: null}
+  statut: A_VERIFIER
+  nature: CHOIX_A1
+  fondements:
+    - {source_id: src_loi_2004_63, articles: "Art. 73 (communication des enregistrements limitée)"}
+    - {source_id: src_code_route_99_71, articles: "Art. 100"}
+    - {source_id: src_cdc_rakib, articles: "Section 9 : explicabilité ; A7 : niveaux d'alerte"}
+  note: "La transmission aux autorités reste exclue tant qu'un avocat n'a pas confirmé un canal légal (critère VD2)."
+
+hebergement_transferts:
+  pays_hebergement: TN
+  transfert_etranger: AUTORISATION_PREALABLE
+  services_tiers:
+    - {agent: A2, service: "Services Google Play (localisation)", pays: "A_VERIFIER", donnees: "position de l'appareil traitée par le système Android", statut: A_VERIFIER, action: "vérifier si la localisation peut être obtenue sans envoi à Google (GPS seul)"}
+    - {agent: A2, service: "Tuiles OpenStreetMap", pays: "A_VERIFIER", donnees: "adresse IP et zone consultée", statut: A_VERIFIER, action: "envisager un serveur de tuiles hébergé par A7"}
+    - {agent: A5, service: "Open-Meteo", pays: "CH (siège ; serveurs A_VERIFIER)", donnees: "coordonnées des chefs-lieux, aucune donnée d'usager", statut: A_VERIFIER, action: "mention « Weather data by Open-Meteo.com » ; revoir la licence si le pilote devient commercial"}
+  statut: VERIFIE_SECONDAIRE
+  nature: OBLIGATION_LEGALE
+  fondements: [{source_id: src_loi_2004_63, articles: "Art. 50 à 52"}]
+  note: "Hébergement en Tunisie confirmé par l'équipe (hypothèse H5). Tout transfert de données personnelles hors de Tunisie exige l'autorisation de l'INPDP."
+
+donnees_interdites:
+  - donnee: "enregistrement sonore"
+    agents: [A2, A3]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 71, 87"}, {source_id: src_inpdp_referentiel_video, articles: "p. 22-23 : aucune dérogation accordée"}]
+    note: "L'art. 71 vise la vidéosurveillance ; appliqué ici par prudence (sanction art. 87 : jusqu'à 2 ans et 10 000 DT). A2 n'enregistre déjà pas le son."
+  - donnee: "identité civile de l'auteur (nom, CIN, téléphone, e-mail)"
+    agents: [A2, A7]
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+    note: "Minimisation. Déjà respecté par A2."
+  - donnee: "identification du conducteur ou du propriétaire d'un véhicule filmé, y compris la lecture automatique (OCR) du numéro de plaque"
+    agents: [A2, A3, A6, A7]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 13, 87"}]
+    note: "Le modèle de DÉTECTION de plaques sert au floutage et reste permis. Le modèle de RECONNAISSANCE des numéros (task_plate_recognition) ne doit pas être intégré à RAKIB tant qu'un avocat n'a pas validé le cadre (PB1)."
+  - donnee: "données personnelles RÉELLES relatives à des infractions (vidéos réelles non anonymisées, plaques, conducteurs), tant qu'un avocat n'a pas validé le cadre et que les autorisations ne sont pas obtenues"
+    agents: [A2, A3, A6, A7]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 13, 53, 54, 87"}]
+    note: "Les étapes de développement et de test (y compris l'étape 6) n'utilisent que des données fictives, des jeux ouverts ou des données réellement anonymes."
+  - donnee: "contacts, micro, localisation en arrière-plan"
+    agents: [A2]
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+
+droits_personnes:
+  - exigence: "Le retrait du consentement bloque immédiatement l'envoi des clips en attente (défaut A2 à corriger avant le pilote)"
+    agents: [A2]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 27 et suivants"}]
+  - exigence: "Un signalement déjà envoyé peut être consulté, rectifié ou supprimé à la demande de son auteur, et une personne filmée peut s'y opposer"
+    agents: [A2, A7]
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 21, 32 à 38 (accès), 39 et 40 (rectification), 42 et 43 (opposition)"}]
+  - exigence: "Un contact unique est affiché dans l'application pour l'exercice des droits"
+    agents: [A2, A7]
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: []
+
+anonymisation_statistiques:
+  regles: ["suppression des identifiants directs à l'ingestion", "âge en tranches", "position recalée sur tronçon ou maille", "heure arrondie à l'heure", "masquage des cellules de moins de 5 accidents dans les sorties publiques"]
+  seuil_cellule_min: 5
+  agents: [A4, A6]
+  statut: A_VERIFIER
+  nature: CHOIX_A1
+  fondements: []
+  note: "Proposition d'A4 reprise telle quelle. Aucun seuil légal trouvé."
+
+formalites:
+  - formalite: "Déclaration préalable du traitement auprès de l'INPDP"
+    avant: "toute collecte réelle auprès du public (pilote)"
+    statut: VERIFIE_OFFICIEL
+    nature: OBLIGATION_LEGALE
+    fondements:
+      - {source_id: src_loi_2004_63, articles: "Art. 7"}
+      - {source_id: src_decret_2007_3004, articles: "Art. 1 à 5"}
+      - {source_id: src_inpdp_manuel_procedures, articles: "formulaire II.1"}
+    note: "Déposer au moins un mois avant le pilote : la déclaration est réputée acceptée si l'INPDP ne s'y oppose pas dans le mois."
+  - formalite: "Autorisation INPDP si le dispositif est qualifié de vidéosurveillance"
+    avant: "pilote"
+    statut: A_VERIFIER
+    nature: OBLIGATION_LEGALE
+    fondements:
+      - {source_id: src_loi_2004_63, articles: "Art. 69"}
+      - {source_id: src_decret_2007_3004, articles: "Art. 10, 12"}
+      - {source_id: src_inpdp_manuel_procedures, articles: "formulaire II.3"}
+      - {source_id: src_inpdp_referentiel_video, articles: "p. 25-26"}
+    note: "Si elle s'applique : formulaire II.3 (finalité, lieux, information du public, droits d'accès, durée de conservation), décision en un mois, silence = refus. Le statut reste A_VERIFIER car le référentiel ne traite pas des vidéos de smartphones : la qualification est à faire trancher par un avocat ou par l'INPDP. Ne jamais inventer de numéro d'autorisation."
+  - formalite: "Avis écrit d'un avocat sur l'art. 13 et sur la qualification du dispositif"
+    avant: "tout pilote réel avec des usagers"
+    statut: VERIFIE_SECONDAIRE
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 13, 53, 54"}]
+    note: "Un avis favorable ne remplace pas les autorisations INPDP."
+  - formalite: "Audit de sécurité si RAKIB est rattaché à un opérateur soumis au décret-loi cybersécurité"
+    avant: "déploiement"
+    statut: A_VERIFIER
+    nature: OBLIGATION_LEGALE
+    fondements: [{source_id: src_decret_loi_2023_17, articles: "Art. 6"}]
+
+points_bloquants:
+  - id: PB1
+    description: "Traitement de données relatives aux infractions par un acteur privé. L'art. 13 l'interdit en principe ; la dérogation des art. 53 et 54 ne vise que les autorités et établissements publics et ne s'étend pas à RAKIB."
+    impact: BLOQUANT_POTENTIEL
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 13, 53, 54, 87"}]
+    action: "Développement et tests sur données fictives, ouvertes ou réellement anonymes uniquement. Floutage des plaques avant envoi, aucune identification, signalement traité comme information de risque sur un lieu. Avis écrit d'un avocat avant tout pilote réel ; piste à explorer : un portage du pilote par une autorité publique (art. 53)."
+  - id: PB2
+    description: "Aucun canal légal pour transmettre un signalement aux autorités"
+    impact: FORT
+    fondements: [{source_id: src_code_route_99_71, articles: "Art. 100"}]
+    action: "Aucune transmission aux autorités dans le MVP ; à explorer par convention avec le ministère de l'Intérieur."
+  - id: PB3
+    description: "Pas de régime publié pour les drones civils"
+    impact: MOYEN
+    fondements: [{source_id: src_code_aeronautique, articles: "silence sur les drones ; art. 75"}, {source_id: src_lf_2026, articles: "Art. 105 (drones agricoles)"}]
+    action: "Aucun vol réel pendant le MVP (confirmé par A3)."
+
+# ---------- Extension PROVISOIRE A1 (v0.1, 25/12/2026) : non prévue par le contrat d'interface commun ----------
+# Schéma : extension_provisoire_a1.schema.json. À faire valider par l'équipe A7 avant intégration au contrat.
+# Règle générale : tout contexte non listé comme autorisé est INTERDIT (comportement restrictif par défaut).
+extension_provisoire_a1:
+  version_extension: "0.1"
+  statut_contrat: PROVISOIRE_NON_ADOPTE
+  comportement_par_defaut: INTERDIT
+  conditions_captation:
+    contextes_autorises: [PIETON, PASSAGER_CONFIRME]
+    contextes_interdits: [CONDUCTEUR, CONDUCTEUR_DEUX_ROUES, CONTEXTE_INCERTAIN]
+    vitesse_max_pieton_kmh: 8
+    confirmation_passager: "déclaration explicite à chaque capture, refusée si l'appareil est fixé sur un support de conduite ou relié en Bluetooth à un véhicule seul (règle de conception)"
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements:
+      - {source_id: src_decret_2010_262, articles: "Contravention n° 16 (usage du téléphone en conduisant)"}
+      - {source_id: src_cdc_rakib, articles: "A2 : capture réservée aux non-conducteurs"}
+    note: "L'interdiction du téléphone au volant est légale ; les seuils de détection (vitesse, support) sont des choix A1 à calibrer avec A2."
+  trajets_habituels:
+    calcul: SUR_TELEPHONE_UNIQUEMENT
+    envoi_serveur: false
+    conservation_telephone: "effaçable par l'utilisateur à tout moment"
+    statut: VERIFIE_SECONDAIRE
+    nature: CHOIX_A1
+    fondements: [{source_id: src_loi_2004_63, articles: "Art. 10 et 11 (finalité, proportionnalité)"}]
+  validation_humaine:
+    requise_pour: [SIGNALEMENT_CITOYEN, ALERTE_ISSUE_DE_SIGNALEMENT, DETECTION_DRONE]
+    non_requise_pour: [ALERTE_METEO_A5, CARTE_AGREGEE_A4]
+    sanction_automatique: INTERDITE
+    statut: VERIFIE_SECONDAIRE
+    nature: CHOIX_A1
+    fondements: [{source_id: src_code_route_99_71, articles: "Art. 100 (seuls les agents habilités constatent)"}]
+  donnees_drone:
+    vol_reel: INTERDIT
+    rejeu_videos_enregistrees: AUTORISE_SI_LICENCE_VERIFIEE
+    jeux_ouverts_licence_non_verifiee: INTERDIT
+    statut: A_VERIFIER
+    nature: CHOIX_A1
+    fondements: [{source_id: src_code_aeronautique, articles: "silence sur les drones civils"}]

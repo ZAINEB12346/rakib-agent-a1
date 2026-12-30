@@ -1,0 +1,5 @@
+PyYAML==6.0.3
+jsonschema==4.26.0
+fastapi==0.170.5
+uvicorn==0.55.0
+paho-mqtt==2.2.0

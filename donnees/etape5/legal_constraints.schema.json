@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rakib.ept/schemas/legal_constraints/1.0.0",
+  "title": "RAKIB - message legal_constraints publié par l'agent A1",
+  "description": "Schéma générique, identique pour toutes les régions. Enveloppe conforme au contrat d'interface (section 7 du cahier des charges) ; le contenu (payload) porte les contraintes lisibles par machine : conservation, floutage, infractions signalables, consentement, diffusion des alertes. Aide à la décision, à valider par un avocat.",
+  "type": "object",
+  "required": ["schema_version", "message_id", "type", "source_agent", "timestamp_utc", "location", "payload", "confidence", "correlation_id", "region_profile"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "message_id": {"type": "string", "format": "uuid"},
+    "type": {"const": "legal_constraints"},
+    "source_agent": {"const": "A1"},
+    "timestamp_utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "location": {
+      "description": "Zone d'application (WGS84). Null si la contrainte vaut pour toute la région.",
+      "type": ["object", "null"],
+      "properties": {"lat": {"type": "number"}, "lon": {"type": "number"}, "zone": {"type": "string"}}
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1, "description": "Part des valeurs vérifiées (VERIFIE_*) sur l'ensemble des valeurs sourcées."},
+    "correlation_id": {"type": "string", "format": "uuid"},
+    "context": {"type": "object"},
+    "region_profile": {"type": "string"},
+    "payload": {"$ref": "#/$defs/payload"}
+  },
+  "$defs": {
+    "statut": {"enum": ["VERIFIE_OFFICIEL", "VERIFIE_SECONDAIRE", "A_VERIFIER"]},
+    "nature": {
+      "description": "OBLIGATION_LEGALE : découle directement d'un texte. CHOIX_A1 : mesure de prudence ou d'interprétation retenue par A1 en l'absence de règle précise.",
+      "enum": ["OBLIGATION_LEGALE", "CHOIX_A1"]
+    },
+    "fondement": {
+      "type": "object",
+      "required": ["source_id"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^src_"},
+        "articles": {"type": "string"}
+      }
+    },
+    "regle": {
+      "description": "Toute valeur consommée par un agent est une règle sourcée.",
+      "type": "object",
+      "required": ["statut", "nature", "fondements"],
+      "properties": {
+        "statut": {"$ref": "#/$defs/statut"},
+        "nature": {"$ref": "#/$defs/nature"},
+        "fondements": {"type": "array", "items": {"$ref": "#/$defs/fondement"}},
+        "note": {"type": "string"}
+      }
+    },
+    "duree": {
+      "type": "object",
+      "required": ["valeur", "unite"],
+      "additionalProperties": false,
+      "properties": {
+        "valeur": {"type": ["integer", "null"], "minimum": 0, "description": "0 = suppression immédiate après l'usage indiqué ; null = non fixée (statut A_VERIFIER obligatoire)."},
+        "unite": {"enum": ["heures", "jours", "mois", "duree_projet"]},
+        "declencheur": {"type": "string", "description": "Point de départ : capture, réception serveur, validation, fin du projet…"}
+      }
+    },
+    "texte_multilingue": {
+      "type": "object",
+      "description": "Clés = codes de langue ISO 639-1 listés dans le profil (identite.langues.consentement).",
+      "patternProperties": {"^[a-z]{2}$": {"type": "string", "minLength": 1}},
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": ["region", "version_contraintes", "statut_document", "avertissement", "conservation", "floutage", "infractions_signalables", "consentement", "diffusion_alertes", "hebergement_transferts", "donnees_interdites", "droits_personnes", "formalites", "points_bloquants", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "type": "object",
+          "required": ["code", "profil_id", "profil_version"],
+          "properties": {
+            "code": {"type": "string", "pattern": "^[A-Z]{2}$"},
+            "profil_id": {"type": "string"},
+            "profil_version": {"type": "string"},
+            "zone_pilote": {"type": "string"},
+            "fuseau_horaire": {"type": "string"}
+          }
+        },
+        "version_contraintes": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "statut_document": {"enum": ["PROVISOIRE", "VALIDE_EQUIPE", "VALIDE_AVOCAT"]},
+        "avertissement": {"type": "string", "minLength": 20},
+        "conservation": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "allOf": [{"$ref": "#/$defs/regle"}],
+            "type": "object",
+            "required": ["categorie", "agents", "duree_max", "suppression"],
+            "properties": {
+              "categorie": {"type": "string"},
+              "agents": {"type": "array", "items": {"pattern": "^A[1-7]$"}},
+              "donnees_personnelles": {"type": "boolean"},
+              "duree_max": {"$ref": "#/$defs/duree"},
+              "suppression": {"enum": ["AUTOMATIQUE", "MANUELLE"]},
+              "statut": true, "nature": true, "fondements": true, "note": true
+            },
+            "additionalProperties": false
+          }
+        },
+        "floutage": {
+          "allOf": [{"$ref": "#/$defs/regle"}],
+          "type": "object",
+          "required": ["obligatoire", "cibles", "etapes", "brut_non_floute"],
+          "properties": {
+            "obligatoire": {"type": "boolean"},
+            "cibles": {"type": "array", "items": {"enum": ["visages", "plaques", "corps_entiers", "ecrans_et_documents"]}},
+            "etapes": {"type": "array", "items": {"type": "object", "required": ["agent", "moment"], "properties": {"agent": {"pattern": "^A[1-7]$"}, "moment": {"type": "string"}, "role": {"enum": ["PRINCIPAL", "CONTROLE"]}}}},
+            "brut_non_floute": {"type": "object", "required": ["conservation_autorisee"], "properties": {"conservation_autorisee": {"type": "boolean"}, "note": {"type": "string"}}},
+            "taux_erreur_max": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "statut": true, "nature": true, "fondements": true, "note": true
+          },
+          "additionalProperties": false
+        },
+        "infractions_signalables": {
+          "type": "object",
+          "required": ["statut_juridique_signalement", "liste"],
+          "properties": {
+            "statut_juridique_signalement": {"allOf": [{"$ref": "#/$defs/regle"}], "type": "object", "required": ["valeur"], "properties": {"valeur": {"enum": ["CONSTAT", "PREUVE", "INFORMATION_DE_RISQUE"]}}},
+            "liste": {
+              "type": "array",
+              "items": {
+                "allOf": [{"$ref": "#/$defs/regle"}],
+                "type": "object",
+                "required": ["code", "libelle", "qualification", "signalable_mvp", "agents"],
+                "properties": {
+                  "code": {"type": "string", "pattern": "^[a-z_]+$"},
+                  "libelle": {"$ref": "#/$defs/texte_multilingue"},
+                  "qualification": {"enum": ["CONTRAVENTION", "DELIT", "A_VERIFIER"]},
+                  "sanction": {"type": "string"},
+                  "signalable_mvp": {"type": "boolean"},
+                  "agents": {"type": "array", "items": {"pattern": "^A[1-7]$"}},
+                  "conditions": {"type": "array", "items": {"type": "string"}}
+                }
+              }
+            }
+          }
+        },
+        "consentement": {
+          "allOf": [{"$ref": "#/$defs/regle"}],
+          "type": "object",
+          "required": ["requis", "forme", "moment", "langues", "version_texte", "texte", "retrait"],
+          "properties": {
+            "requis": {"type": "boolean"},
+            "forme": {"type": "string"},
+            "moment": {"type": "string"},
+            "langues": {"type": "array", "items": {"pattern": "^[a-z]{2}$"}, "minItems": 1},
+            "version_texte": {"type": "string"},
+            "texte": {"$ref": "#/$defs/texte_multilingue"},
+            "champs_a_completer": {"type": "array", "items": {"type": "string"}},
+            "retrait": {"type": "object", "required": ["possible", "effets"], "properties": {"possible": {"type": "boolean"}, "effets": {"type": "array", "items": {"type": "string"}}}},
+            "statut_traduction": {"type": "object"}
+          }
+        },
+        "diffusion_alertes": {
+          "allOf": [{"$ref": "#/$defs/regle"}],
+          "type": "object",
+          "required": ["niveaux", "destinataires_autorises", "contenu_autorise", "contenu_interdit", "explication_obligatoire"],
+          "properties": {
+            "niveaux": {"type": "array", "items": {"enum": ["vigilance", "eleve", "critique"]}},
+            "destinataires_autorises": {"type": "array", "items": {"type": "string"}},
+            "destinataires_interdits": {"type": "array", "items": {"type": "string"}},
+            "contenu_autorise": {"type": "array", "items": {"type": "string"}},
+            "contenu_interdit": {"type": "array", "items": {"type": "string"}},
+            "precision_localisation": {"type": "string"},
+            "explication_obligatoire": {"type": "boolean"},
+            "validation_humaine": {"type": "object"}
+          }
+        },
+        "hebergement_transferts": {
+          "allOf": [{"$ref": "#/$defs/regle"}],
+          "type": "object",
+          "required": ["pays_hebergement", "transfert_etranger"],
+          "properties": {
+            "pays_hebergement": {"type": "string", "pattern": "^[A-Z]{2}$"},
+            "transfert_etranger": {"enum": ["INTERDIT", "AUTORISATION_PREALABLE", "GARANTIES_REQUISES", "LIBRE"]},
+            "services_tiers": {"type": "array", "items": {"type": "object", "required": ["agent", "service", "statut"], "properties": {"agent": {"type": "string"}, "service": {"type": "string"}, "pays": {"type": "string"}, "donnees": {"type": "string"}, "statut": {"$ref": "#/$defs/statut"}, "action": {"type": "string"}}}}
+          }
+        },
+        "donnees_interdites": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/regle"}], "type": "object", "required": ["donnee"], "properties": {"donnee": {"type": "string"}, "agents": {"type": "array"}}}},
+        "droits_personnes": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/regle"}], "type": "object", "required": ["exigence", "agents"], "properties": {"exigence": {"type": "string"}, "agents": {"type": "array"}}}},
+        "anonymisation_statistiques": {"allOf": [{"$ref": "#/$defs/regle"}], "type": "object"},
+        "formalites": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/regle"}], "type": "object", "required": ["formalite", "avant"], "properties": {"formalite": {"type": "string"}, "avant": {"type": "string"}}}},
+        "points_bloquants": {"type": "array", "items": {"type": "object", "required": ["id", "description", "impact", "action"], "properties": {"id": {"type": "string"}, "description": {"type": "string"}, "impact": {"enum": ["BLOQUANT_POTENTIEL", "FORT", "MOYEN", "FAIBLE"]}, "fondements": {"type": "array", "items": {"$ref": "#/$defs/fondement"}}, "action": {"type": "string"}}}},
+        "sources": {
+          "type": "array", "minItems": 1,
+          "items": {"type": "object", "required": ["id", "titre", "date_texte", "version", "statut"], "properties": {"id": {"type": "string"}, "titre": {"type": "string"}, "type": {"type": "string"}, "date_texte": {"type": "string"}, "publication_officielle": {"type": "string"}, "version": {"type": "string"}, "url": {"type": "string"}, "date_consultation": {"type": "string"}, "statut": {"$ref": "#/$defs/statut"}}}
+        }
+      }
+    }
+  }
+}

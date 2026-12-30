@@ -1,0 +1,13 @@
+# Service A1 à reprendre dans le docker-compose commun de RAKIB.
+# Le port n'est ouvert que sur la machine locale : dans le système intégré, seul A7 appelle A1.
+services:
+  a1:
+    build: .
+    image: rakib-a1:1.0.0
+    env_file: .env
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./config:/app/config:ro"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

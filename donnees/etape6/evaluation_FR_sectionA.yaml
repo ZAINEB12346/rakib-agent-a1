@@ -1,0 +1,245 @@
+# RAKIB - A1 - Étape 9 : évaluation de la section A (conformité juridique), région FR.
+# Même grille v1.0.0 et même état du projet que la Tunisie (réponses A2-A5 du 21/12/2026 ; A6 et A7 non interrogés).
+# Seul le profil change : region_profile_FR.yaml v0.1.0, legal_constraints_FR v0.1.0.
+profil_id: fr
+version_profil: "0.1.0"
+version_grille: "1.0.0"
+date: "2026-12-22"
+avertissement: "Aide à la décision. Matrice et registre à faire valider par un avocat avant toute décision de déploiement. Les sources A_VERIFIER ne fondent aucun statut tranché."
+evaluations:
+# ---------------- Données personnelles ----------------
+  - critere_id: DP1
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Base légale : consentement de l'auteur (RGPD art. 6(1)(a)). Elle ne couvre pas les tiers filmés ; l'intérêt légitime (art. 6(1)(f)) serait à démontrer et le droit d'opposition ne peut pas être exercé en pratique par ces tiers (position CNIL)."
+    action_recommandee: "Déployer le texte de consentement v1.1-FR ; faire confirmer par l'avocat la base légale pour les tiers filmés."
+    responsable: "A1, A2"
+    risque: {description: "Traitement des images de tiers filmés sans base légale reconnue", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_rgpd, article: "art. 6(1)"}, {source_id: src_cnil_cameras_augmentees, article: "droit d'opposition"}]
+  - critere_id: DP2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Écran de consentement au premier lancement chez A2, texte provisoire ; le retrait n'arrête pas l'envoi des clips en attente. Pas d'exigence d'écrit, mais un acte positif clair et une information complète (art. 13), dont le droit de réclamation auprès de la CNIL."
+    action_recommandee: "Remplacer le texte par la v1.1-FR ; corriger le défaut de retrait."
+    responsable: A2
+    risque: {description: "Consentement invalide ou retrait non respecté", probabilite: 3, gravite: 3}
+    sources: [{source_id: src_rgpd, article: "art. 6(1)(a), 13"}]
+  - critere_id: DP3
+    section: A
+    statut_conformite: NON_CONFORME
+    constat: "Un signalement lié à une infraction présumée et à un véhicule relève des données d'infraction. L'art. 46 de la loi 78-17 réserve ce traitement à une liste fermée (autorités, auxiliaires de justice, victimes pour leur propre action…) qui ne vise pas une application privée. Le modèle de lecture des plaques de l'encadrante ne doit pas être intégré. L'avis du CEPD de décembre 2026 pourrait restreindre le champ de l'art. 10 aux données de procédures pénales : point à trancher par un avocat."
+    action_recommandee: "N'utiliser que le modèle de détection (floutage) ; aucune donnée réelle d'infraction avant avis écrit d'un avocat ; étudier un portage par une commune disposant déjà d'un canal de signalement (DansMaRue à Paris)."
+    responsable: "A1 (encadrement)"
+    risque: {description: "Blocage juridique du cœur du service", probabilite: 3, gravite: 4}
+    sources: [{source_id: src_loi_78_17, article: "art. 46"}, {source_id: src_rgpd, article: "art. 10"}, {source_id: src_cnil_cepd_art10_2026, article: "avis CEPD 12/2026"}]
+  - critere_id: DP4
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Mêmes durées que pour la Tunisie (clip brut : 0 ; clip flouté : 30 jours au plus), fondées ici par analogie sur le mois maximal de la vidéoprotection (CSI L. 252-5). Pas encore configurées chez A7."
+    action_recommandee: "A7 implémente la suppression automatique ; fixer la durée des journaux (3 ans au plus en vidéoprotection)."
+    responsable: "A7, A5"
+    risque: {description: "Conservation excessive de vidéos de tiers", probabilite: 3, gravite: 2}
+    sources: [{source_id: src_csi_videoprotection, article: "L. 252-5"}, {source_id: src_cnil_videoprotection, article: "R. 253-4, R. 253-5"}]
+  - critere_id: DP5
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Hébergement dans l'UE supposé. Les services Google Play et les tuiles OSM peuvent impliquer des transferts hors UE ; Open-Meteo est en Suisse. Pas d'autorisation préalable : adéquation ou garanties suffisent."
+    action_recommandee: "Lister les sous-traitants et leurs pays ; vérifier les garanties."
+    responsable: "A2, A7"
+    risque: {description: "Transfert hors UE sans garanties", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_rgpd, article: "art. 44 à 46"}]
+  - critere_id: DP6
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Pas de déclaration préalable à la CNIL. L'analyse d'impact (AIPD) est obligatoire avant le pilote (surveillance d'une zone accessible au public) ; aucune n'est rédigée. Si une autorité porte le pilote, engagement de conformité préalable à la CNIL."
+    action_recommandee: "Rédiger l'AIPD à partir des étapes 5, 6 et 8 ; tenir le registre des traitements."
+    responsable: "A1 (encadrement)"
+    risque: {description: "Pilote lancé sans analyse d'impact", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_rgpd, article: "art. 35(3)(c)"}, {source_id: src_cnil_videoprotection, article: "AIPD, R. 253-7"}]
+  - critere_id: DP7
+    section: A
+    statut_conformite: NON_CONFORME
+    constat: "Un signalement envoyé ne peut être ni consulté, ni rectifié, ni effacé ; pas de procédure d'opposition pour une personne filmée. Le RGPD ajoute l'effacement et la limitation."
+    action_recommandee: "Suppression d'un signalement par son auteur ; contact unique pour les droits."
+    responsable: "A2, A7"
+    risque: {description: "Impossibilité d'exercer les droits", probabilite: 3, gravite: 3}
+    sources: [{source_id: src_rgpd, article: "art. 15 à 18, 21"}]
+  - critere_id: DP8
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Même état qu'en Tunisie : bonne minimisation (pas de compte, pas de son, identifiant haché, agrégation) ; taux d'erreur du floutage non mesuré ; images brutes sur PC personnels ; images de vraies plaques dans le dossier partagé."
+    action_recommandee: "Mesurer le floutage ; une seule copie des images de plaques ; chiffrer les disques."
+    responsable: "A2, A3, A4"
+    risque: {description: "Fuite d'images non floutées", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_rgpd, article: "art. 6, 35"}]
+# ---------------- Image et espace public ----------------
+  - critere_id: IM1
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Le droit à l'image est clairement établi (Code civil art. 9) : diffuser l'image d'une personne reconnaissable et isolée exige son accord. Filmer la voie publique de façon organisée est réservé aux autorités (CSI L. 251-2). RAKIB ne diffuse aucune image et floute avant envoi : conforme si le floutage fonctionne."
+    action_recommandee: "Floutage systématique, clips courts, aucune image affichée ; faire confirmer par l'avocat que la captation par des particuliers reste hors CSI."
+    responsable: A1
+    risque: {description: "Atteinte au droit à l'image des personnes filmées", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_sp_droit_image, article: "Code civil art. 9"}, {source_id: src_csi_videoprotection, article: "L. 251-2"}]
+  - critere_id: IM2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Floutage des visages et plaques par A2, A3 et contrôle A7. En France, il découle du droit à l'image ; efficacité non mesurée."
+    action_recommandee: "Fixer un taux d'erreur maximal après mesure ; A7 implémente le floutage de contrôle."
+    responsable: "A2, A3, A7"
+    risque: {description: "Visage ou plaque lisible transmis ou affiché", probabilite: 3, gravite: 3}
+    sources: [{source_id: src_sp_droit_image, article: "Code civil art. 9"}, {source_id: src_sp_drones, article: "visages, plaques"}]
+  - critere_id: IM3
+    section: A
+    statut_conformite: CONFORME
+    constat: "Aucun enregistrement sonore ; cohérent avec l'exclusion du son en vidéoprotection."
+    responsable: A2
+    sources: [{source_id: src_cnil_videoprotection, article: "R. 253-1"}]
+  - critere_id: IM4
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Alertes dans l'app seulement, sans image ni plaque. Mise en œuvre dépendante d'A7."
+    action_recommandee: "Vérifier avec A7 le contenu réel des alertes."
+    responsable: "A7, A2"
+    risque: {description: "Diffusion d'images de personnes", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_sp_droit_image, article: "diffusion sans accord : 1 an, 15 000 €"}]
+# ---------------- Vidéos citoyennes et drones ----------------
+  - critere_id: VD1
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Un signalement est une information de risque sur un lieu ; seuls les agents de L. 130-4 constatent."
+    action_recommandee: "Ne jamais afficher « infraction constatée »."
+    responsable: "A2, A7"
+    risque: {description: "Utilisateurs croyant dresser un procès-verbal", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_cnil_videoverbalisation, article: "L. 130-4"}]
+  - critere_id: VD2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Le MVP ne transmet rien. Un canal municipal existe à Paris (DansMaRue, 3975) pour le stationnement gênant, traité par la police municipale : passerelle possible après avis juridique."
+    action_recommandee: "Étudier une passerelle sans image vers le canal municipal."
+    responsable: A1
+    risque: {description: "Utilité réduite faute de suite donnée aux signalements", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_paris_dansmarue, article: "DansMaRue"}]
+  - critere_id: VD3
+    section: A
+    statut_conformite: NON_APPLICABLE
+    justification_non_applicable: "Aucun vol réel pendant le MVP (A3). À réévaluer avant tout vol : survol de l'espace public en agglomération interdit en catégorie ouverte."
+    constat: "Cadre UE existant (règlement 2019/947, arrêtés du 03/12/2020), contrairement à la Tunisie."
+    sources: [{source_id: src_sp_drones, article: "catégorie ouverte"}]
+  - critere_id: VD4
+    section: A
+    statut_conformite: NON_APPLICABLE
+    justification_non_applicable: "Pas de prise de vue par drone dans le MVP ; jeux ouverts seulement."
+    constat: "En cas de vol : pas d'image reconnaissable sans accord (1 an, 45 000 €)."
+    sources: [{source_id: src_sp_drones, article: "vie privée"}]
+  - critere_id: VD5
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Mêmes jeux qu'en Tunisie (licences drone non documentées, images de plaques d'origine inconnue). Les BAAC de l'ONISR existent ligne à ligne, licence non lue."
+    action_recommandee: "Relever les licences ; vérifier la licence des BAAC sur data.gouv.fr."
+    responsable: "A3, A4"
+    risque: {description: "Usage d'un jeu de données contraire à sa licence", probabilite: 3, gravite: 2}
+    sources: [{source_id: src_cdc_rakib, article: "A3 : licences"}]
+# ---------------- Code de la route ----------------
+  - critere_id: CR1
+    section: A
+    statut_conformite: CONFORME
+    constat: "Les 4 infractions sont rattachées à un article et à un montant lus sur service-public et l'ANTAI : stationnement très gênant (R. 417-11 dans R. 417-9 à 13, 135 €), feu rouge (R. 412-30, 4 points), priorité piéton (6 points), casque (R. 431-1, 3 points). Toutes sont des contraventions de 4e classe."
+    responsable: A1
+    sources: [{source_id: src_code_route_fr, article: "R. 412-30, R. 415-1 à 15, R. 417-9 à 13, R. 431-1"}, {source_id: src_sp_points, article: "barème"}, {source_id: src_sp_amende_forfaitaire, article: "4e classe"}]
+  - critere_id: CR2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Seuls les agents habilités constatent (L. 130-4) ; plusieurs infractions sont déjà verbalisables sans interception par des agents (R. 121-6). RAKIB n'émet que des informations de risque."
+    action_recommandee: "Garder cette limite dans l'interface et le moteur d'alertes."
+    responsable: A7
+    sources: [{source_id: src_cnil_videoverbalisation, article: "L. 130-4, R. 121-6"}]
+  - critere_id: CR3
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Téléphone tenu en main : 4e classe, 3 points. A2 bloque la capture en véhicule ; limite du faux « passager »."
+    action_recommandee: "Mesurer le taux de faux « passager »."
+    responsable: A2
+    risque: {description: "Utilisateur filmant en conduisant, accident", probabilite: 2, gravite: 4}
+    sources: [{source_id: src_code_route_fr, article: "R. 412-6-1"}, {source_id: src_sp_points, article: "3 points"}]
+  - critere_id: CR4
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "A6 n'a pas dit quelles règles de circulation servent aux alertes."
+    action_recommandee: "Interroger A6."
+    responsable: A6
+    risque: {description: "Alerte fondée sur une règle erronée", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_code_route_fr, article: "texte entier"}]
+# ---------------- Responsabilité ----------------
+  - critere_id: RS1
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Responsabilité pour faute (Code civil art. 1240-1241, non lus) en cas d'alerte erronée ; moteur d'alertes non documenté."
+    action_recommandee: "Validation humaine, journal des décisions, mention d'aide sans garantie."
+    responsable: "A6, A7"
+    risque: {description: "Mise en cause de l'éditeur après une alerte erronée", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_code_civil_resp, article: "art. 1240, 1241"}]
+  - critere_id: RS2
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Blocage de la capture en véhicule ; responsabilité pour faute possible si le blocage échoue (texte non lu)."
+    action_recommandee: "Documenter les tests de blocage."
+    responsable: A2
+    risque: {description: "Accident lié à l'usage de l'application", probabilite: 2, gravite: 4}
+    sources: [{source_id: src_code_civil_resp, article: "art. 1241"}]
+  - critere_id: RS3
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Signalements anonymes, non transmis et validés par un humain : risque de dénonciation calomnieuse faible, mais l'art. 226-10 n'a pas été lu."
+    action_recommandee: "Validation humaine ; détection des abus ; avertissement dans le consentement."
+    responsable: "A7, A6"
+    risque: {description: "Signalements faux ou malveillants diffusés", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_code_penal_fr, article: "art. 226-10"}]
+  - critere_id: RS4
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Pas de CGU. Le régime des clauses limitatives n'a pas été vérifié pour la France."
+    action_recommandee: "Rédiger des CGU en français ; faire vérifier les clauses par un juriste."
+    responsable: A1
+    risque: {description: "Pas de cadre contractuel avec les utilisateurs", probabilite: 3, gravite: 2}
+    sources: [{source_id: src_code_civil_resp, article: "texte entier"}]
+# ---------------- IA et applications mobiles ----------------
+  - critere_id: IA1
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Le règlement IA s'applique. Transparence (art. 50) depuis le 02/08/2026 : l'utilisateur doit savoir qu'une IA détecte les situations (dit dans le consentement v1.1-FR). Haut risque possible si RAKIB sert les forces de l'ordre (annexe III, à partir du 02/12/2027)."
+    action_recommandee: "Faire qualifier RAKIB au regard de l'annexe III ; afficher la mention IA dans l'app."
+    responsable: A1
+    risque: {description: "Obligations haut risque non anticipées", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_ria, article: "art. 50, annexe III"}]
+  - critere_id: IA2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "RGPD art. 22 : droit à une intervention humaine et à contester. La validation humaine prévue y répond, à confirmer chez A6 et A7."
+    action_recommandee: "Interroger A6 et A7 ; aucune alerte issue d'un signalement sans validation humaine."
+    responsable: "A6, A7"
+    risque: {description: "Alerte automatique erronée", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_rgpd, article: "art. 22"}]
+  - critere_id: IA3
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Causes et confiance affichées exigées par le cahier des charges ; mise en œuvre non vérifiée."
+    action_recommandee: "Vérifier l'affichage dans RAKIB."
+    responsable: "A6, A7"
+    sources: [{source_id: src_cdc_rakib, article: "§9 explicabilité"}, {source_id: src_ria, article: "art. 50"}]
+  - critere_id: IA4
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Interface et consentement en français ; preuve du consentement à conserver. Pas encore de CGU."
+    action_recommandee: "Rédiger les CGU ; conserver version et horodatage du consentement."
+    responsable: "A1, A2"
+    risque: {description: "Consentement contesté", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_rgpd, article: "art. 6(1)(a)"}]
+  - critere_id: IA5
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Mesures de sécurité d'A7 inconnues. Texte cybersécurité français applicable non recherché."
+    action_recommandee: "Interroger A7 ; rechercher les obligations de sécurité applicables."
+    responsable: A7
+    risque: {description: "Faille de sécurité exposant les vidéos", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_rgpd, article: "art. 35"}]

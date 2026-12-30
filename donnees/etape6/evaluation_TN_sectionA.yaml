@@ -1,0 +1,245 @@
+# RAKIB - A1 - Étape 6 : évaluation de la section A (conformité juridique), région TN.
+# Format : etape2/evaluation.schema.yaml. Sources : profil TN v0.8.0. État du projet : réponses A2-A5 (21/12/2026),
+# contraintes legal_constraints_TN v0.2.0. A6 et A7 pas encore interrogés.
+profil_id: tn
+version_profil: "0.10.0"
+version_grille: "1.0.0"
+date: "2026-12-22"
+avertissement: "Aide à la décision. Matrice et registre à faire valider par un avocat avant toute décision de déploiement. Les sources A_VERIFIER ne fondent aucun statut tranché."
+evaluations:
+# ---------------- Données personnelles ----------------
+  - critere_id: DP1
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Base légale retenue : le consentement de l'auteur du signalement. Elle ne couvre pas les passants et conducteurs filmés, qui n'ont pas consenti : d'où le floutage et l'absence d'identification."
+    action_recommandee: "Déployer le texte de consentement v1.1 dans l'app ; faire confirmer par l'avocat la base légale pour les tiers filmés."
+    responsable: "A1, A2"
+    risque: {description: "Traitement des images de tiers filmés sans base légale reconnue", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_loi_2004_63, article: "art. 27"}, {source_id: src_constitution_2022, article: "art. 30"}]
+  - critere_id: DP2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Écran de consentement FR/AR au premier lancement chez A2, mais texte provisoire v0.1. Le retrait du consentement n'arrête pas l'envoi des clips en attente."
+    action_recommandee: "Remplacer le texte par la v1.1 (art. 31 couvert), case non pré-cochée horodatée ; corriger le défaut de retrait ; faire relire la version arabe."
+    responsable: A2
+    risque: {description: "Consentement invalide ou retrait non respecté", probabilite: 3, gravite: 3}
+    sources: [{source_id: src_loi_2004_63, article: "art. 27, 31"}, {source_id: src_loi_2000_83, article: "art. 1 al. 3, 4"}]
+  - critere_id: DP3
+    section: A
+    statut_conformite: NON_CONFORME
+    constat: "Le projet de l'encadrante contient un modèle qui LIT les numéros de plaque (task_plate_recognition) : l'intégrer à RAKIB reviendrait à identifier les propriétaires. Un signalement lié à une infraction présumée et à un véhicule est une donnée relative aux infractions. L'art. 13 l'interdit en principe ; la dérogation des art. 53-54 ne vise que les autorités et établissements publics. Le floutage des plaques réduit le risque sans le supprimer."
+    action_recommandee: "N'utiliser que le modèle de détection (pour flouter), pas celui de lecture des numéros ; aucune donnée réelle d'infraction avant avis écrit d'un avocat ; développement sur données fictives, ouvertes ou anonymes ; étudier un portage du pilote par une autorité publique (art. 53)."
+    responsable: "A1 (encadrement)"
+    risque: {description: "Blocage juridique du cœur du service et sanction pénale (art. 87)", probabilite: 3, gravite: 4}
+    sources: [{source_id: src_loi_2004_63, article: "art. 13, 53, 54, 87"}]
+  - critere_id: DP4
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Durées fixées dans legal_constraints (clip brut : 0 ; clip flouté : 30 jours au plus). Pas encore configurées : A7 non interrogé, cache A5 sans suppression, durée des journaux non fixée."
+    action_recommandee: "A7 implémente la suppression automatique selon le JSON ; fixer la durée des journaux ; A5 ajoute une purge."
+    responsable: "A7, A5"
+    risque: {description: "Conservation excessive de vidéos de tiers", probabilite: 3, gravite: 2}
+    sources: [{source_id: src_loi_2004_63, article: "art. 45, 74"}, {source_id: src_inpdp_referentiel_video, article: "p. 24 (délibération n° 5 de 2018, art. 18)"}]
+  - critere_id: DP5
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Hébergement en Tunisie confirmé. Trois services étrangers voient une adresse IP ou une position : services Google Play (A2), tuiles OpenStreetMap (A2), Open-Meteo (A5, sans donnée d'usager)."
+    action_recommandee: "Obtenir la position par GPS seul ou faire valider ce flux ; envisager un serveur de tuiles chez A7 ; faire qualifier ces flux par l'avocat."
+    responsable: "A2, A7"
+    risque: {description: "Transfert à l'étranger non autorisé par l'INPDP", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_loi_2004_63, article: "art. 50 à 52"}]
+  - critere_id: DP6
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Aucune déclaration à l'INPDP n'est déposée ; elle n'est pas requise tant qu'aucune donnée réelle n'est collectée, mais elle l'est avant le pilote. Une autorisation vidéosurveillance pourrait aussi s'appliquer (qualification incertaine)."
+    action_recommandee: "Préparer la déclaration (formulaire INPDP II.1) et la déposer au moins un mois avant le pilote (acceptation tacite après un mois) ; faire trancher la qualification vidéosurveillance, qui imposerait une autorisation préalable (formulaire II.3, silence de l'INPDP = refus)."
+    responsable: "A1 (encadrement)"
+    risque: {description: "Pilote lancé sans déclaration ni autorisation INPDP", probabilite: 2, gravite: 4}
+    sources: [{source_id: src_loi_2004_63, article: "art. 7, 69"}, {source_id: src_decret_2007_3004, article: "art. 1 à 5, 10, 12"}, {source_id: src_inpdp_manuel_procedures, article: "formulaires II.1, II.3"}]
+  - critere_id: DP7
+    section: A
+    statut_conformite: NON_CONFORME
+    constat: "Un signalement déjà envoyé ne peut être ni consulté, ni rectifié, ni supprimé ; pas de procédure pour une personne filmée qui s'oppose."
+    action_recommandee: "A2 et A7 ajoutent la suppression d'un signalement par son auteur (via l'identifiant d'appareil) et un contact unique pour les demandes d'accès et d'opposition."
+    responsable: "A2, A7"
+    risque: {description: "Impossibilité d'exercer les droits d'accès et d'opposition", probabilite: 3, gravite: 3}
+    sources: [{source_id: src_loi_2004_63, article: "art. 21, 32 à 43"}]
+  - critere_id: DP8
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Bonne minimisation chez A2 (pas de compte, pas de son, pas de galerie, identifiant haché) et A4 (agrégation, seuil de 5). Faiblesses : taux d'erreur du floutage non mesuré, images brutes sur PC personnels (A3, A4), et environ 1,4 Go d'images de rue avec de vraies plaques copiées en double dans le dossier partagé du projet, les numéros figurant dans les noms de fichiers."
+    action_recommandee: "Mesurer le taux d'erreur du floutage ; garder une seule copie des images de plaques, hors des dossiers partagés et de Git ; renommer sans le numéro ; chiffrer les disques ; supprimer en fin de projet."
+    responsable: "A2, A3, A4"
+    risque: {description: "Fuite d'images non floutées", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_loi_2004_63, article: "art. 45"}, {source_id: src_decret_loi_2023_17, article: "art. 6"}]
+# ---------------- Image et espace public ----------------
+  - critere_id: IM1
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Aucune loi spécifique sur le droit à l'image trouvée ; régime fondé sur la vie privée (Constitution art. 30) et la loi 2004-63. Le référentiel INPDP ne traite ni des smartphones ni des vidéos de citoyens : filmer l'espace public avec un smartphone n'est ni autorisé ni interdit explicitement."
+    action_recommandee: "Question à poser à l'avocat ; en attendant, floutage systématique et clips courts."
+    responsable: A1
+    risque: {description: "Atteinte à la vie privée des personnes filmées", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_constitution_2022, article: "art. 30"}, {source_id: src_loi_2004_63, article: "art. 69 à 74"}]
+  - critere_id: IM2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Floutage des visages et plaques sur le téléphone (A2) et dans le pipeline (A3), contrôle prévu au serveur (A7). Aucun texte ne l'impose expressément : c'est un choix de prudence d'A1. Efficacité non mesurée."
+    action_recommandee: "Fixer un taux d'erreur maximal après mesure ; A7 implémente le floutage de contrôle."
+    responsable: "A2, A3, A7"
+    risque: {description: "Visage ou plaque lisible transmis ou affiché", probabilite: 3, gravite: 3}
+    sources: [{source_id: src_inpdp_referentiel_video, article: "p. 19-21, 28 (pas de règle de floutage)"}, {source_id: src_loi_2004_63, article: "art. 69 à 74"}]
+  - critere_id: IM3
+    section: A
+    statut_conformite: CONFORME
+    constat: "Aucun enregistrement sonore (pas de piste audio, pas de permission micro), conforme à l'art. 71 appliqué par prudence."
+    responsable: A2
+    sources: [{source_id: src_loi_2004_63, article: "art. 71, 87"}, {source_id: src_inpdp_referentiel_video, article: "p. 22-23"}]
+  - critere_id: IM4
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Règles fixées : alertes dans l'app seulement, sans image ni plaque, aucune publication publique. Leur mise en œuvre dépend d'A7, pas encore interrogé."
+    action_recommandee: "Vérifier avec A7 le contenu réel des alertes et de l'API RAKIB."
+    responsable: "A7, A2"
+    risque: {description: "Diffusion d'images de personnes dans l'application", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_loi_2004_63, article: "art. 73"}]
+# ---------------- Vidéos citoyennes et drones ----------------
+  - critere_id: VD1
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Un signalement est une information de risque sur un lieu, pas un constat ni une dénonciation nominative. Le texte de consentement v1.1 le dit."
+    action_recommandee: "Reprendre cette formulation dans l'app et les CGU ; ne jamais afficher « infraction constatée »."
+    responsable: "A2, A7"
+    risque: {description: "Utilisateurs croyant dresser un procès-verbal", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_code_route_99_71, article: "art. 100"}]
+  - critere_id: VD2
+    section: A
+    statut_conformite: CONFORME
+    constat: "Aucun canal légal identifié ; le MVP ne transmet rien aux autorités, ce qui est cohérent avec l'art. 100."
+    action_recommandee: "Pour une version future : convention avec le ministère de l'Intérieur à étudier."
+    responsable: A1
+    risque: {description: "Utilité du service réduite faute de suite donnée aux signalements", probabilite: 3, gravite: 2}
+    sources: [{source_id: src_code_route_99_71, article: "art. 100"}]
+  - critere_id: VD3
+    section: A
+    statut_conformite: NON_APPLICABLE
+    justification_non_applicable: "Aucun vol réel pendant le MVP (confirmé par A3 le 21/12/2026). À réévaluer avant tout vol : aucun régime civil publié."
+    constat: "Pas de régime général publié pour les drones civils ; proposition de loi 009/2023 en commission ; seule la LF 2026 (art. 105) vise les drones agricoles."
+    sources: [{source_id: src_code_aeronautique, article: "art. 73, 75"}, {source_id: src_lf_2026, article: "art. 105"}]
+  - critere_id: VD4
+    section: A
+    statut_conformite: NON_APPLICABLE
+    justification_non_applicable: "Pas de prise de vue par drone dans le MVP ; seules des images de jeux ouverts sont utilisées."
+    constat: "Question à rouvrir avec VD3 si un vol est envisagé."
+    sources: [{source_id: src_code_aeronautique, article: "art. 75"}]
+  - critere_id: VD5
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Licences connues : OpenStreetMap (ODbL), Open-Meteo (CC BY 4.0, non commercial, déclaré par A5), jeu Roboflow « caracters » (CC BY 4.0, 2 078 images). Non documentées : SinD, VisDrone, AU-AIR, ATG-PVD, données ONSR et INS, et les images de plaques de l'encadrante (environ 2 200 images de rue et 3 800 recadrages de vraies plaques tunisiennes, origine « Unknown » dans les annotations)."
+    action_recommandee: "A3 relève la licence de chaque jeu ; demander à l'ONSR une autorisation de réutilisation ; obtenir de l'encadrante l'origine des images de plaques (qui a filmé, où, quand, avec quel accord) ; citer « caracters » (Roboflow, CC BY 4.0)."
+    responsable: "A3, A4"
+    risque: {description: "Usage d'un jeu de données contraire à sa licence", probabilite: 3, gravite: 2}
+    sources: [{source_id: src_cdc_rakib, article: "A3 : licences à vérifier avec A1"}]
+# ---------------- Code de la route ----------------
+  - critere_id: CR1
+    section: A
+    statut_conformite: CONFORME
+    constat: "Les 2 infractions du MVP et les 2 en réserve sont rattachées à un article vérifié au JORT : stationnement (n° 52 a), feu rouge (délit, art. 85), priorité piéton (n° 39 c), casque (n° 88)."
+    responsable: A1
+    sources: [{source_id: src_decret_2000_151, article: "art. 21"}, {source_id: src_code_route_99_71, article: "art. 26, 73, 85"}, {source_id: src_decret_2000_150, article: "art. 5"}, {source_id: src_decret_2010_262, article: "n° 39 c, 52 a, 88"}]
+  - critere_id: CR2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Seuls les agents de l'art. 100 constatent. RAKIB n'émet que des informations de risque et ne transmet rien aux autorités."
+    action_recommandee: "Garder cette limite dans l'interface et dans le moteur d'alertes d'A7."
+    responsable: A7
+    sources: [{source_id: src_code_route_99_71, article: "art. 100"}]
+  - critere_id: CR3
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Le téléphone au volant est une contravention. A2 bloque la capture en véhicule, même à l'arrêt, et bloque dans le doute. Limite : un conducteur qui se déclare passager ; essais réels en cours."
+    action_recommandee: "Mesurer et publier le taux de faux « passager » ; rappel de responsabilité à chaque déclaration « je suis passager »."
+    responsable: A2
+    risque: {description: "Utilisateur filmant en conduisant, accident", probabilite: 2, gravite: 4}
+    sources: [{source_id: src_decret_2000_151, article: "art. 2 pt 3"}, {source_id: src_decret_2010_262, article: "n° 16"}]
+  - critere_id: CR4
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Règles de référence identifiées (ex. 30 km/h aux abords des écoles), mais A6 n'a pas dit quelles règles servent aux alertes."
+    action_recommandee: "Interroger A6 ; ne citer dans une alerte que des règles sourcées."
+    responsable: A6
+    risque: {description: "Alerte fondée sur une règle de circulation erronée", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_decret_2023_454, article: "texte entier"}, {source_id: src_decret_2000_151, article: "texte entier"}]
+# ---------------- Responsabilité ----------------
+  - critere_id: RS1
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Responsabilité pour faute de l'éditeur en cas d'alerte erronée ou manquée ; les clauses qui l'excluent sont sans effet. Moteur d'alertes (A6, A7) pas encore documenté."
+    action_recommandee: "Validation humaine des alertes, journal des décisions, mention claire que RAKIB est une aide et non une garantie."
+    responsable: "A6, A7"
+    risque: {description: "Mise en cause de l'éditeur après une alerte erronée", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_coc, article: "art. 82, 83"}]
+  - critere_id: RS2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Blocage de la capture en véhicule et message de sécurité ; la responsabilité pour faute reste possible si le blocage échoue."
+    action_recommandee: "Documenter les tests de blocage (marche, arrêt au feu, passager, conducteur, bus, vélo)."
+    responsable: A2
+    risque: {description: "Accident lié à l'usage de l'application", probabilite: 2, gravite: 4}
+    sources: [{source_id: src_coc, article: "art. 83"}]
+  - critere_id: RS3
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Signalements anonymes, non transmis aux autorités et validés par un humain : le risque de dénonciation calomnieuse est faible. Le décret-loi 2022-54 crée un risque si une fausse alerte est diffusée."
+    action_recommandee: "Validation humaine avant toute alerte ; détection des signalements abusifs ; avertissement dans le texte de consentement (fait en v1.1)."
+    responsable: "A7, A6"
+    risque: {description: "Signalements faux ou malveillants diffusés", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_code_penal, article: "art. 248"}, {source_id: src_decret_loi_2022_54, article: "texte entier"}, {source_id: src_decret_loi_2026_1, article: "texte entier"}]
+  - critere_id: RS4
+    section: A
+    statut_conformite: NON_CONFORME
+    constat: "Il n'existe pas encore de conditions générales d'utilisation. Elles ne pourront pas exclure la responsabilité pour faute."
+    action_recommandee: "A1 rédige des CGU FR/AR (rôle d'aide, limites, interdiction de filmer en conduisant, signalements abusifs, contact)."
+    responsable: A1
+    risque: {description: "Pas de cadre contractuel avec les utilisateurs", probabilite: 3, gravite: 2}
+    sources: [{source_id: src_coc, article: "art. 82, 83"}, {source_id: src_loi_2000_83, article: "art. 25, 27, 29"}]
+# ---------------- IA et applications mobiles ----------------
+  - critere_id: IA1
+    section: A
+    statut_conformite: CONFORME
+    constat: "Pas de loi sur l'IA en vigueur : seule une stratégie 2026-2030 a été présentée. Aucune obligation spécifique à ce jour."
+    action_recommandee: "Suivre la stratégie IA et la proposition de loi 95/2025 (décisions automatisées)."
+    responsable: A1
+    risque: {description: "Nouvelle loi imposant des obligations en cours de projet", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_pm_ia_2026, article: "communiqué"}]
+  - critere_id: IA2
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Aucune règle en vigueur ; la proposition 95/2025 prévoit un droit de ne pas faire l'objet d'une décision entièrement automatisée. Validation humaine exigée par les contraintes A1, à confirmer chez A6 et A7."
+    action_recommandee: "Interroger A6 et A7 ; aucune alerte issue d'un signalement sans validation humaine."
+    responsable: "A6, A7"
+    risque: {description: "Alerte automatique erronée visant un lieu ou un groupe", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_arp_communique_dp_2026, article: "communiqué"}, {source_id: src_cdc_rakib, article: "A7 : file de validation"}]
+  - critere_id: IA3
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Le cahier des charges exige que toute alerte indique ses causes et sa confiance ; repris dans legal_constraints. Mise en œuvre non vérifiée."
+    action_recommandee: "Vérifier l'affichage des causes et de la confiance dans RAKIB."
+    responsable: "A6, A7"
+    sources: [{source_id: src_cdc_rakib, article: "§9 explicabilité"}]
+  - critere_id: IA4
+    section: A
+    statut_conformite: CONFORME_SOUS_CONDITION
+    constat: "Interface et consentement en arabe et en français ; consentement électronique horodaté admis comme écrit sous réserve. Pas encore de CGU (voir RS4)."
+    action_recommandee: "Rédiger les CGU ; conserver la preuve du consentement (version, horodatage)."
+    responsable: "A1, A2"
+    risque: {description: "Consentement électronique contesté", probabilite: 2, gravite: 2}
+    sources: [{source_id: src_loi_2000_83, article: "art. 1 al. 3, 4, 25"}]
+  - critere_id: IA5
+    section: A
+    statut_conformite: INCERTAIN
+    constat: "Un RAKIB déployé entrerait dans l'audit obligatoire et la notification des incidents. Mesures de sécurité d'A7 inconnues (A7 non interrogé)."
+    action_recommandee: "Interroger A7 (TLS, jetons, journal d'audit, plan d'incident) ; prévoir l'audit avant un déploiement."
+    responsable: A7
+    risque: {description: "Faille de sécurité exposant les vidéos", probabilite: 2, gravite: 3}
+    sources: [{source_id: src_decret_loi_2023_17, article: "art. 6, 20"}]
